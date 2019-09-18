@@ -1,0 +1,25 @@
+<?php
+namespace arachi\system\handlers;
+
+/*
+ *
+ */
+class handler
+    extends \arachi\system\handlers {
+
+    function __construct(
+        array $h_params = [],
+        array $h_args = [
+            'level' => [],
+            'f_handler' => []
+        ]
+    ) {
+
+        if(empty($h_params['f_handler']) or empty($h_params['level'])) {
+            return new \arachi\system\errors\crit(['message' => 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ']);
+        
+        }
+
+        self::$h_system_handlers[$h_params['level']] = $h_params['f_handler'];
+    }
+}

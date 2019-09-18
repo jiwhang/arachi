@@ -1,0 +1,283 @@
+<?php
+namespace arachi\capabilities\executable;
+
+/*
+ *
+ */
+trait implementations {
+
+    protected $h_phases = [
+        'initiation' => [
+            'callback' => '_initialize',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'authentication' => [
+            'callback' => '_authenticate',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'validation' => [
+            'callback' => '_validate',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'translation' => [
+            'callback' => '_translate',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'authorization' => [
+            'callback' => '_authorize',
+            'result' => NULL,
+            'status' => 'enabled',
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'preparation' => [
+            'callback' => '_prepare',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'implementation' => [
+            'callback' => '_implement',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'build' => [
+            'callback' => '_build',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'completion' => [
+            'callback' => '_complete',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+        'cleanup' => [
+            'callback' => '_cleanup',
+            'status' => 'enabled',
+            'result' => NULL,
+            'h_params' => [],
+            'h_store' => [],
+        ],
+    ];
+
+    protected function _initialize() {
+
+        return TRUE;
+    }
+
+    protected function _authenticate() {
+
+        return TRUE;
+    }
+
+    protected function _validate() {
+        
+        return TRUE; 
+    }
+
+    protected function _translate() {
+        
+        return TRUE; 
+    }
+
+    protected function _authorize() {
+        
+        return TRUE; 
+    }
+
+    protected function _prepare() {
+        
+        return TRUE; 
+    }
+
+    protected function _implement() {
+        
+        return TRUE; 
+    }
+
+    protected function _build() {
+
+        return TRUE;        
+    }
+
+    protected function _complete() {
+
+        return TRUE;        
+    }
+
+    protected function _cleanup() {
+
+        return TRUE;        
+    }
+
+    protected function _is_phase_success(
+        array $h_params = [],
+        array $h_args = [
+            'phase' => [
+                'required' => TRUE,
+            ]
+        ]
+    ) {
+
+        $this->validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+
+        $h_phases = $this->get_output(['output' => 'h_phases']);
+
+        //Phase failed.
+        if(isset($h_phases[$h_params['phase']]) and $h_phases[$h_params['phase']] === FALSE) {
+            return FALSE;
+        }
+
+        return TRUE;
+    }
+
+    protected function _start_execution_time() {
+
+        $this->set_meta(['meta' => 'execution_started_at', 'value' => microtime(TRUE)]);
+
+        return TRUE;
+    }
+
+    protected function _end_execution_time() {
+
+        $execution_started_at = $this->get_meta(['meta' => 'execution_started_at']);
+        $execution_ended_at = microtime(TRUE);
+        
+        $this->set_meta(
+            [
+                'h_meta' => [
+                    'execution_ended_at' => $execution_ended_at,
+                    'execution_time' => $execution_ended_at - $execution_started_at,
+                ]
+            ]
+        );
+
+
+        return TRUE;
+    }
+
+    protected function _run(
+        array $h_params = [],
+        array $h_args = [
+            'phase' => [],
+        ]
+    ) {
+
+        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+
+        $hh_phases = $this->get_property(['property' => 'h_phases']);
+        if(empty($hh_phases)) {
+            return new \arachi\system\errors\crit(['message' => 'Phases not defined.']);
+        }
+
+        $b_phase_found = FALSE;
+        foreach($hh_phases as $phase => $h_phase) {
+
+            //If phases specified, we need to start from the specified phase.
+            if(!empty($h_params['phase']) and $h_params['phase'] == $phase) {
+                $b_phase_found = TRUE;
+            }
+            //The specified phase not found yet, move on to the next phase.
+            if(!empty($h_params['phase']) and !$b_phase_found) {
+                continue;
+            }
+
+            //If this phase not enabled, skip and go on to the next phase.
+            if($h_phase['status'] !== 'enabled') {
+                continue;
+            }
+
+            //if this phase callable, fire CRIT.
+            if(!method_exists($this, $h_phase['callback']) or !is_callable([$this, $h_phase['callback']])) {
+                return new \arachi\system\errors\crit(['message' => "Failed to run the phase: $phase. The callback: {$h_phase['callback']} is not callable."]);
+            }
+
+            new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase started: '$phase'"]);
+            //Call the callback for the pahse.
+            $m_return = $this->{$h_phase['callback']}();
+            new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase ended: '$phase'"]);
+            //This phase failed to run, return.
+            if(\arachi\system::system_is_error($m_return) or $m_return === FALSE) {
+                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: 'FAILED'"]);
+                return $m_return;
+            }
+
+            /*
+            //This phase returned an executable object, execute the object and return.
+            if(is_object($m_return) and $m_retuen->can_be_executed) {
+                $m_return->set_input(['value' => $this->get_input()]);
+                return $m_return->_run();
+            }
+            */
+ 
+            //The callback returned a phase, goto the phase.
+            if(is_string($m_return) and !empty($hh_phases[$m_return])) {
+                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: JUMPING to '$m_return'"]);
+                return $this->_run(['phase' => $m_return]);
+            }
+
+            //Successfully ran the pahse, move on to the next phase.
+            if($m_return === TRUE) {
+                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: 'SUCCESS'"]);
+                continue;
+            }
+
+            //Unknow error
+            //echo $phase;
+            return $m_return;
+        }
+
+        return TRUE;
+    }
+
+    public function execute(
+        array $h_params = [],
+        array $h_args = []
+    ) {
+
+        //Start the execution clock
+        $this->_start_execution_time();
+
+        //Run
+        $b_result = $this->_run();
+
+        //Stop the execution clock.
+        $this->_end_execution_time();
+
+        $h_meta = $this->get_meta(['a_meta' => ['execution_started_at', 'execution_ended_at', 'execution_time']]);
+        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Execution Started at: {$h_meta['execution_started_at']}"]);
+        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Execution Ended at: {$h_meta['execution_ended_at']}"]);
+        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Execution Duration: {$h_meta['execution_time']}"]);
+
+        //Phase run failed.
+        if($b_result !== TRUE) {
+            $this->set_meta(['meta' => 'execution_status', 'value' => 'FAILED']);
+            new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => 'Execution Status: FAILED']);
+            return new \arachi\system\errors\crit(['o_handler' => $this, 'message' => "Failed to execute: " . get_class($this)]);
+        }
+
+        $this->set_meta(['meta' => 'execution_status', 'value' => 'SUCCESS']);
+        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => 'Execution Status: SUCCESS']);
+        
+        return TRUE;
+    }
+}
