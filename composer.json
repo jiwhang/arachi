@@ -1,0 +1,13 @@
+{
+    "name": "arachi",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Jiwhang Kim",
+            "email": "jiwhang.kim@truecoder.org"
+        }
+    ],
+    "require": {
+        "php": ">=7.0"
+    }
+}
