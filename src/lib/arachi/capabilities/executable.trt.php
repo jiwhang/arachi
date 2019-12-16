@@ -6,7 +6,7 @@ namespace arachi\capabilities\executable;
  */
 trait implementations {
 
-    protected $h_phases = [
+    protected array $h_phases = [
         'initiation' => [
             'callback' => '_initialize',
             'status' => 'enabled',

@@ -10,19 +10,23 @@ class dispatcher
     ) {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);        
-        
-        if(empty('\local\config\path\DIR_ETC')) {
+
+        /* 
+        if(!defined('\local\config\path\DIR_ETC')) {
             return new \arachi\system\errors\crit(['message' => "The constant: '\local\config\path\DIR_ETC' not defined."]);
         }
+        */
 
         //Load local routes.
-        if(!($h_routes = include_once(\local\config\path\DIR_ETC . '/routes.cfg.php'))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot load routes: " . \local\config\path\DIR_ETC . '/route.cfg.php']);
+        if(!($h_routes = include_once($route_cfg = \local\config\path\DIR_ETC . '/routes.cfg.php'))) {
+            return new \arachi\system\errors\crit(['message' => "Cannot load routes: '$route_cfg'."]);
         }
         
-        //Load resources
-        if(FALSE === ($h_resources = include_once(\local\config\path\DIR_ETC . '/resources.cfg.php'))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot load resources."]);
+        //Load local resources
+        if(FALSE === ($h_resources = @include_once(\local\config\path\DIR_ETC . '/resources.cfg.php'))) {
+            if(FALSE === ($h_resources = include_once($resource_cfg = \arachi\config\path\DIR_SRC_ETC . '/local/resources.cfg.php'))) {
+                return new \arachi\system\errors\crit(['message' => "Cannot load resource cfg: '$resource_cfg'."]);
+            }
         }
 
         //Instantiate a router
@@ -33,11 +37,11 @@ class dispatcher
             return $o_app;
         } 
 
-        //Legacy app
+        //Non-arachi app
         if(!is_object($o_app)) {
             $app = \local\config\path\DIR . "/$o_app";
             if(!include($app)) {
-                return new \arachi\system\errors\error(['message' => "Cannot include legacy app '$app'."]);
+                return new \arachi\system\errors\error(['message' => "Cannot include non-arachi app '$app'."]);
             }
             return TRUE;
         }
