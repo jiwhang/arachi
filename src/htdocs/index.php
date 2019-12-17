@@ -1,0 +1,38 @@
+<?php
+
+//Load local config file.
+//Try custom local first then default.
+if(FALSE === (@include_once($local_cfg = ARACHI_STARTING_DIR . '/etc/local.cfg.php'))) {
+    if(FALSE === (include_once($local_cfg =  ARACHI_STARTING_DIR . '/vendor/arachi/src//etc/local.cfg.php'))) {
+        $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
+        goto ERROR;
+    }
+}
+
+if(empty($GLOBALS['\arachi\f_error_handler'])) {
+    $GLOBALS['\arachi\f_error_handler'] = function() {
+        header_remove();
+        header("{$_SERVER['SERVER_PROTOCOL']} 503 Service Temporarily Unavailable", TRUE, 503);
+        header("Retry-After: 3600");
+        include_once(dirname(__DIR__) . '/tpl/page-503.tpl.php');
+    };
+}
+
+//In case something goes wrong before app execution, register default error handler to avoid WSOD.
+new \arachi\system\handlers\handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
+
+//Dispatch the requested app.
+$o_dispatcher = new \arachi\helpers\dispatchers\apps\dispatcher;
+if(
+    \arachi\system::system_is_error($m_return = $o_dispatcher->dispatch()) or
+    $m_return === FALSE
+) {
+    goto ERROR;
+}
+
+exit(0);
+
+//Handles errors can't/won't be handled by the app.
+ERROR:
+$GLOBALS['\arachi\f_error_handler']();
+exit(1);
