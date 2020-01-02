@@ -6,6 +6,20 @@ namespace arachi\core\properties;
  */
 trait implementations {
 
+    function __get($name) {
+
+        if($this->property_exists(['property' => $name])) {
+            return $this->get_property(['property' => $name]);
+        }
+    }
+
+    function __set($name, $value) {
+
+        if($this->property_exists(['property' => $name])) {
+            return $this->set_property(['property' => $name, 'value' => $value]);
+        }
+    }
+
     /**
       *
       *

@@ -1,7 +1,7 @@
 <?php
-namespace local\config\environment;
+namespace arachi\config\environment;
 
-ini_set('display_errors', TRUE);
-$GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'] = TRUE;
+ini_set('display_errors', FALSE);
+$GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'] = FALSE;
 
 return [];

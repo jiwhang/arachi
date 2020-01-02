@@ -4,15 +4,15 @@
  */
 abstract class arachi
     implements
-        \arachi\core\params\obligations,
-        \arachi\core\reflection\obligations,
-        \arachi\core\helper\obligations,
-        \arachi\core\properties\obligations,
-        \arachi\core\meta\obligations,
-        \arachi\core\input\obligations,
-        \arachi\core\output\obligations,
-        \arachi\core\resources\obligations {
-    
+    \arachi\core\params\obligations,
+    \arachi\core\reflection\obligations,
+    \arachi\core\helper\obligations,
+    \arachi\core\properties\obligations,
+    \arachi\core\meta\obligations,
+    \arachi\core\input\obligations,
+    \arachi\core\output\obligations,
+    \arachi\core\resources\obligations {
+
     use \arachi\core\params\implementations;
     use \arachi\core\reflection\implementations;
     use \arachi\core\helper\implementations;
@@ -23,17 +23,15 @@ abstract class arachi
     use \arachi\core\resources\implementations;
 
     /**
-      *
-      *
-      *
-      */
+     *
+     */
     public function __construct(
         array $h_params = [],
         array $h_args = [
             'h_properties' => [],
-            'h_fields' => [],
-            'h_inputs' => [],
-            'h_resources' => [],
+            'h_fields'     => [],
+            'h_inputs'     => [],
+            'h_resources'  => [],
         ]
     ) {
 

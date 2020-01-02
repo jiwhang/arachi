@@ -1,14 +1,5 @@
 <?php
-
-//Load local config file.
-//Try custom local first then default.
-if(FALSE === (@include_once($local_cfg = ARACHI_STARTING_DIR . '/etc/local.cfg.php'))) {
-    if(FALSE === (include_once($local_cfg =  ARACHI_STARTING_DIR . '/vendor/arachi/src//etc/local.cfg.php'))) {
-        $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
-        goto ERROR;
-    }
-}
-
+//Default error handler
 if(empty($GLOBALS['\arachi\f_error_handler'])) {
     $GLOBALS['\arachi\f_error_handler'] = function() {
         header_remove();
@@ -18,7 +9,16 @@ if(empty($GLOBALS['\arachi\f_error_handler'])) {
     };
 }
 
-//In case something goes wrong before app execution, register default error handler to avoid WSOD.
+//Load local config file.
+if(
+    FALSE === (@include_once($local_cfg = ARACHI_STARTING_DIR . '/etc/local.cfg.php')) and
+    FALSE === (include_once($local_cfg =  ARACHI_STARTING_DIR . '/vendor/arachi/src/etc/local.cfg.php'))
+) {
+        $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
+        goto ERROR;
+}
+
+//In case something goes wrong before the app execution, register default error handler to avoid WSOD.
 new \arachi\system\handlers\handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
 
 //Dispatch the requested app.
@@ -34,5 +34,5 @@ exit(0);
 
 //Handles errors can't/won't be handled by the app.
 ERROR:
-$GLOBALS['\arachi\f_error_handler']();
-exit(1);
+    $GLOBALS['\arachi\f_error_handler']();
+    exit(1);
