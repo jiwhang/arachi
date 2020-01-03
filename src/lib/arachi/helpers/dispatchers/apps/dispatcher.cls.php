@@ -23,7 +23,7 @@ class dispatcher
         }
         
         //Load local resources
-        if(FALSE === ($h_resources = @include_once(\local\config\path\DIR_ETC . '/resources.cfg.php'))) {
+        if(!(is_file(\local\config\path\DIR_ETC . '/resources.cfg.php') and $h_resources = include_once(\local\config\path\DIR_ETC . '/resources.cfg.php'))) {
             if(FALSE === ($h_resources = include_once($resource_cfg = \arachi\config\path\DIR_SRC_ETC . '/local/resources.cfg.php'))) {
                 return new \arachi\system\errors\crit(['message' => "Cannot load resource cfg: '$resource_cfg'."]);
             }

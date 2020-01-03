@@ -38,6 +38,7 @@ abstract class errors
         if(self::$b_system_keep_errors) {
             self::$ah_system_errors[$h_params['level']][] = [
                 'message' => $h_params['message'],
+                'code' => $h_params['code'] ?? NULL,
                 'ah_stack' => $this->_system_get_stack(),
             ];
         }

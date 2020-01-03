@@ -75,7 +75,16 @@ function arachi_shutdown(
     array $a_args = []
 ) {
 
+    if(!empty($h_error = error_get_last())) {
+        new \arachi\system\errors\php(['code' => $h_error['type'], 'message' => $h_error['message']]);
+    }
+
     if(!empty($GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'])) {
         include_once(\arachi\config\path\DIR_SRC_TPL . '/partial-profile.tpl.php');
     }
+}
+
+function arachi_handle($num, $str, $file, $line) {
+
+    new \arachi\system\errors\php(['code' => $num, 'message' => $str]);
 }

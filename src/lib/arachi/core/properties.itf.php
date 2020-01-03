@@ -17,7 +17,7 @@ interface obligations {
             'property' => [],
             'a_properties' => [],
         ]
-    );
+    ) : bool;
 
     /**
       *

@@ -69,8 +69,8 @@ trait implementations {
       *
       */
     static protected function _validate_param_rule(
-        $h_params,
-        $h_rules
+        array $h_params,
+        array $h_rules
     ) {
 
         //Exactly one param from the pool of 'only one' params is required.
@@ -103,8 +103,8 @@ trait implementations {
       *
       */
     static protected function _validate_param_definition(
-        &$h_params,
-        $h_args
+        array &$h_params,
+        array $h_args
     ) {
 
         foreach($h_args as $arg => $h_arg) {
@@ -149,8 +149,8 @@ trait implementations {
       */
     static protected function _validate_param_type(
         $m_param,
-        $arg,
-        $h_arg
+        string $arg,
+        array $h_arg
     ) {
 
         //Determine param type with 'type' arg

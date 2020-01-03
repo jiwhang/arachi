@@ -13,6 +13,9 @@ if(FALSE === include_once(\arachi\config\path\DIR_SRC_LIB . '/arachi.lib.php')) 
     return FALSE;
 }
 
+//Register error handler
+set_error_handler('\arachi\lib\arachi_handle');
+
 //Register shutdown handler
 register_shutdown_function('\arachi\lib\arachi_shutdown');
 

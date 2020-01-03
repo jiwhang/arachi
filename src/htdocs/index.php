@@ -10,12 +10,10 @@ if(empty($GLOBALS['\arachi\f_error_handler'])) {
 }
 
 //Load local config file.
-if(
-    FALSE === (@include_once($local_cfg = ARACHI_STARTING_DIR . '/etc/local.cfg.php')) and
-    FALSE === (include_once($local_cfg =  ARACHI_STARTING_DIR . '/vendor/arachi/src/etc/local.cfg.php'))
-) {
-        $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
-        goto ERROR;
+$local_cfg = is_file(ARACHI_STARTING_DIR . '/etc/local.cfg.php') ? ARACHI_STARTING_DIR . '/etc/local.cfg.php' : ARACHI_STARTING_DIR . '/vendor/arachi/src/etc/local.cfg.php';
+if(FALSE === (include_once($local_cfg))) {
+    $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
+    goto ERROR;
 }
 
 //In case something goes wrong before the app execution, register default error handler to avoid WSOD.

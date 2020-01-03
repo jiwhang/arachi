@@ -3,6 +3,7 @@ $o_system = new \arachi\system;
 $ah_summaries = $o_system->arachi_get_summary();
 $ah_errors = $o_system->arachi_get_error();
 ?>
+
 <h1>Messages:</h1>
 <?php if(!empty($GLOBALS['\arachi\a_messages'])) : ?>
 <ul>
@@ -29,12 +30,12 @@ $ah_errors = $o_system->arachi_get_error();
 </ul>
 <?php endif; ?>
 <hr>
-<?php foreach(['CRIT', 'ERROR', 'NOTICE', 'INFO', 'DEBUG'] as $error_level) : ?>
+<?php foreach(['PHP', 'CRIT', 'ERROR', 'WARN', 'NOTICE', 'INFO', 'DEBUG'] as $error_level) : ?>
 <h1><?= $error_level ?>:</h1>
   <?php if(!empty($ah_errors[$error_level])) : ?>
 <ul>
     <?php foreach($ah_errors[$error_level] as $h_error): ?>
-  <li><?= $h_error['message'] ?></li>
+  <li><?= nl2br($h_error['message']) ?>
       <?php if(!empty($h_error['ah_stack'])) : ?>
     <ul>
         <?php foreach($h_error['ah_stack'] as $h_trace) : ?>
@@ -46,7 +47,7 @@ $ah_errors = $o_system->arachi_get_error();
         <?php endforeach; ?>
     </ul>
       <?php endif; ?>
-  </li>
+  </li><br>
     <?php endforeach; ?>
 </ul>
   <?php endif; ?>

@@ -85,7 +85,7 @@ trait implementations {
             'property' => [],
             'a_properties' => [],
         ]
-    ) {
+    ) : bool {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
