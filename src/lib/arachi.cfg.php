@@ -25,4 +25,10 @@ if(!spl_autoload_register('\arachi\lib\arachi_autoload', TRUE, TRUE)) {
     return FALSE;
 }
 
+//Register composer autoloader
+$composer_autoloader = dirname(dirname(__DIR__)) . "/vendor/autoload.php";
+if(!include_once($composer_autoloader)) { 
+    $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot include composer autoloader '$composer_autoloader'";
+}
+
 return [];

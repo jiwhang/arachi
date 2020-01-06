@@ -9,6 +9,7 @@ namespace arachi\lib;
 function arachi_autoload($cls = NULL) {
 
     static $sh_autoloads = [];
+
     $file = NULL;
     $extension = NULL;
     $base_path = NULL;
@@ -23,12 +24,19 @@ function arachi_autoload($cls = NULL) {
     if($a_namespace[0] == 'arachi') {
     //core arachi lib
         $base_path = \arachi\config\path\DIR_SRC_LIB;
-    } elseif (defined("\\{$a_namespace[0]}\\config\\path\\DIR_BASE")) {
+    }
+    /*
+    elseif (defined("\\{$a_namespace[0]}\\config\\path\\DIR_BASE")) {
     //Other libs based on arachi
         $base_path = constant("\\{$a_namespace[0]}\\config\\path\\DIR_BASE");
-    } else {
-    //not a lib.
+    }
+    */
+    elseif($a_namespace[0] == 'apps') {
+    //Apps    
         $base_path = \local\config\path\DIR;
+    } else {
+    //Not arachi based lib.    
+        return FALSE;
     }
 
     /*
