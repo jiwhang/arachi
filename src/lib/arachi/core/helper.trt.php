@@ -40,8 +40,8 @@ trait implementations {
 
         //Inherit properties.
         foreach($h_params['a_inherited_properties'] as $property) {
-            $set_method = "arachi_set_$property";
-            $get_method = "arachi_get_$property";
+            $set_method = "set_$property";
+            $get_method = "get_$property";
             if(!is_callable([$o_obj, $set_method])) {
                 return new \arachi\system\errors\crit(['message' => get_class($o_obj) . "->$set_method() is not calllable."]);
             }

@@ -10,7 +10,10 @@ abstract class WWW
 
     use \arachi\capabilities\HTTP\implementations;
     
-    protected function _complete() {
+    protected function _complete(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
         //Set HTTP response code.
         if(empty($HTTP_response_code = $this->get_output(['output' => 'HTTP_response_code']))) {

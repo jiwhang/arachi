@@ -4,14 +4,14 @@
  */
 abstract class arachi
     implements
-    \arachi\core\params\obligations,
-    \arachi\core\reflection\obligations,
-    \arachi\core\helper\obligations,
-    \arachi\core\properties\obligations,
-    \arachi\core\meta\obligations,
-    \arachi\core\input\obligations,
-    \arachi\core\output\obligations,
-    \arachi\core\resources\obligations {
+        \arachi\core\params\obligations,
+        \arachi\core\reflection\obligations,
+        \arachi\core\helper\obligations,
+        \arachi\core\properties\obligations,
+        \arachi\core\meta\obligations,
+        \arachi\core\input\obligations,
+        \arachi\core\output\obligations,
+        \arachi\core\resources\obligations {
 
     use \arachi\core\params\implementations;
     use \arachi\core\reflection\implementations;
@@ -32,6 +32,7 @@ abstract class arachi
             'h_fields'     => [],
             'h_inputs'     => [],
             'h_resources'  => [],
+            'h_outputs'    => []
         ]
     ) {
 
@@ -60,5 +61,10 @@ abstract class arachi
         }
 
         return TRUE;
+    }
+
+    function __call($method, $m_args) {
+
+        trigger_error('Call to undefined method ' . get_class($this) . '::' . $method . '()', E_USER_ERROR);
     }
 }

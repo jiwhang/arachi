@@ -47,7 +47,7 @@ class dispatcher
         }
 
         //Register the app as a controller/provider process.
-        //From this point on, any errors should be handled by the app.
+        //From this point on, all ttpes of events should be handled by the app.
         new \arachi\system\processes\process(['type' => 'controller', 'o_process' => $o_app]);
         new \arachi\system\processes\process(['type' => 'resource_provider', 'o_process' => $o_app]);
         new \arachi\system\processes\process(['type' => 'input_provider', 'o_process' => $o_app]);

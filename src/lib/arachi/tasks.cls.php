@@ -10,4 +10,15 @@ abstract class tasks
 
     use \arachi\capabilities\executable\implementations;
 
+/*
+    public function __construct(array $h_params = []) {
+
+        if(!empty($h_params['h_config'])) {
+
+            
+        }
+
+    }
+ */
+
 }

@@ -10,22 +10,20 @@ abstract class WWW
 
     use \arachi\capabilities\HTTP\implementations;
 
-    protected function _initialize() {
+    protected function _initialize(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        /*
-        //Get config for the domain this app belongs to.
-        $ah_domain_configs = $this->_get_domain_config();
-        */
-
-        //Get config for this app.
+        //Get app level config.
         $h_app_config = $this->_get_config();
-        //$this->set_output(['output' => 'h_configs', 'value' => $h_configs]);
         
-        //Get environment.
+        //Get environment this app is running in.
         $environment = $this->_get_environment(['h_configs' => $h_app_config]);
-        $this->set_output(['output' => 'environment', 'value' => $environment]);
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
 
+        //$this->set_output(['output' => 'environment', 'value' => $environment]);
+        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
+        
         //merge configs
         $h_config = $this->_merge_config(
             [
@@ -34,6 +32,7 @@ abstract class WWW
                 'environment' => $environment,
             ]
         );
+
         /*
         //Merge inputs
         $h_inputs = $this->_override_inputs(
@@ -53,57 +52,62 @@ abstract class WWW
         );
         */
 
-        $this->set_output(['output' => 'h_configs', 'value' => $h_config]);
-        $this->set_input(['value' => $h_config['h_inputs'] ?? []]);
+        //$this->set_output(['output' => 'h_configs', 'value' => $h_config]);
+        //$this->set_input(['value' => $h_config['h_inputs'] ?? []]);
         $this->set_resource(['value' => $h_config['h_resources'] ?? []]);
         
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => ['h_configs' => $h_config]];
     }
 
-    protected function _prepare() {
-        
-        $h_configs = $this->get_output(['output' => 'h_configs']);
+    protected function _prepare(
+        array $h_params = [],
+        array $h_args = [
+            'h_configs' => [
+                'required' => TRUE,
+            ]
+        ]
+    ) {
+
+        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         //Get task object.
-        $o_task = $this->_get_task(['h_configs' => $h_configs]);
-        $this->set_output(['output' => 'o_task', 'value' => $o_task]);
+        if(\arachi\system::system_is_error($o_task = $this->_get_task(['h_configs' => $h_params['h_configs']]))) {
+            return new \arachi\system\errors\crit(['message' => "Cannot get a task object."]);
+        }
         new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => 'Task: ' .  get_class($o_task)]);
 
-        /*
-        $h_inputs = $this->get_input();
-        $h_resources =  $this->get_resource();
-        $h_output = $this->get_output();       
-
-        //Prepare the task for execution.
-        $this->_prepare_task(
-            [
-                'o_task' => $o_task,
-                'h_inputs' => $h_inputs,
-                'h_resources' => $h_resources,
-                'h_output' => $h_output,
-            ]
-        );
-        $this->set_output(['output' => 'o_task', 'value' => $o_task]);
-        */
-
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }
 
-    protected function _implement() {
+    protected function _implement(
+        array $h_params = [],
+        array $h_args = [
+            'o_task' => [
+                'required' => TRUE, 
+            ]
+        ]
+    ) {
 
-        $o_task = $this->get_output(['output' => 'o_task']);
+        $o_task = $h_params['o_task'];
 
         //Execute the task.
-        $this->_execute_task(['o_task' => $o_task]);
-        $this->set_output(['output' => 'o_task', 'value' => $o_task]);
+        if(\arachi\system::system_is_error($this->_execute_task(['o_task' => $o_task]))) {
+            return new \arachi\system\errors\crit(['message' => "Failed to execute a task."]);
+        }
         
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }
 
-    protected function _complete() {
+    protected function _complete(
+        array $h_params = [],
+        array $h_args = [
+            'o_task' => [
+                'required' => TRUE, 
+            ]
+        ]
+    ) {
 
-        $environment = $this->get_output(['output' => 'environment']);
-        $o_task = $this->get_output(['output' => 'o_task']);
+        $o_task = $h_params['o_task'];
         
         //Set HTTP response code
         if(empty($HTTP_response_code = $o_task->HTTP_get_response_code())) {

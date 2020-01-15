@@ -79,54 +79,84 @@ trait implementations {
         ],
     ];
 
-    protected function _initialize() {
+    protected function _initialize(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _authenticate() {
+    protected function _authenticate(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _validate() {
+    protected function _validate(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
-        return TRUE; 
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _translate() {
+    protected function _translate(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
-        return TRUE; 
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _authorize() {
+    protected function _authorize(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
-        return TRUE; 
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _prepare() {
+    protected function _prepare(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
-        return TRUE; 
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _implement() {
+    protected function _implement(
+        array $h_params = [],
+        array $h_args = []
+    ) {
         
-        return TRUE; 
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _build() {
+    protected function _build(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        return TRUE;        
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _complete() {
+    protected function _complete(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        return TRUE;        
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _cleanup() {
+    protected function _cleanup(
+        array $h_params = [],
+        array $h_args = []
+    ) {
 
-        return TRUE;        
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
     protected function _is_phase_success(
@@ -179,6 +209,9 @@ trait implementations {
         array $h_params = [],
         array $h_args = [
             'phase' => [],
+            'h_params' => [
+                'default' => [],              
+            ]
         ]
     ) {
 
@@ -190,12 +223,14 @@ trait implementations {
         }
 
         $b_phase_found = FALSE;
+        $h_params = $h_params['h_params'];
         foreach($hh_phases as $phase => $h_phase) {
 
             //If phases specified, we need to start from the specified phase.
             if(!empty($h_params['phase']) and $h_params['phase'] == $phase) {
                 $b_phase_found = TRUE;
             }
+
             //The specified phase not found yet, move on to the next phase.
             if(!empty($h_params['phase']) and !$b_phase_found) {
                 continue;
@@ -206,16 +241,20 @@ trait implementations {
                 continue;
             }
 
-            //if this phase callable, fire CRIT.
+            //if this phase is not callable, fire CRIT.
             if(!method_exists($this, $h_phase['callback']) or !is_callable([$this, $h_phase['callback']])) {
                 return new \arachi\system\errors\crit(['message' => "Failed to run the phase: $phase. The callback: {$h_phase['callback']} is not callable."]);
             }
 
             new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase started: '$phase'"]);
+            
             //Call the callback for the pahse.
-            $m_return = $this->{$h_phase['callback']}();
+            $m_return = $this->call_callback(['callback' => $h_phase['callback'], 'h_params' => $h_params]);
+            //$m_return = $this->{$h_phase['callback']}();
+
             new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase ended: '$phase'"]);
-            //This phase failed to run, return.
+           
+           //This phase failed to run, return.
             if(\arachi\system::system_is_error($m_return) or $m_return === FALSE) {
                 new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: 'FAILED'"]);
                 return $m_return;
@@ -235,8 +274,38 @@ trait implementations {
                 return $this->_run(['phase' => $m_return]);
             }
 
-            //Successfully ran the pahse, move on to the next phase.
+            if(
+                is_array($m_return) and
+                !empty($m_return['phase']) and
+                !empty($hh_phases[$m_return['phase']])
+            ) {
+
+                $h_params = $m_return['h_params'] ?? [];
+
+                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: JUMPING to '$m_return'"]);
+                return $this->_run(['phase' => $m_return, 'h_params' => $h_params]);
+            }
+
+            if(is_string($m_return) and !empty($hh_phases[$m_return])) {
+                return $this->_run(['phase' => $m_return]);
+            }
+
+            //Successfully ran the phase, move on to the next phase.
             if($m_return === TRUE) {
+                $h_params = [];
+                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: 'SUCCESS'"]);
+                continue;
+            }
+
+            //Successfully ran the phase with h_params, move on to the next phase.
+            if(
+                is_array($m_return) and
+                isset($m_return['return']) and
+                $m_return['return'] === TRUE
+            ) {
+                if(isset($m_return['h_params'])) {
+                    $h_params = $m_return['h_params'];
+                }
                 new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Phase status: 'SUCCESS'"]);
                 continue;
             }

@@ -109,7 +109,7 @@ abstract class apps
         */
 
         $h_merged_config = array_replace_recursive($h_params['h_app_config'], $h_params['h_app_config']['h_environments'][$h_params['environment']] ?? []);
-        unset($h_merged_config['h_environments']);
+        //unset($h_merged_config['h_environments']);
 
         return $h_merged_config;
     }
@@ -179,14 +179,14 @@ abstract class apps
 
         //No task routes defined for this app
         if(empty($h_params['h_configs']['h_routes'])) {
-            return new \arachi\system\errors\warning(['message' => "No task routes are defined."]);
+            return new \arachi\system\errors\error(['message' => "No task routes are defined."]);
         }
 
         $o_router = $this->get_resource_object(['type' => 'helpers/routers']);
 
         //Try to map a route to a task.
         if(\arachi\system::system_is_error($o_task = $o_router->route(['h_routes' => $h_params['h_configs']['h_routes']]))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot map a route to a task."]);
+            return new \arachi\system\errors\error(['message' => "Cannot map a route to a task."]);
         }
 
         return $o_task;
@@ -232,7 +232,7 @@ abstract class apps
 
         //Execute the task
         if($h_params['o_task']->execute() !== TRUE) {
-            return new \arachi\system\errors\crit(['message' => "A task failed to execute."]);
+            return new \arachi\system\errors\error(['message' => "A task failed to execute."]);
         }
 
         //Execution was successful.

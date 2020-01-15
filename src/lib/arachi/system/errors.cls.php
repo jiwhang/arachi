@@ -81,7 +81,7 @@ abstract class errors
         
         if(
             $o_controller = self::system_get_process(['type' => 'controller']) and
-            is_callable([$o_controller, $method])
+            method_exists($o_controller, $method)
         ) {
             return $o_controller->$method();
         }
