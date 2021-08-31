@@ -10,7 +10,7 @@ if(empty($GLOBALS['\arachi\f_error_handler'])) {
 }
 
 //Load local config file.
-$local_cfg = is_file(ARACHI_STARTING_DIR . '/etc/local.cfg.php') ? ARACHI_STARTING_DIR . '/etc/local.cfg.php' : ARACHI_STARTING_DIR . '/vendor/arachi/src/etc/local.cfg.php';
+$local_cfg = is_file(ARACHI_STARTING_DIR . '/etc/local.cfg.php') ? ARACHI_STARTING_DIR . '/etc/local.cfg.php' : ARACHI_STARTING_DIR . '/vendor/arachi/arachi/src/etc/local.cfg.php';
 if(FALSE === (include_once($local_cfg))) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
     goto ERROR;

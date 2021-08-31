@@ -5,19 +5,19 @@ namespace local\config\path;
  * Defines base directory for local.
  * @var string
  */
-define(__NAMESPACE__ . '\DIR_BASE', dirname(__DIR__, 6));
+define(__NAMESPACE__ . '\DIR_BASE', dirname(__DIR__, 7));
 
 /**
  * Defines directory for local.
  * @var string
  */
-define(__NAMESPACE__ . '\DIR', dirname(__DIR__, 5));
+define(__NAMESPACE__ . '\DIR', dirname(__DIR__, 6));
 
 /**
  * Defines directory for local.
  * @var string
  */
-define(__NAMESPACE__ . '\DIR_HTDOCS', DIR . '/htdocs');
+define(__NAMESPACE__ . '\DIR_HTDOCS', constant(__NAMESPACE__ . '\DIR') . '/htdocs');
 
 /**
  *  Defines directory for local.

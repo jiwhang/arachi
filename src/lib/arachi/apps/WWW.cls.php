@@ -26,11 +26,8 @@ abstract class WWW
         
         //merge configs
         $h_config = $this->_merge_config(
-            [
-                //'ah_domain_configs' => $ah_domain_configs,
-                'h_app_config' => $h_app_config,
-                'environment' => $environment,
-            ]
+            h_app_config: $h_app_config,
+            environment: $environment
         );
 
         /*

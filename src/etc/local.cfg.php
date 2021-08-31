@@ -16,7 +16,7 @@ if(FALSE === include_once($local_paths_cfg = __DIR__ . '/local/paths.cfg.php')) 
 }
 
 //Load arachi cfg
-if(FALSE === include_once($arachi_cfg = \local\config\path\DIR_VENDOR . '/arachi/src/lib/arachi.cfg.php')) {
+if(FALSE === include_once($arachi_cfg = \local\config\path\DIR_VENDOR . '/arachi/arachi/src/lib/arachi.cfg.php')) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ") Cannot load arachi cfg: '$arachi_cfg'";
     return FALSE;
 }

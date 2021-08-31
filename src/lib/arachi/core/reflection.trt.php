@@ -122,7 +122,7 @@ trait implementations {
 
         $a_namespaces = explode('\\', get_called_class());
         
-        return implode($a_namespaces, '/');
+        return implode('/', $a_namespaces);
     }
 
     /**

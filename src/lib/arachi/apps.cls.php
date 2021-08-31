@@ -74,14 +74,17 @@ abstract class apps
     }
     
     protected function _merge_config(
-        array $h_params = [],
-        array $h_args = [
+        string $environment,
+        array $h_app_config = [],
+        //array $h_params = [],
+        //array $h_args = [
             /*
             'ah_domain_configs' => [
                 'required' => TRUE,
                 'default' => [], 
             ],
             */
+            /*
             'h_app_config' => [
                 'required' => TRUE,
                 'default' => TRUE,
@@ -90,9 +93,10 @@ abstract class apps
                 'required' => TRUE,
             ],
         ]
+        */
     ) {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         /*
         //Merge domain configs
@@ -108,7 +112,7 @@ abstract class apps
         $h_merged_config = array_replace_recursive($h_merged_app_config, $h_params['h_app_config']['h_environments'][$h_params['environment']] ?? []);
         */
 
-        $h_merged_config = array_replace_recursive($h_params['h_app_config'], $h_params['h_app_config']['h_environments'][$h_params['environment']] ?? []);
+        $h_merged_config = array_replace_recursive($h_app_config, $h_app_config['h_environments'][$h_params['environment']] ?? []);
         //unset($h_merged_config['h_environments']);
 
         return $h_merged_config;

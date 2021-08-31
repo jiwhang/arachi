@@ -4,7 +4,7 @@ namespace arachi\system\errors;
 /*
  *
  */
-class warning
+class warn
     extends \arachi\system\errors {
 
     /**
