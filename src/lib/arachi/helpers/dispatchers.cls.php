@@ -3,5 +3,5 @@ namespace arachi\helpers;
 
 abstract class dispatchers
     extends \arachi\helpers
-    implements \arachi\helpers\dispatchers\obligations {
+    implements \arachi\helpers\dispatchers\contracts {
 }

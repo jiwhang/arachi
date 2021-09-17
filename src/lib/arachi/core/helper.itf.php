@@ -4,7 +4,7 @@ namespace arachi\core\helper;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /*
     public function arachi_create_slug(

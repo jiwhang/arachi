@@ -4,7 +4,7 @@ namespace arachi\capabilities\WWW\query_string;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     public function WWW_get_query_string(
         array $h_params = [],

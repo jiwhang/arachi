@@ -4,7 +4,7 @@ namespace arachi\helpers\dispatchers;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     public function dispatch(
         array $h_params = [],

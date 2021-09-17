@@ -4,7 +4,7 @@ namespace arachi\capabilities\HTTP;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     public function HTTP_get_response_code(
         array $h_params = [],

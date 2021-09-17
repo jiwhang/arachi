@@ -4,7 +4,7 @@ namespace arachi\core\reflection;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

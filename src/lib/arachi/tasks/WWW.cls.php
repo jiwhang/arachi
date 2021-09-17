@@ -6,7 +6,7 @@ namespace arachi\tasks;
  */
 abstract class WWW
     extends \arachi\tasks
-    implements \arachi\capabilities\HTTP\obligations {
+    implements \arachi\capabilities\HTTP\contracts {
 
     use \arachi\capabilities\HTTP\implementations;
     

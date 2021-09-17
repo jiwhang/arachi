@@ -4,7 +4,7 @@ namespace arachi\capabilities\executable;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

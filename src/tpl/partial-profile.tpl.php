@@ -42,7 +42,7 @@ $ah_errors = $o_system->arachi_get_error();
       <li>
         <font color="navy"><?= $h_trace['file'] ?></font>
         <font color="green"><?= " {$h_trace['line']}" ?></font>
-        <font color="red"><?= " {$h_trace['class']}->{$h_trace['function']}()"; ?></font>
+        <font color="red"><?= $h_trace['class'] ? "{$h_trace['class']}->{$h_trace['function']}()" : "{$h_trace['function']}()"; ?></font>
       </li>
         <?php endforeach; ?>
     </ul>

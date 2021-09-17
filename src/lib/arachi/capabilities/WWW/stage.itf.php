@@ -4,7 +4,7 @@ namespace arachi\capabilities\WWW\stage;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     public function WWW_goto_stage(
         array $h_params = [],

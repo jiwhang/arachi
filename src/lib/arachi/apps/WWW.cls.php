@@ -6,7 +6,7 @@ namespace arachi\apps;
  */
 abstract class WWW
     extends \arachi\apps 
-    implements \arachi\capabilities\HTTP\obligations {
+    implements \arachi\capabilities\HTTP\contracts {
 
     use \arachi\capabilities\HTTP\implementations;
 
@@ -68,7 +68,8 @@ abstract class WWW
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         //Get task object.
-        if(\arachi\system::system_is_error($o_task = $this->_get_task(['h_configs' => $h_params['h_configs']]))) {
+        $o_task = $this->_get_task(['h_configs' => $h_params['h_configs']]);
+        if(\arachi\system::system_is_error($o_task)) {
             return new \arachi\system\errors\crit(['message' => "Cannot get a task object."]);
         }
         new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => 'Task: ' .  get_class($o_task)]);

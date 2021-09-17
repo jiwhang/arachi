@@ -6,7 +6,7 @@ namespace arachi;
  */
 abstract class tasks
     extends \arachi
-    implements \arachi\capabilities\executable\obligations {
+    implements \arachi\capabilities\executable\contracts {
 
     use \arachi\capabilities\executable\implementations;
 

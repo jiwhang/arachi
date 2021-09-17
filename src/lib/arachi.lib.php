@@ -50,7 +50,7 @@ function arachi_autoload($cls = NULL) {
     //Trait
         $extension = 'trt';
         array_pop($a_namespace);
-    } elseif($namespace_last == 'obligations') {
+    } elseif($namespace_last == 'contracts') {
     //Interface
         $extension = 'itf';
         array_pop($a_namespace);

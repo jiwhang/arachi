@@ -4,7 +4,7 @@ namespace arachi\core\input;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

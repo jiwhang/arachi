@@ -4,6 +4,6 @@ namespace arachi\capabilities\www\form;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
 }

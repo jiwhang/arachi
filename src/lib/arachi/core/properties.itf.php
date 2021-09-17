@@ -4,7 +4,7 @@ namespace arachi\core\properties;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

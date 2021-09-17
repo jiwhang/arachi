@@ -4,7 +4,7 @@ namespace arachi\capabilities\WWW\templating;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     
     public function WWW_validate_tpl();

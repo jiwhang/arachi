@@ -4,6 +4,6 @@ namespace arachi\capabilities\persistable;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
 }

@@ -6,12 +6,12 @@ namespace arachi;
  */
 class system {
 
-    static protected $b_system_keep_errors= TRUE;
-    static protected $b_system_keep_summaries = TRUE;
-    static protected $ah_system_errors = [];
-    static protected $ah_system_summaries = [];
-    static protected $h_system_handlers = [];
-    static protected $ho_system_processes = [];
+    static protected bool $b_system_keep_errors= TRUE;
+    static protected bool $b_system_keep_summaries = TRUE;
+    static protected array $ah_system_errors = [];
+    static protected array $ah_system_summaries = [];
+    static protected array $h_system_handlers = [];
+    static protected array $ho_system_processes = [];
 
     /**
       *
@@ -36,19 +36,17 @@ class system {
       *
       *
       */
-    protected function _system_get_type(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+      protected function _system_get_type() : string {
 
         $a_types = explode('\\', get_class($this));
         if($a_types[0] == 'arachi') {
             return $a_types[2];
         }
+
         return $a_types[1];
     }
 
-    public static function system_is_error($m_arg) {
+    public static function system_is_error(mixed $m_arg) : bool|\arachi\system\errors\error {
 
         //Is this arachi error object?
         if($m_arg instanceof \arachi\system\errors\error) {
@@ -58,17 +56,17 @@ class system {
         return FALSE;
     }
 
-    public static function system_is_warning($m_arg) {
+    public static function system_is_warning(mixed $m_arg) : bool|\arachi\system\errors\warn {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\warning) {
+        if($m_arg instanceof \arachi\system\errors\warn) {
             return $m_arg;
         }
 
         return FALSE;
     }
 
-    public static function system_is_notice($m_arg) {
+    public static function system_is_notice(mixed $m_arg) : bool|\arachi\system\errors\notice  {
 
         //Is this arachi error object?
         if($m_arg instanceof \arachi\system\errors\notice) {
@@ -78,7 +76,7 @@ class system {
         return FALSE;
     }
 
-    public static function system_is_info($m_arg) {
+    public static function system_is_info(mixed $m_arg) : bool|\arachi\system\errors\info  {
 
         //Is this arachi error object?
         if($m_arg instanceof \arachi\system\errors\info) {
@@ -88,7 +86,7 @@ class system {
         return FALSE;
     }
 
-    public static function system_is_debug($m_arg) {
+    public static function system_is_debug(mixed $m_arg) : bool|\arachi\system\errors\debug {
 
         //Is this arachi error object?
         if($m_arg instanceof \arachi\system\errors\debug) {
@@ -114,34 +112,20 @@ class system {
        return FALSE; 
     }
 
-    static public function system_get_handler(
-        array $h_params = [],
-        array $h_args = [
-            'level' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
+    static public function system_get_handler(string $level) : callable|bool {
 
-        if(!empty(self::$h_system_handlers[$h_params['level']])) {
-            return self::$h_system_handlers[$h_params['level']];
+        if(!empty(self::$h_system_handlers[$level])) {
+            return self::$h_system_handlers[$level];
         }
 
         return FALSE; 
     }
-
-    public function arachi_get_summary(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    public function arachi_get_summary() : array {
 
         return self::$ah_system_summaries;
     }
 
-    public function arachi_get_error(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    public function arachi_get_error() : array {
 
         return self::$ah_system_errors;
     }

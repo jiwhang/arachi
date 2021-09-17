@@ -86,7 +86,7 @@ abstract class errors
             return $o_controller->$method();
         }
 
-        if($f_handler = self::system_get_handler(['level' => $error_level])) {
+        if($f_handler = self::system_get_handler(level: $error_level)) {
             return $f_handler();
         }
 

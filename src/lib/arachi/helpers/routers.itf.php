@@ -4,7 +4,7 @@ namespace arachi\helpers\routers;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     public function route(
         array $h_params = [],

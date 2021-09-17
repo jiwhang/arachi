@@ -4,14 +4,14 @@
  */
 abstract class arachi
     implements
-        \arachi\core\params\obligations,
-        \arachi\core\reflection\obligations,
-        \arachi\core\helper\obligations,
-        \arachi\core\properties\obligations,
-        \arachi\core\meta\obligations,
-        \arachi\core\input\obligations,
-        \arachi\core\output\obligations,
-        \arachi\core\resources\obligations {
+        \arachi\core\params\contracts,
+        \arachi\core\reflection\contracts,
+        \arachi\core\helper\contracts,
+        \arachi\core\properties\contracts,
+        \arachi\core\meta\contracts,
+        \arachi\core\input\contracts,
+        \arachi\core\output\contracts,
+        \arachi\core\resources\contracts {
 
     use \arachi\core\params\implementations;
     use \arachi\core\reflection\implementations;

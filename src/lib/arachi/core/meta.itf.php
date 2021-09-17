@@ -4,7 +4,7 @@ namespace arachi\core\meta;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

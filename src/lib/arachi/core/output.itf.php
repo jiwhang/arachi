@@ -4,7 +4,7 @@ namespace arachi\core\output;
 /*
  *
  */
-interface obligations {
+interface contracts {
 
     /**
       *

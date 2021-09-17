@@ -1,4 +1,5 @@
 <?php
+declare(strict_types = 1);
 //Default error handler
 if(empty($GLOBALS['\arachi\f_error_handler'])) {
     $GLOBALS['\arachi\f_error_handler'] = function() {
