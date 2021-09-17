@@ -6,10 +6,7 @@ namespace arachi\capabilities\HTTP;
  */
 trait implementations {
 
-    public function HTTP_get_response_code(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    public function HTTP_get_response_code() {
 
         return $this->get_output(['output' => 'HTTP_response_code']);
     }
@@ -30,10 +27,7 @@ trait implementations {
         return TRUE;
     }
 
-    public function HTTP_get_header(
-        array $h_params = [],
-        array $h_args = []   
-    ) {
+    public function HTTP_get_header() {
 
         return $this->get_output(['output' => 'a_HTTP_headers']) ?? [];
 
@@ -99,10 +93,7 @@ trait implementations {
        return TRUE;
     }
 
-    public function HTTP_get_scheme(
-        array $h_params = [],
-        array $h_args = []   
-    ) {
+    public function HTTP_get_scheme() {
 
         if(
             (!empty($_SERVER['HTTPS']) and strtolower($_SERVER['HTTPS']) != 'off') or
@@ -114,10 +105,7 @@ trait implementations {
         return 'http';
     }
 
-    public function HTTP_get_content(
-        array $h_params = [],
-        array $h_args = []   
-    ) {
+    public function HTTP_get_content() {
 
         return $this->get_output(['output' => 'HTTP_content']);
     }
@@ -176,19 +164,12 @@ trait implementations {
         return FALSE;
     }
 
-    public function HTTP_get_query_string(
-        array $h_params = [],
-        array $h_args = []   
-    ) {
+    public function HTTP_get_query_string() {
 
         return $this->get_output(['output' => 'h_HTTP_query_strings']) ?? [];
     }
 
-    public function HTTP_load_query_string(
-        array $h_params = [],
-        array $h_args = []
-    ) {
-
+    public function HTTP_load_query_string() {
 
         $h_HTTP_query_strings = [
             'get' => $_GET,

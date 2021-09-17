@@ -78,10 +78,7 @@ function arachi_autoload($cls = NULL) {
  *
  *
  */
-function arachi_shutdown(
-    array $h_params = [],
-    array $a_args = []
-) {
+function arachi_shutdown() {
 
     if(!empty($h_error = error_get_last())) {
         new \arachi\system\errors\php(['code' => $h_error['type'], 'message' => $h_error['message']]);

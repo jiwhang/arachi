@@ -4,12 +4,7 @@ namespace arachi\helpers\dispatchers\apps;
 class dispatcher
     extends \arachi\helpers\dispatchers\apps {
 
-    public function dispatch(
-        array $h_params = [],
-        array $h_args = []
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);        
+    public function dispatch() {
 
         /* 
         if(!defined('\local\config\path\DIR_ETC')) {

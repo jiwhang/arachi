@@ -318,10 +318,7 @@ trait implementations {
         return TRUE;
     }
 
-    public function execute(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    public function execute() {
 
         //Start the execution clock
         $this->_start_execution_time();
