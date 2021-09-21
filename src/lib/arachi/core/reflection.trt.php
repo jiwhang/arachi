@@ -4,6 +4,11 @@ namespace arachi\core\reflection;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+use arachi\system\summaries\summary;
+use ReflectionClass;
+
 trait implementations {
 
     /**
@@ -169,7 +174,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
-        $o_rfl = new \ReflectionClass($h_params['cls']);
+        $o_rfl = new ReflectionClass($h_params['cls']);
 
         return $o_rfl->IsInstantiable();
     }
@@ -198,7 +203,7 @@ trait implementations {
         $o_resource = empty($h_params['resource']) ? $this : $this->get_resource_object(['type' => $h_params['resource']]);
         if(method_exists($o_resource, $h_params['callback']) and is_callable([$o_resource, $h_params['callback']])) {
             if(!empty($h_params['b_summary'])) {
-                new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Calling callback: {$h_params['callback']}"]);
+                new summary(['o_obj' => $this, 'message' => "Calling callback: {$h_params['callback']}"]);
             }
             $return = $o_resource->{$h_params['callback']}($h_params['h_params']);
             if($h_params['return_as'] == 'array') {
@@ -214,6 +219,6 @@ trait implementations {
             return $h_params['m_return'] ?? TRUE;
         }
 
-        return new \arachi\system\errors\crit(['message' => "Cannot call callback '{$h_params['callback']}'."]);
+        return new crit(['message' => "Cannot call callback '{$h_params['callback']}'."]);
     }
 }

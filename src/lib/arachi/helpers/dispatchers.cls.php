@@ -1,7 +1,10 @@
 <?php
 namespace arachi\helpers;
 
+use arachi\helpers;
+use arachi\helpers\dispatchers\contracts;
+
 abstract class dispatchers
-    extends \arachi\helpers
-    implements \arachi\helpers\dispatchers\contracts {
+    extends helpers
+    implements contracts {
 }

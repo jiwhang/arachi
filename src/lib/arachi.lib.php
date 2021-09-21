@@ -1,6 +1,12 @@
 <?php
 namespace arachi\lib;
 
+use arachi\system\errors\crit;
+use arachi\system\errors\php;
+use const arachi\config\path\DIR_SRC_LIB;
+use const arachi\config\path\DIR_SRC_TPL;
+use const local\config\path\DIR;
+
 /**
  *
  *
@@ -23,7 +29,7 @@ function arachi_autoload($cls = NULL) {
     //Figure out base bath
     if($a_namespace[0] == 'arachi') {
     //core arachi lib
-        $base_path = \arachi\config\path\DIR_SRC_LIB;
+        $base_path = DIR_SRC_LIB;
     }
     /*
     elseif (defined("\\{$a_namespace[0]}\\config\\path\\DIR_BASE")) {
@@ -33,7 +39,7 @@ function arachi_autoload($cls = NULL) {
     */
     elseif($a_namespace[0] == 'apps') {
     //Apps    
-        $base_path = \local\config\path\DIR;
+        $base_path = DIR;
     } else {
     //Not arachi based lib.    
         return FALSE;
@@ -66,7 +72,7 @@ function arachi_autoload($cls = NULL) {
     $file = "$base_path/$path.$extension.php";
     if(FALSE === include_once($file)) {
         $sh_autoloads[] = ['result' => FALSE, 'file' => $file];
-        return new \arachi\system\errors\crit(['message' => "Cannot autoload '$file'."]);
+        return new crit(['message' => "Cannot autoload '$file'."]);
     }
     $sh_autoloads[] = ['result' => TRUE, 'file' => $file];
 
@@ -81,15 +87,15 @@ function arachi_autoload($cls = NULL) {
 function arachi_shutdown() {
 
     if(!empty($h_error = error_get_last())) {
-        new \arachi\system\errors\php(['code' => $h_error['type'], 'message' => $h_error['message']]);
+        new php(['code' => $h_error['type'], 'message' => $h_error['message']]);
     }
 
     if(!empty($GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'])) {
-        include_once(\arachi\config\path\DIR_SRC_TPL . '/partial-profile.tpl.php');
+        include_once(DIR_SRC_TPL . '/partial-profile.tpl.php');
     }
 }
 
 function arachi_handle($num, $str, $file, $line) {
 
-    new \arachi\system\errors\php(['code' => $num, 'message' => $str]);
+    new php(['code' => $num, 'message' => $str]);
 }

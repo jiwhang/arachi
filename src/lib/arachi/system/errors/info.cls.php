@@ -4,8 +4,11 @@ namespace arachi\system\errors;
 /*
  *
  */
+
+use arachi\system\errors;
+
 class info
-    extends \arachi\system\errors {
+    extends errors {
 
     /**
       *
@@ -23,7 +26,7 @@ class info
 
         parent::__construct(
             [
-                'message' => $h_params['message']) ?? NULL,
+                'message' => $h_params['message'] ?? NULL,
                 'code' => $h_params['code'] ?? NULL,
                 'level' => 'INFO',
             ]

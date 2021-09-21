@@ -4,16 +4,25 @@ namespace arachi\apps;
 /*
  *
  */
-abstract class WWW
-    extends \arachi\apps 
-    implements \arachi\capabilities\HTTP\contracts {
 
-    use \arachi\capabilities\HTTP\implementations;
+use arachi\apps;
+use arachi\capabilities\HTTP\contracts;
+use arachi\capabilities\HTTP\implementations;
+use arachi\system;
+use arachi\system\errors;
+use arachi\system\errors\crit;
+use arachi\system\summaries\summary;
+
+abstract class WWW
+    extends apps
+    implements contracts {
+
+    use implementations;
 
     protected function _initialize(
         array $h_params = [],
         array $h_args = []
-    ) {
+    ): array | errors {
 
         //Get app level config.
         $h_app_config = $this->_get_config();
@@ -22,7 +31,7 @@ abstract class WWW
         $environment = $this->_get_environment(['h_configs' => $h_app_config]);
 
         //$this->set_output(['output' => 'environment', 'value' => $environment]);
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
+        new summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
         
         //merge configs
         $h_config = $this->_merge_config(
@@ -63,16 +72,16 @@ abstract class WWW
                 'required' => TRUE,
             ]
         ]
-    ) {
+    ): array | errors {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         //Get task object.
         $o_task = $this->_get_task(['h_configs' => $h_params['h_configs']]);
-        if(\arachi\system::system_is_error($o_task)) {
-            return new \arachi\system\errors\crit(['message' => "Cannot get a task object."]);
+        if(system::system_is_error($o_task)) {
+            return new crit(['message' => 'Cannot get a task object.']);
         }
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => 'Task: ' .  get_class($o_task)]);
+        new summary(['o_obj' => $this, 'message' => 'Task: ' .  get_class($o_task)]);
 
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }
@@ -84,13 +93,13 @@ abstract class WWW
                 'required' => TRUE, 
             ]
         ]
-    ) {
+    ): array | errors {
 
         $o_task = $h_params['o_task'];
 
         //Execute the task.
-        if(\arachi\system::system_is_error($this->_execute_task(['o_task' => $o_task]))) {
-            return new \arachi\system\errors\crit(['message' => "Failed to execute a task."]);
+        if(system::system_is_error($this->_execute_task(['o_task' => $o_task]))) {
+            return new crit(['message' => 'Failed to execute a task.']);
         }
         
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
@@ -103,13 +112,13 @@ abstract class WWW
                 'required' => TRUE, 
             ]
         ]
-    ) {
+    ): bool | errors {
 
         $o_task = $h_params['o_task'];
         
         //Set HTTP response code
         if(empty($HTTP_response_code = $o_task->HTTP_get_response_code())) {
-            return new \arachi\system\errors\crit(['message' => 'HTTP response code is not set by a task.']);
+            return new crit(['message' => 'HTTP response code is not set by a task.']);
         }
         $this->_HTTP_set_response_code(['code' => $HTTP_response_code]);
 
@@ -129,8 +138,8 @@ abstract class WWW
         $this->_HTTP_dispatch_content();
 
         //Write summary
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "HTTP code: " . http_response_code()]);
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "HTTP headers: " . implode(', ', headers_list())]);
+        new summary(['o_obj' => $this, 'message' => 'HTTP code: ' . http_response_code()]);
+        new summary(['o_obj' => $this, 'message' => 'HTTP headers: ' . implode(', ', headers_list())]);
         
         return TRUE;
     }

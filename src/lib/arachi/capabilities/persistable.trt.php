@@ -1,17 +1,17 @@
 <?php
 namespace arachi\capabilities\persistable;
 
-use \Illuminate\Database\Capsule\Manager as capsule;
-use \Illuminate\Database\Eloquent\Model as model;
+use Illuminate\Database\Capsule\Manager as capsule;
+use Illuminate\Database\Eloquent\Model as model;
 
 $o_capsule = new capsule;
 $o_capsule->addConnection(
     [
-       "driver" => "mysql",
-       "host" =>"127.0.0.1",
-       "database" => "arachi.truecoder.org",
-       "username" => "arachi.truecoder.org",
-       "password" => "arachi.truecoder.org"
+       'driver' => 'mysql',
+       'host' => '127.0.0.1',
+       'database' => 'arachi.truecoder.org',
+       'username' => 'arachi.truecoder.org',
+       'password' => 'arachi.truecoder.org'
     ]
 );
 $o_capsule->setAsGlobal();

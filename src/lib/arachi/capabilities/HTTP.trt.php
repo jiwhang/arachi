@@ -4,6 +4,9 @@ namespace arachi\capabilities\HTTP;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
     public function HTTP_get_response_code() {
@@ -78,7 +81,7 @@ trait implementations {
  
         //Get response code
         if(empty($HTTP_response_code = $this->HTTP_get_response_code())) {
-            return new \arachi\system\errors\crit(['message' => 'Cannot dispatch HTTP header: response code is not set.']);
+            return new crit(['message' => 'Cannot dispatch HTTP header: response code is not set.']);
         }
         http_response_code($HTTP_response_code);
         
@@ -274,7 +277,7 @@ trait implementations {
                 return [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be an array.", 'query_string' => $h_params['query_string']]];
             break;
             default:
-                return new \arachi\system\errors\crit(['message' => "Cannot validate type of the query string '{$h_params['query_string']}', type '{$h_params['type']}' is unknown."]);
+                return new crit(['message' => "Cannot validate type of the query string '{$h_params['query_string']}', type '{$h_params['type']}' is unknown."]);
             break;
         }
         return FALSE;

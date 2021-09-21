@@ -4,8 +4,11 @@ namespace arachi\system\summaries;
 /*
  *
  */
+
+use arachi\system;
+
 class summary
-    extends \arachi\system{
+    extends system{
 
     /**
       *

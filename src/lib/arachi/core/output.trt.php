@@ -4,9 +4,12 @@ namespace arachi\core\output;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
-    protected $h_arachi_output = [];
+    protected array $h_arachi_output = [];
 
     /**
       *
@@ -37,7 +40,7 @@ trait implementations {
             return $this->get_property(['property' => 'h_arachi_output', 'a_keys' => $h_params['a_outputs']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
@@ -67,7 +70,7 @@ trait implementations {
             return $this->set_property(['property' => 'h_arachi_output', 'h_values' => $h_params['h_output']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
@@ -97,7 +100,7 @@ trait implementations {
         }
         */
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
@@ -121,7 +124,7 @@ trait implementations {
 
         //Only arrays can be merged.
         if(!is_array($h_params['value'])) {
-            return new \arachi\system\errors\crit(['message' => 'Only array output values can be merged']);
+            return new crit(['message' => 'Only array output values can be merged']);
         }
 
         //Get specified output
@@ -133,7 +136,7 @@ trait implementations {
         }
         //Only arrays can be merged.
         if(!is_array($h_output)) {
-            return new \arachi\system\errors\crit(['message' => 'Only array output values can be merged']);
+            return new crit(['message' => 'Only array output values can be merged']);
         }
 
         return $this->set_property(

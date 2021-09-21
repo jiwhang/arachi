@@ -4,20 +4,28 @@ namespace arachi\tasks;
 /*
  *
  */
-abstract class WWW
-    extends \arachi\tasks
-    implements \arachi\capabilities\HTTP\contracts {
 
-    use \arachi\capabilities\HTTP\implementations;
+use arachi\capabilities\HTTP\contracts;
+use arachi\capabilities\HTTP\implementations;
+use arachi\system\errors;
+use arachi\system\errors\crit;
+use arachi\system\summaries\summary;
+use arachi\tasks;
+
+abstract class WWW
+    extends tasks
+    implements contracts {
+
+    use implementations;
     
     protected function _complete(
         array $h_params = [],
         array $h_args = []
-    ) {
+    ): bool | errors {
         
         //Set HTTP response code.
         if(empty($HTTP_response_code = $this->get_output(['output' => 'HTTP_response_code']))) {
-            return new \arachi\system\errors\crit(['message' => 'HTTP response code is not set.']);
+            return new crit(['message' => 'HTTP response code is not set.']);
         }
         $this->_HTTP_set_response_code(['code' => $HTTP_response_code]);
 
@@ -31,8 +39,8 @@ abstract class WWW
         $this->_HTTP_set_content(['content' => $HTTP_content]);
 
         //Write summary
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "HTTP code: $HTTP_response_code"]);
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "HTTP headers: " . implode(', ', $a_HTTP_headers)]);
+        new summary(['o_obj' => $this, 'message' => "HTTP code: $HTTP_response_code"]);
+        new summary(['o_obj' => $this, 'message' => 'HTTP headers: ' . implode(', ', $a_HTTP_headers)]);
     
         return TRUE;
     }

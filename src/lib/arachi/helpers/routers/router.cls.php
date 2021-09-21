@@ -4,8 +4,12 @@ namespace arachi\helpers\routers;
 /*
  *
  */
+
+use arachi\helpers\routers;
+use arachi\system\errors\error;
+
 class router
-    extends \arachi\helpers\routers {
+    extends routers {
 
     /**
       *
@@ -51,6 +55,6 @@ class router
             }
         }
 
-        return new \arachi\system\errors\error(['message' => "Failed to route, could not map '$path' to a target."]);
+        return new error(['message' => "Failed to route, could not map '$path' to a target."]);
     }
 }

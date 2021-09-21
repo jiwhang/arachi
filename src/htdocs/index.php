@@ -1,11 +1,16 @@
 <?php
 declare(strict_types = 1);
+
+use arachi\helpers\dispatchers\apps\dispatcher;
+use arachi\system;
+use arachi\system\handlers\handler;
+
 //Default error handler
 if(empty($GLOBALS['\arachi\f_error_handler'])) {
     $GLOBALS['\arachi\f_error_handler'] = function() {
         header_remove();
         header("{$_SERVER['SERVER_PROTOCOL']} 503 Service Temporarily Unavailable", TRUE, 503);
-        header("Retry-After: 3600");
+        header('Retry-After: 3600');
         include_once(dirname(__DIR__) . '/tpl/page-503.tpl.php');
     };
 }
@@ -18,12 +23,12 @@ if(FALSE === (include_once($local_cfg))) {
 }
 
 //In case something goes wrong before the app execution, register default error handler to avoid WSOD.
-new \arachi\system\handlers\handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
+new handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
 
 //Dispatch the requested app.
-$o_dispatcher = new \arachi\helpers\dispatchers\apps\dispatcher;
+$o_dispatcher = new dispatcher;
 if(
-    \arachi\system::system_is_error($m_return = $o_dispatcher->dispatch()) or
+    system::system_is_error($m_return = $o_dispatcher->dispatch()) or
     $m_return === FALSE
 ) {
     goto ERROR;

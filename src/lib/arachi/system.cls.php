@@ -4,6 +4,13 @@ namespace arachi;
 /*
  *
  */
+
+use arachi\system\errors\debug;
+use arachi\system\errors\error;
+use arachi\system\errors\info;
+use arachi\system\errors\notice;
+use arachi\system\errors\warn;
+
 class system {
 
     static protected bool $b_system_keep_errors= TRUE;
@@ -46,50 +53,50 @@ class system {
         return $a_types[1];
     }
 
-    public static function system_is_error(mixed $m_arg) : bool|\arachi\system\errors\error {
+    public static function system_is_error(mixed $m_arg) : bool|error {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\error) {
+        if($m_arg instanceof error) {
             return $m_arg;
         }
 
         return FALSE;
     }
 
-    public static function system_is_warning(mixed $m_arg) : bool|\arachi\system\errors\warn {
+    public static function system_is_warning(mixed $m_arg) : bool|warn {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\warn) {
+        if($m_arg instanceof warn) {
             return $m_arg;
         }
 
         return FALSE;
     }
 
-    public static function system_is_notice(mixed $m_arg) : bool|\arachi\system\errors\notice  {
+    public static function system_is_notice(mixed $m_arg) : bool|notice  {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\notice) {
+        if($m_arg instanceof notice) {
             return $m_arg;
         }
 
         return FALSE;
     }
 
-    public static function system_is_info(mixed $m_arg) : bool|\arachi\system\errors\info  {
+    public static function system_is_info(mixed $m_arg) : bool|info  {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\info) {
+        if($m_arg instanceof info) {
             return $m_arg;
         }
 
         return FALSE;
     }
 
-    public static function system_is_debug(mixed $m_arg) : bool|\arachi\system\errors\debug {
+    public static function system_is_debug(mixed $m_arg) : bool|debug {
 
         //Is this arachi error object?
-        if($m_arg instanceof \arachi\system\errors\debug) {
+        if($m_arg instanceof debug) {
             return $m_arg;
         }
 

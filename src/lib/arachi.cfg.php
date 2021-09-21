@@ -2,14 +2,16 @@
 namespace arachi\config;
 
 //Load arachi paths.
+use const arachi\config\path\DIR_SRC_LIB;
+
 if(FALSE === include_once(dirname(__DIR__) . '/etc/paths.cfg.php')) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ") Cannot load arachi path cfg '" . dirname(__DIR__) . "/etc/paths.cfg.php'";
     return FALSE;
 }
 
 //Load arachi lib.
-if(FALSE === include_once(\arachi\config\path\DIR_SRC_LIB . '/arachi.lib.php')) {
-    $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot load arachi lib '" .\arachi\config\path\DIR_SRC_LIB . '/arachi.lib.php';
+if(FALSE === include_once(DIR_SRC_LIB . '/arachi.lib.php')) {
+    $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot load arachi lib '" . DIR_SRC_LIB . '/arachi.lib.php';
     return FALSE;
 }
 
@@ -26,7 +28,7 @@ if(!spl_autoload_register('\arachi\lib\arachi_autoload', TRUE, TRUE)) {
 }
 
 //Register composer autoloader
-$composer_autoloader = dirname(__DIR__, 4) . "/autoload.php";
+$composer_autoloader = dirname(__DIR__, 4) . '/autoload.php';
 if(!include_once($composer_autoloader)) { 
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot include composer autoloader '$composer_autoloader'";
 }
