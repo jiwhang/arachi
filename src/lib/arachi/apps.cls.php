@@ -1,14 +1,21 @@
 <?php
 namespace arachi;
 
+use arachi;
+use arachi\capabilities\executable\contracts;
+use arachi\capabilities\executable\implementations;
+use arachi\system\errors\crit;
+use arachi\system\errors\error;
+use const local\config\path\DIR;
+
 /*
  *
  */
-abstract class apps 
-    extends \arachi
-    implements \arachi\capabilities\executable\contracts {
+abstract class apps
+    extends arachi
+    implements contracts {
 
-    use \arachi\capabilities\executable\implementations;
+    use implementations;
 /*
     protected function _get_domain_config(
         array $h_params = [],
@@ -34,9 +41,9 @@ abstract class apps
     ) {
 
         
-        $config_file = \local\config\path\DIR . '/' . $this->_get_path() . '.cfg.php';
+        $config_file = DIR . '/' . $this->_get_path() . '.cfg.php';
         if(!($h_configs = include_once($config_file))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot include config file: '$config_file'"]);
+            return new crit(['message' => "Cannot include config file: '$config_file'"]);
         }
 
         return $h_configs;
@@ -55,19 +62,19 @@ abstract class apps
 
         //At least one environment available?
         if(empty($h_params['h_configs']['h_environments'])) {
-            return new \arachi\system\errors\crit(['message' => "No environments are defined."]);
+            return new crit(['message' => 'No environments are defined.']);
         }
 
         //No environment routes are defined?
         if(empty($h_params['h_configs']['h_environments']['h_routes'])) {
-            return new \arachi\system\errors\crit(['message' => "No environment routes are available"]);
+            return new crit(['message' => 'No environment routes are available']);
         }
 
         $o_router = $this->get_object(['cls' => '\arachi\helpers\routers\router']); //$this->get_resource_object(['type' => 'helpers/routers']);
 
         //Route environment
         if(\arachi\system::system_is_error($environment = $o_router->route(['h_routes' => $h_params['h_configs']['h_environments']['h_routes']]))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot map a route to an environment"]);
+            return new crit(['message' => 'Cannot map a route to an environment']);
         }
 
         return $environment;
@@ -76,7 +83,7 @@ abstract class apps
     protected function _merge_config(
         string $environment,
         array $h_app_config = [],
-        //array $h_params = [],
+        array $h_params = [],
         //array $h_args = [
             /*
             'ah_domain_configs' => [
@@ -183,14 +190,14 @@ abstract class apps
 
         //No task routes defined for this app
         if(empty($h_params['h_configs']['h_routes'])) {
-            return new \arachi\system\errors\error(['message' => "No task routes are defined."]);
+            return new error(['message' => 'No task routes are defined.']);
         }
 
         $o_router = $this->get_resource_object(['type' => 'helpers/routers']);
 
         //Try to map a route to a task.
         if(\arachi\system::system_is_error($o_task = $o_router->route(['h_routes' => $h_params['h_configs']['h_routes']]))) {
-            return new \arachi\system\errors\error(['message' => "Cannot map a route to a task."]);
+            return new error(['message' => 'Cannot map a route to a task.']);
         }
 
         return $o_task;
@@ -236,7 +243,7 @@ abstract class apps
 
         //Execute the task
         if($h_params['o_task']->execute() !== TRUE) {
-            return new \arachi\system\errors\error(['message' => "A task failed to execute."]);
+            return new error(['message' => 'A task failed to execute.']);
         }
 
         //Execution was successful.

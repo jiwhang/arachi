@@ -4,6 +4,9 @@ namespace arachi\capabilities\WWW\query_string;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
     public function WWW_get_query_string(
@@ -234,7 +237,7 @@ trait implementations {
 
             //The underlyin field exists?
             if(empty($h_params['h_fields_meta'][$field])) {
-                return new \arachi\system\errors\crit(['message' => "Cannot get field from query string, field '$field' does not exist."]);
+                return new crit(['message' => "Cannot get field from query string, field '$field' does not exist."]);
             }
 
             //Pointing to undelying query string?

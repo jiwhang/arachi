@@ -4,8 +4,11 @@ namespace arachi\system\errors;
 /*
  *
  */
+
+use arachi\system\errors;
+
 class php
-    extends \arachi\system\errors {
+    extends errors {
 
     const H_PHP_ERROR_TYPES = [
         1 => 'ERROR',

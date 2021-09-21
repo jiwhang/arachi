@@ -4,8 +4,12 @@ namespace arachi\helpers;
 /*
  *
  */
+
+use arachi\helpers;
+use arachi\helpers\routers\contracts;
+
 abstract class routers
-    extends \arachi\helpers
-    implements \arachi\helpers\routers\contracts {
+    extends helpers
+    implements contracts {
 
 }

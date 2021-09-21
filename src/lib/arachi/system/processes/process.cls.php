@@ -4,8 +4,11 @@ namespace arachi\system\processes;
 /*
  *
  */
+
+use arachi\system\processes;
+
 class process
-    extends \arachi\system\processes {
+    extends processes {
 
     function __construct(
         array $h_params = [],

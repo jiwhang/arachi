@@ -1,6 +1,8 @@
 <?php
 namespace arachi\helpers\dispatchers;
 
+use arachi\helpers\dispatchers;
+
 abstract class apps
-    extends \arachi\helpers\dispatchers {
+    extends dispatchers {
 }

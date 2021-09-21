@@ -4,6 +4,10 @@ namespace arachi\capabilities\WWW;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+use arachi\system\summaries\summary;
+
 trait implementations {
 
     protected function _WWW_stop_processing_item(
@@ -93,7 +97,7 @@ trait implementations {
                     } else {
                     //The referenced data and its meta doesn't exists.
                         if(empty($h_params['h_items'][$a_data[0]][$a_data[1]])) {
-                            return new \arachi\system\errors\crit(['message' => "Cannot apply a callback '{$h_params['item_key']}', the referenced data '{$a_data[0]}' or its meta '{$a_data[1]}' does not exist."]);
+                            return new crit(['message' => "Cannot apply a callback '{$h_params['item_key']}', the referenced data '{$a_data[0]}' or its meta '{$a_data[1]}' does not exist."]);
                         }
                         $h_callback_params[$param] = $h_params['h_items'][$a_data[0]][$a_data[1]];
                     }
@@ -121,7 +125,7 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         if(!array_key_exists($h_params['item_key'], $h_params['h_items'])) {
-            return new \arachi\system\errors\crit(['message' => "Cannot apply callbacks, '{$h_params['item_key']}' does not exist in h_items."]);
+            return new crit(['message' => "Cannot apply callbacks, '{$h_params['item_key']}' does not exist in h_items."]);
         }
 
         $h_items = $h_params['h_items'];
@@ -144,7 +148,7 @@ trait implementations {
 
             //'callback' defined?
             if(empty($h_callback['callback'])) {
-                return new \arachi\system\errors\crit(['message' => "Cannot apply a callback to '{$h_params['item_key']}', 'callback' is not defined."]);
+                return new crit(['message' => "Cannot apply a callback to '{$h_params['item_key']}', 'callback' is not defined."]);
             }
 
             //Create callback params
@@ -181,7 +185,7 @@ trait implementations {
         if(FALSE === ($op = $this->HTTP_query_string_exists(['query_string' => 'op']))) {
             //'default_operation' not defined? Throw crit.
             if(empty($h_meta['default_operation'])) {
-                return new \arachi\system\errors\crit(['message' => "Cannot get operation, 'default_operation' not defined."]);
+                return new crit(['message' => "Cannot get operation, 'default_operation' not defined."]);
             }
 
             $op = $h_meta['default_operation'];
@@ -191,14 +195,14 @@ trait implementations {
         if(empty($h_meta['h_operations'][$op])) {
             //'default operation' does not work, throw crit.
             if($op == $h_meta['default_operation']) {
-                return new \arachi\system\errors\crit(['message' => "Default operation '$op' is not supported."]);
+                return new crit(['message' => "Default operation '$op' is not supported."]);
             }
             $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "Operation '$op' is not supported."];
             $this->WWW_set_operation(['op' => $h_meta['default_operation']]);
             return $ah_messages;
         }
 
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Getting 'op' <=  '$op'"]);
+        new summary(['o_obj' => $this, 'message' => "Getting 'op' <=  '$op'"]);
         return $op;
     }
 
@@ -213,7 +217,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Setting 'op' =>  '{$h_params['op']}'"]);
+        new summary(['o_obj' => $this, 'message' => "Setting 'op' =>  '{$h_params['op']}'"]);
         $this->HTTP_merge_query_string(['h_query_strings' => ['get' => ['op' => $h_params['op']]]]);
         
         return TRUE;
@@ -236,7 +240,7 @@ trait implementations {
 
         if(FALSE === ($activity = $this->HTTP_query_string_exists(['query_string' => 'activity']))) {
             if(empty($h_meta['h_operations'][$h_params['op']]['default_activity'])) {
-                return new \arachi\system\errors\crit(['message' => "Cannot get 'activity', 'default_activity' not defined or op '{$h_params['op']}'."]);
+                return new crit(['message' => "Cannot get 'activity', 'default_activity' not defined or op '{$h_params['op']}'."]);
             }
             $activity = $h_meta['h_operations'][$h_params['op']]['default_activity'];
         }
@@ -245,7 +249,7 @@ trait implementations {
         if(!array_key_exists($activity, $h_meta['h_operations'][$h_params['op']]['h_activities'])) {
             //'default op' / 'default activity' does not work, throw crit.
             if($h_params['op'] == $h_meta['default_operation'] and $activity == $h_meta['default_operation']) {
-                return new \arachi\system\errors\crit(['message' => "Default activity '$activity' is not supported for default operation '{$h_params['op']}'."]);
+                return new crit(['message' => "Default activity '$activity' is not supported for default operation '{$h_params['op']}'."]);
             }
             $this->WWW_set_operation(['op' => $h_meta['default_operation']]);
             $this->WWW_set_activity(['activity' => $h_meta['default_activity']]);
@@ -254,7 +258,7 @@ trait implementations {
             return $ah_messages;
         }
 
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Getting 'activity' <=  '$activity'"]);
+        new summary(['o_obj' => $this, 'message' => "Getting 'activity' <=  '$activity'"]);
 
         return $activity;
     }
@@ -270,7 +274,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        new \arachi\system\summaries\summary(['o_obj' => $this, 'message' => "Setting 'activity' => '{$h_params['activity']}'"]);
+        new summary(['o_obj' => $this, 'message' => "Setting 'activity' => '{$h_params['activity']}'"]);
         $this->HTTP_merge_query_string(['h_query_strings' => ['get' => ['activity' => $h_params['activity']]]]);
         
         return TRUE;

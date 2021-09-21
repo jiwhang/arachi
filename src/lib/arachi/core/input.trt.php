@@ -4,9 +4,13 @@ namespace arachi\core\input;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+use arachi\system\processes\process;
+
 trait implementations {
 
-    protected $h_arachi_input = [];
+    protected array $h_arachi_input = [];
     
     /**
       *
@@ -31,9 +35,9 @@ trait implementations {
         if($h_params['provider'] == 'self') {
         //Set $this as the provider.
             $o_provider = $this;
-        } elseif(FALSE === ($o_provider = (new \arachi\system\processes\process())->system_get_process(['type' => $h_params['provider']]))) {
+        } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $h_params['provider']]))) {
         //Can we find the specfied input provider?
-            return new \arachi\system\errors\crit(['message' => "Cannot find provider '{$h_params['provider']}."]);
+            return new crit(['message' => "Cannot find provider '{$h_params['provider']}."]);
         }
         $argc = count($h_params) - 1;
 
@@ -49,7 +53,7 @@ trait implementations {
             return $o_provider->get_property(['property' => 'h_arachi_input', 'a_keys' => $h_params['a_inputs']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse $h_params.']);
+        return new crit(['message' => 'Failed to parse $h_params.']);
     }
 
     /**
@@ -81,7 +85,7 @@ trait implementations {
             return $this->set_property(['property' => 'h_arachi_input', 'h_values' => $h_params['h_inputs']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
@@ -101,13 +105,11 @@ trait implementations {
         ]
     ) {
 
-        if(!$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args])) {
-            return $m_return;
-        }
+        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         //Only arrays can be merged.
         if(!is_array($h_params['value'])) {
-            return new \arachi\system\errors\crit(['message' => 'Only array input values can be merged']);
+            return new crit(['message' => 'Only array input values can be merged']);
         }
 
         //Get specified input
@@ -120,7 +122,7 @@ trait implementations {
 
         //Only arrays can be merged.
         if(!is_array($h_input)) {
-            return new \arachi\system\errors\crit(['message' => 'Only array input values can be merged']);
+            return new crit(['message' => 'Only array input values can be merged']);
         }
 
         //Merge the property

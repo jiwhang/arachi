@@ -4,6 +4,9 @@ namespace arachi\capabilities\WWW\form;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
     protected function WWW_construct_form(
@@ -50,7 +53,7 @@ trait implementations {
                     !array_key_exists($field_associated, $h_params['h_fields_meta']) or
                     !array_key_exists('value', $h_params['h_fields_meta'][$field_associated])
                 ) {
-                    return new \arachi\system\errors\crit(['message' => "Cannot construct form, cannot map '$element' to field, field  '$field_associated' does not exist."]);
+                    return new crit(['message' => "Cannot construct form, cannot map '$element' to field, field  '$field_associated' does not exist."]);
                 }
                 $h_form['h_elements'][$element]['value'] = $h_params['h_fields_meta'][$field_associated]['value'];
             } 

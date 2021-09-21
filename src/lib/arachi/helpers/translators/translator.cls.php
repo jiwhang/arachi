@@ -4,8 +4,14 @@ namespace arachi\helpers\translators;
 /*
  *
  */
+
+use arachi\helpers\translators;
+use arachi\system;
+use arachi\system\errors\crit;
+use arachi\system\errors\error;
+
 class translator
-    extends \arachi\helpers\translators {
+    extends translators {
 
     /**
       *
@@ -197,7 +203,7 @@ class translator
             !(json_last_error() == JSON_ERROR_NONE)
         ) {
 
-            return new \arachi\system\errors\crit(['message' => "Cannot translate JSON to pretty JSON."]);
+            return new crit(['message' => 'Cannot translate JSON to pretty JSON.']);
         }
 
         return json_encode($h_field, JSON_PRETTY_PRINT);
@@ -282,14 +288,14 @@ class translator
         $h_list = [];
 
         $o_resource = $this->get_resource_object(['type' => $h_params['resource']]);
-        if(\arachi\system::system_is_error($ah_result = $o_resource->fetch(
+        if(system::system_is_error($ah_result = $o_resource->fetch(
             [
                 'map_to' => 'others',
                 'want' => 'hash',
             ]
         ))) {
 
-            return new \arachi\system\errors\crit(['message' => "Cannot translate resource to list."]);
+            return new crit(['message' => 'Cannot translate resource to list.']);
         }
 
         //Loop through each objects
@@ -440,7 +446,7 @@ class translator
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         if(empty($time = strtotime($h_params['date_time']))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot parse string '{$h_params['date_time']}' to time."]);
+            return new crit(['message' => "Cannot parse string '{$h_params['date_time']}' to time."]);
         }
 
         //Convert local date time to timestamp.
@@ -478,7 +484,7 @@ class translator
         //+4 hours
         date_default_timezone_set($h_params['local_timezone']);
         if(empty($time = strtotime($h_params['local_date_time']))) {
-            return new \arachi\system\errors\error(['message' => "Cannot parse string '{$h_params['local_date_time']}' to time."]);
+            return new error(['message' => "Cannot parse string '{$h_params['local_date_time']}' to time."]);
         }
         date_default_timezone_set($h_params['timezone']);
         $date_time = date('Y-m-d H:i:s', $time);

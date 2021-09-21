@@ -4,6 +4,10 @@ namespace arachi\core\properties;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+use ReflectionClass;
+
 trait implementations {
 
     function __get($name) {
@@ -62,7 +66,7 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         if(!empty($h_params['b_static'])) {
-            $o_reflection = new \ReflectionClass($this);
+            $o_reflection = new ReflectionClass($this);
             $a_all_properties = array_keys($o_reflection->getStaticProperties());
         } else {
             $a_all_properties = array_keys(get_object_vars($this));
@@ -148,7 +152,7 @@ trait implementations {
             return $this->_create_property(['h_properties' => $h_params['h_properties']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse $h_params for create_property().']);
+        return new crit(['message' => 'Failed to parse $h_params for create_property().']);
     }
 
     /**
@@ -174,7 +178,7 @@ trait implementations {
             return TRUE;
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to create properties, properties already exists.']);
+        return new crit(['message' => 'Failed to create properties, properties already exists.']);
     }
 
     /**
@@ -201,7 +205,7 @@ trait implementations {
             return $this->_replace_property(['h_properties' => $h_params['h_properties']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse $h_params for create_property().']);
+        return new crit(['message' => 'Failed to parse $h_params for create_property().']);
     }
 
     /**
@@ -250,7 +254,7 @@ trait implementations {
 
         if(!empty($h_params['a_properties'])) {
             if(!$this->_parent_property_exists(['a_properties' => $h_params['a_properties']])) {
-                return new \arachi\system\errors\crit(['message' => "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $m_return)]);
+                return new crit(['message' => "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $m_return)]);
             }
 
             return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($h_params['a_properties']));
@@ -278,7 +282,7 @@ trait implementations {
         //Get all properties for this object.
         $h_all_properties = [];
         if(!empty($h_params['b_static'])) {
-            $o_reflection = new \ReflectionClass($this);
+            $o_reflection = new ReflectionClass($this);
             $h_all_properties = $o_reflection->getStaticProperties();
         } else {
             $h_all_properties = get_object_vars($this);
@@ -293,7 +297,7 @@ trait implementations {
         if(!empty($a_properties_not_found = array_keys(array_diff_key($h_params['h_properties'], $h_all_properties)))) {
         //Make sure all the requested properties actually exists.
             if($h_params['on_fail'] === NULL) {
-                return new \arachi\system\errors\crit(['message' => "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found)]);
+                return new crit(['message' => "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found)]);
             }
             return $h_params['on_fail'];
         }
@@ -451,7 +455,7 @@ trait implementations {
             );
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse $h_params for get_property().']);
+        return new crit(['message' => 'Failed to parse $h_params for get_property().']);
     }
 
     /**
@@ -475,7 +479,7 @@ trait implementations {
 
         //Makes sure the properties exist.
         if(!$this->_property_exists(['a_properties' => array_keys($h_params['h_properties']), 'b_static' => empty($h_params['b_static']) ? FALSE : TRUE])) {
-            return new \arachi\system\errors\crit(['message' => "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return)]);
+            return new crit(['message' => "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return)]);
         }
 
         foreach($h_params['h_properties'] as $property => $m_value) {
@@ -489,20 +493,20 @@ trait implementations {
             //Update the keys of the property one by one.
                 if(!is_array($ref)) {
                 //Property must be an array.
-                    return new \arachi\system\errors\crit(['message' => "Cannot set array value to non-array property: $property."]);
+                    return new crit(['message' => "Cannot set array value to non-array property: $property."]);
                 }
                 foreach($m_value as $key => $value) {
                     if($h_params['operation'] == 'append') {
                     //Append operation
                         if(!is_array($ref)) {
-                            return new \arachi\system\errors\crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property."]);
+                            return new crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property."]);
                         }
                         //Create key if it does not exist yet.
                         if(!array_key_exists($key, $ref)) {
                             $ref[$key] = [];
                         }
                         if(!is_array($ref[$key])) {
-                            return new \arachi\system\errors\crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property with key: $key."]);
+                            return new crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property with key: $key."]);
                         }
                         $ref[$key][] = $value;
                     } else {
@@ -517,12 +521,12 @@ trait implementations {
             //Override the property by appending.
                 if(!is_array($ref)) {
                 //Property must be an array.
-                    return new \arachi\system\errors\crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property with key: $key."]);
+                    return new crit(['message' => "Cannot perform {$h_params['operation']} on non-array property: $property with key: $key."]);
                 }
                 $ref[] = $m_value;
             } else {
             //Unknow operation specified.
-                return new \arachi\system\errors\crit(['message' => "Unknown operation '{$h_params['operation']}' for " . get_called_class() . '::' . __METHOD__ . '()']);
+                return new crit(['message' => "Unknown operation '{$h_params['operation']}' for " . get_called_class() . '::' . __METHOD__ . '()']);
             }
             unset($ref);
         }
@@ -715,7 +719,7 @@ trait implementations {
             );
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**

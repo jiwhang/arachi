@@ -23,8 +23,8 @@ define(__NAMESPACE__ . '\DIR_HTDOCS', constant(__NAMESPACE__ . '\DIR') . '/htdoc
  *  Defines directory for local.
  *  @var string
  */
-define(__NAMESPACE__ . '\DIR_ETC', DIR . '/etc');
-define(__NAMESPACE__ . '\DIR_TPL', DIR . '/tpl');
-define(__NAMESPACE__ . '\DIR_VENDOR', DIR . '/vendor');
+const DIR_ETC = DIR . '/etc';
+const DIR_TPL = DIR . '/tpl';
+const DIR_VENDOR = DIR . '/vendor';
 
 return [];

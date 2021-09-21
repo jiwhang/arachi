@@ -4,8 +4,11 @@ namespace arachi\system\errors;
 /*
  *
  */
+
+use arachi\system\errors;
+
 class crit
-    extends \arachi\system\errors {
+    extends errors {
 
     /**
       *

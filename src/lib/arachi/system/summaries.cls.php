@@ -4,7 +4,10 @@ namespace arachi\system;
 /*
  *
  */
+
+use arachi\system;
+
 abstract class summaries
-    extends \arachi\system {
+    extends system {
 
 }

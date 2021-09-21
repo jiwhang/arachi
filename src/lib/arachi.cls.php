@@ -1,4 +1,8 @@
 <?php
+
+use arachi\core\resources\contracts;
+use arachi\core\resources\implementations;
+
 /**
  * Base class for the all arachi classes
  */
@@ -11,7 +15,7 @@ abstract class arachi
         \arachi\core\meta\contracts,
         \arachi\core\input\contracts,
         \arachi\core\output\contracts,
-        \arachi\core\resources\contracts {
+        contracts {
 
     use \arachi\core\params\implementations;
     use \arachi\core\reflection\implementations;
@@ -20,7 +24,7 @@ abstract class arachi
     use \arachi\core\meta\implementations;
     use \arachi\core\input\implementations;
     use \arachi\core\output\implementations;
-    use \arachi\core\resources\implementations;
+    use implementations;
 
     /**
      *

@@ -4,9 +4,12 @@ namespace arachi\core\meta;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
-    protected $h_arachi_meta = [];
+    protected array $h_arachi_meta = [];
 
     /**
       *
@@ -37,7 +40,7 @@ trait implementations {
             return $this->get_property(['property' => 'h_arachi_meta', 'a_keys' => $h_params['a_meta']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse $h_params.']);
+        return new crit(['message' => 'Failed to parse $h_params.']);
     }
 
     /**
@@ -65,7 +68,7 @@ trait implementations {
             return $this->set_property(['property' => 'h_arachi_meta', 'h_values' => $h_params['h_meta']]);
         }
 
-        return new \arachi\system\errors\crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**

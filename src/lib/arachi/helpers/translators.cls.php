@@ -4,7 +4,10 @@ namespace arachi\helpers;
 /*
  *
  */
+
+use arachi\helpers;
+
 abstract class translators
-    extends \arachi\helpers {
+    extends helpers {
 
 }

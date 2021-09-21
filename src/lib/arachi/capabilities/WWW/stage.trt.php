@@ -4,6 +4,9 @@ namespace arachi\capabilities\WWW\stage;
 /*
  *
  */
+
+use arachi\system\errors\crit;
+
 trait implementations {
 
     public function WWW_goto_stage(
@@ -44,7 +47,7 @@ trait implementations {
                 empty($h_meta['default_operation']) or
                 empty($h_meta['default_activity'])
             ) {
-                return new \arachi\system\errors\crit(['message' => "Default operation/activity not properly defined.'."]);
+                return new crit(['message' => "Default operation/activity not properly defined.'."]);
             }
             
             $op = $h_meta['default_operation'];
@@ -57,19 +60,19 @@ trait implementations {
                 empty($h_meta['h_stages'][$h_params['result']]['activity']) or
                 empty($h_meta['h_stages'][$h_params['result']]['phase'])
             ) {
-                return new \arachi\system\errors\crit(['message' => "Default stage not properly defined for '{$h_params['result']}'."]);
+                return new crit(['message' => "Default stage not properly defined for '{$h_params['result']}'."]);
             }
             $phase = $h_meta['h_stages'][$h_params['result']]['phase'];
         } else {
 
             //stage defined?
             if(empty($h_meta['h_operations'][$h_params['op']]['h_activities'][$h_params['activity']]['h_stages'])) {
-                return new \arachi\system\errors\crit(['message' => "A stage not defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
+                return new crit(['message' => "A stage not defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
             }
 
             $h_stages = $h_meta['h_operations'][$h_params['op']]['h_activities'][$h_params['activity']]['h_stages'];
             if(!array_key_exists($h_params['result'], $h_stages)) {
-                return new \arachi\system\errors\crit(['message' => "A stage not defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
+                return new crit(['message' => "A stage not defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
             }
 /*
             //Set messeges.
@@ -94,7 +97,7 @@ trait implementations {
                 empty($activity = $h_stages[$h_params['result']]['activity']) or
                 empty($phase = $h_stages[$h_params['result']]['phase'])
             ) {
-                return new \arachi\system\errors\crit(['message' => "A stage not properly defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
+                return new crit(['message' => "A stage not properly defined for '{$h_params['op']}'/'{$h_params['activity']}'/'{$h_params['result']}'."]);
             }
 
             //Set HTTP_response_code

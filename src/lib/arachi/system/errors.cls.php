@@ -4,13 +4,16 @@ namespace arachi\system;
 /*
  *
  */
-abstract class errors
-    extends \arachi\system {
 
-    public $system_error_message = NULL;
-    public $system_error_level = NULL;
-    public $system_error_code = NULL;
-    protected $ah_system_error_trace = [];
+use arachi\system;
+
+abstract class errors
+    extends system {
+
+    public ?string $system_error_message = NULL;
+    public ?string $system_error_level = NULL;
+    public ?string $system_error_code = NULL;
+    protected array $ah_system_error_trace = [];
 
     /**
       *

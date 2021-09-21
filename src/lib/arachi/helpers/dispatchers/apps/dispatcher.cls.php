@@ -1,8 +1,17 @@
 <?php
 namespace arachi\helpers\dispatchers\apps;
 
+use arachi\helpers\dispatchers\apps;
+use arachi\system;
+use arachi\system\errors\crit;
+use arachi\system\errors\error;
+use arachi\system\processes\process;
+use const arachi\config\path\DIR_SRC_ETC;
+use const local\config\path\DIR;
+use const local\config\path\DIR_ETC;
+
 class dispatcher
-    extends \arachi\helpers\dispatchers\apps {
+    extends apps {
 
     public function dispatch() {
 
@@ -13,14 +22,14 @@ class dispatcher
         */
 
         //Load local routes.
-        if(!($h_routes = include_once($route_cfg = \local\config\path\DIR_ETC . '/routes.cfg.php'))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot load routes: '$route_cfg'."]);
+        if(!($h_routes = include_once($route_cfg = DIR_ETC . '/routes.cfg.php'))) {
+            return new crit(['message' => "Cannot load routes: '$route_cfg'."]);
         }
         
         //Load local resources
-        if(!(is_file(\local\config\path\DIR_ETC . '/resources.cfg.php') and $h_resources = include_once(\local\config\path\DIR_ETC . '/resources.cfg.php'))) {
-            if(FALSE === ($h_resources = include_once($resource_cfg = \arachi\config\path\DIR_SRC_ETC . '/local/resources.cfg.php'))) {
-                return new \arachi\system\errors\crit(['message' => "Cannot load resource cfg: '$resource_cfg'."]);
+        if(!(is_file(DIR_ETC . '/resources.cfg.php') and $h_resources = include_once(DIR_ETC . '/resources.cfg.php'))) {
+            if(FALSE === ($h_resources = include_once($resource_cfg = DIR_SRC_ETC . '/local/resources.cfg.php'))) {
+                return new crit(['message' => "Cannot load resource cfg: '$resource_cfg'."]);
             }
         }
 
@@ -28,24 +37,24 @@ class dispatcher
         $o_router = $this->get_object(['cls' => '\arachi\helpers\routers\router']);
 
         //Map route to an app.
-        if(\arachi\system::system_is_error($o_app = $o_router->route(array('h_routes' => $h_routes)))) {
+        if(system::system_is_error($o_app = $o_router->route(array('h_routes' => $h_routes)))) {
             return $o_app;
         } 
 
         //Non-arachi app
         if(!is_object($o_app)) {
-            $app = \local\config\path\DIR . "/$o_app";
+            $app = DIR . "/$o_app";
             if(!include($app)) {
-                return new \arachi\system\errors\error(['message' => "Cannot include non-arachi app '$app'."]);
+                return new error(['message' => "Cannot include non-arachi app '$app'."]);
             }
             return TRUE;
         }
 
         //Register the app as a controller/provider process.
         //From this point on, all types of events should be handled by the app.
-        new \arachi\system\processes\process(['type' => 'controller', 'o_process' => $o_app]);
-        new \arachi\system\processes\process(['type' => 'resource_provider', 'o_process' => $o_app]);
-        new \arachi\system\processes\process(['type' => 'input_provider', 'o_process' => $o_app]);
+        new process(['type' => 'controller', 'o_process' => $o_app]);
+        new process(['type' => 'resource_provider', 'o_process' => $o_app]);
+        new process(['type' => 'input_provider', 'o_process' => $o_app]);
         
         //Execute the app. 
         $o_app->execute();
