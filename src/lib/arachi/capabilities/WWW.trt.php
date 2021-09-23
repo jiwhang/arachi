@@ -97,7 +97,7 @@ trait implementations {
                     } else {
                     //The referenced data and its meta doesn't exists.
                         if(empty($h_params['h_items'][$a_data[0]][$a_data[1]])) {
-                            return new crit(['message' => "Cannot apply a callback '{$h_params['item_key']}', the referenced data '{$a_data[0]}' or its meta '{$a_data[1]}' does not exist."]);
+                            return new crit(['message' => "Cannot apply a callback '{$h_params['item_key']}', the referenced data '$a_data[0]' or its meta '$a_data[1]' does not exist."]);
                         }
                         $h_callback_params[$param] = $h_params['h_items'][$a_data[0]][$a_data[1]];
                     }

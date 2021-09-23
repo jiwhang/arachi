@@ -4,6 +4,7 @@ namespace arachi;
 use arachi;
 use arachi\capabilities\executable\contracts;
 use arachi\capabilities\executable\implementations;
+use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
 use const local\config\path\DIR;
@@ -56,7 +57,7 @@ abstract class apps
                 'required' => TRUE,
             ],
         ]
-    ) {
+    ): string|errors {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
