@@ -1,73 +1,106 @@
 <?php
 
-use arachi\core\resources\contracts;
-use arachi\core\resources\implementations;
+use arachi\system\errors;
+use arachi\core\helper;
+use arachi\core\input;
+use arachi\core\meta;
+use arachi\core\output;
+use arachi\core\params;
+use arachi\core\properties;
+use arachi\core\reflection;
+use arachi\core\resources;
 
 /**
  * Base class for the all arachi classes
  */
 abstract class arachi
     implements
-        \arachi\core\params\contracts,
-        \arachi\core\reflection\contracts,
-        \arachi\core\helper\contracts,
-        \arachi\core\properties\contracts,
-        \arachi\core\meta\contracts,
-        \arachi\core\input\contracts,
-        \arachi\core\output\contracts,
-        contracts {
+        params\contracts,
+        reflection\contracts,
+        helper\contracts,
+        properties\contracts,
+        meta\contracts,
+        input\contracts,
+        output\contracts,
+        resources\contracts {
 
-    use \arachi\core\params\implementations;
-    use \arachi\core\reflection\implementations;
-    use \arachi\core\helper\implementations;
-    use \arachi\core\properties\implementations;
-    use \arachi\core\meta\implementations;
-    use \arachi\core\input\implementations;
-    use \arachi\core\output\implementations;
-    use implementations;
+    use params\implementations;
+    use reflection\implementations;
+    use helper\implementations;
+    use properties\implementations;
+    use meta\implementations;
+    use input\implementations;
+    use output\implementations;
+    use resources\implementations;
 
     /**
-     *
+     * @param array $h_properties
+     * @param array $h_fields
+     * @param array $h_inputs
+     * @param array $h_resources
+     * @param array $h_outputs
      */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'h_properties' => [],
-            'h_fields'     => [],
-            'h_inputs'     => [],
-            'h_resources'  => [],
-            'h_outputs'    => []
-        ]
+        array $h_properties = [],
+        array $h_fields = [],
+        array $h_inputs = [],
+        array $h_resources = [],
+        array $h_outputs =[],
     ) {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         //Inflate properties
-        if(!empty($h_params['h_properties'])) {
-            $this->set_property(['h_properties' => $h_params['h_properties']]);
+        if(!empty($h_properties)) {
+            $this->set_property(['h_properties' => $h_properties]);
         }
 
         /*
         //Inflate fields
-        if(!empty($h_params['h_fields'])) {
-            $this->arachi_set_field(['h_fields' => $h_params['h_fields']]);
+        if(!empty($h_fields)) {
+            $this->arachi_set_field(['h_fields' => $h_fields]);
         }
         */
 
         //Inflate input
-        if(!empty($h_params['h_inputs'])) {
-            $this->set_input(['h_inputs' => $h_params['h_inputs']]);
+        if(!empty($h_inputs)) {
+            $this->set_input(['h_inputs' => $h_inputs]);
         }
 
         //Inflate resources
-        if(!empty($h_params['h_resources'])) {
-            $this->set_resource(['h_resources' => $h_params['h_resources']]);
+        if(!empty($h_resources)) {
+            $this->set_resource(['h_resources' => $h_resources]);
         }
 
         return TRUE;
     }
 
-    function __call($method, $m_args) {
+    /**
+     * @param string $name
+     * @return mixed
+     */
+    public function __get(string $name): mixed {
+
+        if($this->property_exists(property: $name)) {
+            return $this->get_property(property: $name);
+        }
+    }
+
+    /**
+     * @param string $name
+     * @param mixed $value
+     * @return bool|errors
+     */
+    public function __set(string $name, mixed $value) {
+
+        if($this->property_exists(property: $name)) {
+            return $this->set_property(['property' => $name, 'value' => $value]);
+        }
+    }
+
+    /**
+     * @param string $method
+     * @param mixed $m_args
+     */
+    public function __call(string $method, mixed $m_args) {
 
         trigger_error('Call to undefined method ' . get_class($this) . '::' . $method . '()', E_USER_ERROR);
     }

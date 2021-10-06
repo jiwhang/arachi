@@ -222,7 +222,8 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $hh_phases = $this->get_property(['property' => 'h_phases']);
+        $hh_phases = $this->get_property(property: 'h_phases');
+       $this->get_property();
         if(empty($hh_phases)) {
             return new crit(['message' => 'Phases not defined.']);
         }

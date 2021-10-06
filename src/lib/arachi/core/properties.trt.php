@@ -1,47 +1,27 @@
 <?php
 namespace arachi\core\properties;
 
-/*
+/**
  *
  */
-
+use arachi\system\errors;
 use arachi\system\errors\crit;
 use ReflectionClass;
 
+/**
+ *
+ */
 trait implementations {
 
-    function __get($name) {
-
-        if($this->property_exists(['property' => $name])) {
-            return $this->get_property(['property' => $name]);
-        }
-    }
-
-    function __set($name, $value) {
-
-        if($this->property_exists(['property' => $name])) {
-            return $this->set_property(['property' => $name, 'value' => $value]);
-        }
-    }
-
     /**
-      *
-      *
-      *
-      */
+     * @param array $a_properties
+     * @return bool|array
+     */
     protected function _parent_property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'a_properties' => [
-                'required' => TRUE,
-            ],
-            //'b_static' => [],
-        ]
-    ) {
+        array $a_properties = [],
+    ): bool|array {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(!empty($a_diff = array_diff($h_params['a_properties'], array_keys(get_class_vars(get_parent_class($this)))))) {
+        if(!empty($a_diff = array_diff($a_properties, array_keys(get_class_vars(get_parent_class($this)))))) {
             return $a_diff;
         }
 
@@ -49,29 +29,22 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $a_properties
+     * @param bool $b_static
+     * @return bool|array
+     */
     protected function _property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'a_properties' => [
-                'required' => TRUE,
-            ],
-            'b_static' => [],
-        ]
-    ) {
+        array $a_properties = [],
+        bool  $b_static = FALSE,
+    ): bool|array {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(!empty($h_params['b_static'])) {
+        if(!empty($b_static)) {
             $o_reflection = new ReflectionClass($this);
             $a_all_properties = array_keys($o_reflection->getStaticProperties());
         } else {
             $a_all_properties = array_keys(get_object_vars($this));
         }
-        if(!empty($a_diff = array_diff($h_params['a_properties'], $a_all_properties))) {
+        if(!empty($a_diff = array_diff($a_properties, $a_all_properties))) {
             return $a_diff;
         }
 
@@ -79,100 +52,79 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param array $a_properties
+     * @return array|bool
+     */
     public function static_property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'a_properties' => [],
-        ]
-    ) : bool {
+        ?string $property = NULL,
+        array $a_properties = [],
+    ) : array|bool {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(!empty($h_params['property'])) {
-            return $this->_property_exists(['a_properties' => [$h_params['property']], 'b_static' => TRUE]);
+        if(!empty($property)) {
+            return $this->_property_exists(a_properties: [$property], b_static: TRUE);
         }
-        if(!empty($h_params['a_properties'])) {
-            return $this->_property_exists(['a_properties' => $h_params['a_properties'], 'b_static' => TRUE]);
+        if(!empty($a_properties)) {
+            return $this->_property_exists(a_properties: $a_properties, b_static: TRUE);
         }
 
         return FALSE;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param array $a_properties
+     * @return bool|array
+     */
     public function property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'a_properties' => [],
-        ]
-    ) {
+        string $property = NULL,
+        array $a_properties = [],
+    ): bool|array {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(!empty($h_params['property'])) {
-            return $this->_property_exists(['a_properties' => [$h_params['property']]]);
+        if(!empty($property)) {
+            return $this->_property_exists(a_properties: [$property]);
         }
-        if(!empty($h_params['a_properties'])) {
-            return $this->_property_exists(['a_properties' => $h_params['a_properties']]);
+        if(!empty($a_properties)) {
+            return $this->_property_exists(a_properties: $a_properties);
         }
 
         return FALSE;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_properties
+     * @return bool|errors
+     */
     public function create_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'value' => [],
-            'h_properties' => [],
-        ]
-    ) {
+        ?string $property = NULL,
+        mixed $value = NULL,
+        array $h_properties = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $argc = count($h_params);
-        if($argc == 2 and !empty($h_params['property']) and array_key_exists('value', $h_params)) {
-            return $this->_create_property(['h_properties' => [$h_params['property'] => $h_params['value']]]);
+        if(!empty($property)) {
+            return $this->_create_property(h_properties: [$property => $value]);
         }
-        if($argc == 1 and !empty($h_params['h_properties'])) {
-            return $this->_create_property(['h_properties' => $h_params['h_properties']]);
+        if(!empty($h_properties)) {
+            return $this->_create_property(h_properties: $h_properties);
         }
 
         return new crit(['message' => 'Failed to parse $h_params for create_property().']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $h_properties
+     * @return bool|errors
+     */
     protected function _create_property(
-        array $h_params = [],
-        array $h_args = [
-            'h_properties' => [
-                'required' => TRUE,
-            ]
-        ]
-    ) {
+        array $h_properties = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(array_keys($h_params['h_properties']) === ($a_non_existing_properties = $this->property_exists(['a_properties' => array_keys($h_params['h_properties'])]))) {
-            foreach($h_params['h_properties'] as $property => $value) {
+        if(array_keys($h_properties) === (
+            $a_non_existing_properties = $this->property_exists(['a_properties' => array_keys($h_properties)])
+        )) {
+            foreach($h_properties as $property => $value) {
                 $this->$property = $value;
             }
             return TRUE;
@@ -182,49 +134,36 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_properties
+     * @return crit|bool
+     */
     public function replace_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'value' => [],
-            'h_properties' => [],
-        ]
-    ) {
+        ?string $property = NULL,
+        mixed $value = NULL,
+        array $h_properties = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $argc = count($h_params);
-        if($argc == 2 and !empty($h_params['property']) and array_key_exists('value', $h_params)) {
-            return $this->_replace_property(['h_properties' => [$h_params['property'] => $h_params['value']]]);
+        if(!empty($property)) {
+            return $this->_replace_property(h_properties: [$property => $value]);
         }
-        if($argc == 1 and !empty($h_params['h_properties'])) {
-            return $this->_replace_property(['h_properties' => $h_params['h_properties']]);
+        if(!empty($h_properties)) {
+            return $this->_replace_property(h_properties: $h_properties);
         }
 
         return new crit(['message' => 'Failed to parse $h_params for create_property().']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $h_properties
+     * @return bool
+     */
     protected function _replace_property(
-        array $h_params = [],
-        array $h_args = [
-            'h_properties' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
+        array $h_properties = [],
+    ): bool {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        foreach($h_params['h_properties'] as $property => $value) {
+        foreach($h_properties as $property => $value) {
             $this->$property = $value;
         }
 
@@ -232,56 +171,38 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $a_properties
+     * @return errors|array
+     */
     protected function _get_parent_property(
-        array $h_params = [],
-        array $h_args = [
-            'a_properties' => [
-               // 'required' => TRUE,
-            ],
-            /*
-            'b_static' => [],
-            'on_fail' => [],
-            */
-        ]
+        array $a_properties = [],
+   ): errors|array {
 
-   ) {
-
-       $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        if(!empty($h_params['a_properties'])) {
-            if(!$this->_parent_property_exists(['a_properties' => $h_params['a_properties']])) {
+        if(!empty($a_properties)) {
+            if(!$this->_parent_property_exists(a_properties: $a_properties)) {
                 return new crit(['message' => "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $m_return)]);
             }
 
-            return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($h_params['a_properties']));
+            return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($a_properties));
         }
 
         return get_class_vars(get_parent_class($this));
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return errors|string|array
+     */
     protected function _get_property(
-        array $h_params = [],
-        array $h_args = [
-            'h_properties' => [],
-            'b_static' => [],
-            'on_fail' => [],
-        ]
-    ) {
+        array $h_properties = [],
+        bool $b_static = FALSE,
+        ?string $on_fail = NULL,
+    ): erors|string|array {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        //Get all properties for this object.
         $h_all_properties = [];
-        if(!empty($h_params['b_static'])) {
+        if(!empty($b_static)) {
             $o_reflection = new ReflectionClass($this);
             $h_all_properties = $o_reflection->getStaticProperties();
         } else {
@@ -289,22 +210,22 @@ trait implementations {
         }
 
         //Caller wants all properties.
-        if(empty($h_params['h_properties'])) {
+        if(empty($h_properties)) {
             return $h_all_properties;
         }
 
         //Caller wants only requested properties.
-        if(!empty($a_properties_not_found = array_keys(array_diff_key($h_params['h_properties'], $h_all_properties)))) {
+        if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
         //Make sure all the requested properties actually exists.
-            if($h_params['on_fail'] === NULL) {
+            if($on_fail === NULL) {
                 return new crit(['message' => "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found)]);
             }
-            return $h_params['on_fail'];
+            return $on_fail;
         }
 
         //Get the properties.
-        $h_properties = [];
-        foreach($h_params['h_properties'] as $property => $m_value) {
+        $h_return_properties = [];
+        foreach($h_properties as $property => $m_value) {
         //For each requested property.
             if(is_array($m_value)) {
             //Get only specified keys
@@ -313,146 +234,134 @@ trait implementations {
                     //'a_keys' specified
                         foreach($key as $k => $v) {
                             if(array_key_exists($k, $h_all_properties[$property])) {
-                                $h_properties[$property][$k] = $h_all_properties[$property][$k];
+                                $h_return_properties[$property][$k] = $h_all_properties[$property][$k];
                             }
                         }
                     } else {
                     //'key' specified.
                         if(array_key_exists($key, $h_all_properties[$property])) {
                         //Make sure the key actually exiss.
-                            $h_properties[$property][$key] = $h_all_properties[$property][$key];
+                            $h_return_properties[$property][$key] = $h_all_properties[$property][$key];
                         }
                     }
                 }
             } else {
             //Get specified property.
-                $h_properties[$property] = $h_all_properties[$property];
+                $h_return_properties[$property] = $h_all_properties[$property];
             }
         }
-
-        return $h_properties;
+        return $h_return_properties;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param string|null $key
+     * @param array $a_keys
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return mixed
+     */
     public function get_static_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'key' => [],
-            'a_keys' => [],
-            'a_properties' => [],
-            'h_properties' => [],
-            'b_static' => [
-                'required' => TRUE,
-                'default' => TRUE,
-            ]
-        ]
-    ) {
+        ?string $property = NULL,
+        ?string $key = NULL,
+        array $a_keys = [],
+        array $h_properties = [],
+        bool $b_static = TRUE,
+        ?string $on_fail = NULL,
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        return $this->get_property($h_params);
+        return $this->get_property(
+            property: $property,
+            key: $key,
+            a_keys: $a_keys,
+            h_properties: $h_properties,
+            b_static: $b_static,
+            on_fail: $on_fail
+        );
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param string|null $key
+     * @param array $a_keys
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return mixed
+     */
     public function get_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'key' => [],
-            'a_keys' => [],
-            'a_properties' => [],
-            'h_properties' => [],
-            'b_static' => [
-                'required' => TRUE,
-                'default' => FALSE,
-            ],
-            'on_fail' => [],
-        ]
-    ) {
+        ?string $property = NULL,
+        ?string $key = NULL,
+        array $a_keys = [],
+        array $h_properties = [],
+        bool $b_static = FALSE,
+        ?string $on_fail = NULL,
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $argc = count($h_params) - 1;
+        $argc = func_num_args();
 
         //Return all properties.
         if($argc == 0) {
-            return $this->_get_property($h_params);
-        }
-
-        //Return a single property
-        if($argc == 1 and !empty($h_params['property'])) {
-            $h_properties = $this->_get_property(
-                [
-                    'h_properties' => [$h_params['property'] => TRUE],
-                    'b_static' => empty($h_params['b_static']) ? FALSE : $h_params['b_static'],
-                    'on_fail' => array_key_exists('on_fail', $h_params) ? $h_params['on_fail'] : NULL,
-                ]
-            );
-            return $h_properties[$h_params['property']];
-        }
-
-        //Return a single property with multiple keys.
-        if($argc == 2 and !empty($h_params['property']) and !empty($h_params['a_keys'])) {
-            $h_properties = $this->_get_property(
-                [
-                    'h_properties' => [$h_params['property'] => [array_fill_keys($h_params['a_keys'], TRUE)]],
-                    'b_static' => empty($h_params['b_static']) ? FALSE : $h_params['b_static'],
-                    'on_fail' => array_key_exists('on_fail', $h_params) ? $h_params['on_fail'] : NULL,
-                ]
-            );
-            return $h_properties[$h_params['property']];
+            return $this->_get_property();
         }
 
         //Return a single property with a key.
-        if($argc == 2 and !empty($h_params['property']) and !empty($h_params['key'])) {
+        if(!empty($property) and !empty($key)) {
             $h_properties = $this->_get_property(
-                [
-                    'h_properties' => [$h_params['property'] => [$h_params['key']]],
-                    'b_static' => empty($h_params['b_static']) ? FALSE : $h_params['b_static'],
-                    'on_fail' => array_key_exists('on_fail', $h_params) ? $h_params['on_fail'] : NULL,
-                ]
+                h_properties: [$property => [$key]],
+                b_static: empty($b_static) ? FALSE : $b_static,
+                on_fail: $on_fail ?? NULL,
             );
             //if the property and the key has been set
             if(
-                !empty($h_properties[$h_params['property']]) and
-                is_array($h_properties[$h_params['property']]) and
-                array_key_exists($h_params['key'], $h_properties[$h_params['property']])
+                !empty($h_properties[$property]) and
+                is_array($h_properties[$property]) and
+                array_key_exists($key, $h_properties[$property])
             ) {
-                return $h_properties[$h_params['property']][$h_params['key']];
+                return $h_properties[$property][$key];
             }
             //The requested key has been not set, return NULL.
             return NULL;
         }
 
+        //Return a single property with multiple keys.
+        if(!empty($property) and !empty($a_keys)) {
+            $h_properties = $this->_get_property(
+                h_properties: [$property => [array_fill_keys($a_keys, TRUE)]],
+                b_static: empty($b_static) ? FALSE : $b_static,
+                on_fail: $on_fail ?? NULL,
+            );
+            return $h_properties[$property];
+        }
+
         //Return multiple properties
-        if($argc == 1 and !empty($h_params['a_properties'])) {
+        if(!empty($a_properties)) {
             return $this->_get_property(
-                [
-                    'h_properties' => array_fill_keys($h_params['a_properties'], TRUE),
-                    'b_static' => empty($h_params['b_static']) ? FALSE : $h_params['b_static'],
-                    'on_fail' => array_key_exists('on_fail', $h_params) ? $h_params['on_fail'] : NULL,
-                ]
+                h_properties: array_fill_keys($a_properties, TRUE),
+                b_static: empty($b_static) ? FALSE : $b_static,
+                on_fail: $on_fail ?? NULL,
             );
         }
 
         //Return multiple properties with multiple keys.
-        if($argc == 1 and !empty($h_params['h_properties'])) {
+        if(!empty($h_properties)) {
             return $this->_get_property(
-                [
-                    'h_properties' => $h_params['h_properties'],
-                    'b_static' => empty($h_params['b_static']) ? FALSE : $h_params['b_static'],
-                    'on_fail' => array_key_exists('on_fail', $h_params) ? $h_params['on_fail'] : NULL,
-                ]
+                h_properties: $h_properties,
+                b_static: !empty($b_static),
+                on_fail: $on_fail ?? NULL,
             );
+        }
+
+        //Return a single property
+        if(!empty($property)) {
+            $h_properties = $this->_get_property(
+                h_properties: [$property => TRUE],
+                b_static: empty($b_static) ? FALSE : $b_static,
+                on_fail: $on_fail ?? NULL,
+            );
+
+            return $h_properties[$property];
         }
 
         return new crit(['message' => 'Failed to parse $h_params for get_property().']);
@@ -473,12 +382,17 @@ trait implementations {
             'b_static' => [],
             'b_update' => [],
         ]
-    ) {
+    ): bool|errors {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         //Makes sure the properties exist.
-        if(!$this->_property_exists(['a_properties' => array_keys($h_params['h_properties']), 'b_static' => empty($h_params['b_static']) ? FALSE : TRUE])) {
+        if(
+            !$this->_property_exists(
+                a_properties: array_keys($h_params['h_properties']),
+                b_static: !empty($h_params['b_static'])
+            )
+        ) {
             return new crit(['message' => "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return)]);
         }
 
@@ -639,7 +553,7 @@ trait implementations {
                 'default' => NULL, //[append | prepend] update / set is decided by value types types.
             ],
         ]
-    ) {
+    ): bool|errors {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
@@ -742,7 +656,7 @@ trait implementations {
         $h_parent_properties = $this->_get_parent_property(['a_properties' => $h_params['a_properties']]);
 
         //Get properties
-        $h_properties = $this->_get_property(['h_properties' => array_fill_keys($h_params['a_properties'], TRUE)]);
+        $h_properties = $this->_get_property(h_properties: array_fill_keys($h_params['a_properties'], TRUE));
 
         //Merge parent properties and properties.
         $h_merged_properties = [];
@@ -755,8 +669,6 @@ trait implementations {
 
         return TRUE;
     }
-    
-
 
     /**
       *
@@ -788,5 +700,4 @@ trait implementations {
         }
     }
      */
-
 }

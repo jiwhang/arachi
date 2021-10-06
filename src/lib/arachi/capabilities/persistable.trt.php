@@ -49,16 +49,16 @@ trait implementations {
         return parent::__construct($h_params);
     }
 
-    public function __call($method, $m_arg) {
+    public function __call($method, $m_args) {
 
         if(method_exists($this->o_model, $method) and is_callable([$this->o_model, $method])) {
             $this->o_model->initialize(['table' => self::$store, 'fillable' => self::$a_fields]);
             $this->_sync_model();
         
-            return $this->o_model->$method($m_arg);
+            return $this->o_model->$method($m_args);
         }
 
-        return parent::__call($method, $m_arg);
+        return parent::__call($method, $m_args);
     }
 
     protected function _sync_model() {

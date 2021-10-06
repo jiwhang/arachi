@@ -35,7 +35,7 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         //Get h_resources
-        $h_resources = $this->get_property(['property' => 'h_arachi_resources']);
+        $h_resources = $this->get_property(property: 'h_arachi_resources');
 
         //Resource exists?
         if(!isset($h_resources[$h_params['type']][$h_params['name']])) {
@@ -73,7 +73,7 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
 
-        $h_resource = $this->get_property(['property' => 'h_arachi_resources', 'key' => $h_params['type']]);
+        $h_resource = $this->get_property(property: 'h_arachi_resources', key: $h_params['type']);
 
         if(empty($h_resource = $h_resource[$h_params['name']])) {
             return new crit(['message' => "Resource type / name: {$h_params['type']} /  {$h_params['name']} is not defined by the class: " . get_class($this)]);
@@ -136,7 +136,7 @@ trait implementations {
             return new crit(['message' => "Cannot find provider '{$h_params['provider']}."]);
         }
 
-        $h_resource = $o_provider->get_property(['property' => 'h_arachi_resources', 'key' => $h_params['type']]);
+        $h_resource = $o_provider->get_property(property: 'h_arachi_resources', key: $h_params['type']);
         if(empty($h_resource[$h_params['name']])) {
             return new crit(['message' => "Resource type / name: {$h_params['type']} /  {$h_params['name']} is not defined by the class: " . get_class($o_provider)]);
         }
@@ -193,15 +193,15 @@ trait implementations {
         $argc = count($h_params) - 1;
 
         if($argc == 0) {
-            return $o_provider->get_property(['property' => 'h_arachi_resources']);
+            return $o_provider->get_property(property: 'h_arachi_resources');
         }
 
         if($argc == 1 and !empty($h_params['resource'])) {
-            return $o_provider->get_property(['property' => 'h_arachi_resources', 'key' => $h_params['resource']]);
+            return $o_provider->get_property(property: 'h_arachi_resources', key: $h_params['resource']);
         }
 
         if($argc == 1 and !empty($h_params['a_resources'])) {
-            return $o_provider->get_property(['property' => 'h_arachi_resources', 'a_keys' => $h_params['a_resources']]);
+            return $o_provider->get_property(property: 'h_arachi_resources', a_keys: $h_params['a_resources']);
         }
 
         return new crit(['message' => 'Failed to parse $h_params.']);

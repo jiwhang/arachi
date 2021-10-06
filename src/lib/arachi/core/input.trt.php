@@ -42,15 +42,15 @@ trait implementations {
         $argc = count($h_params) - 1;
 
         if($argc == 0) {
-            return $o_provider->get_property(['property' => 'h_arachi_input']);
+            return $o_provider->get_property(property: 'h_arachi_input');
         }
 
         if($argc == 1 and !empty($h_params['input'])) {
-            return $o_provider->get_property(['property' => 'h_arachi_input', 'key' => $h_params['input']]);
+            return $o_provider->get_property(property: 'h_arachi_input', key: $h_params['input']);
         }
 
         if($argc == 1 and !empty($h_params['a_inputs'])) {
-            return $o_provider->get_property(['property' => 'h_arachi_input', 'a_keys' => $h_params['a_inputs']]);
+            return $o_provider->get_property(property: 'h_arachi_input', a_keys: $h_params['a_inputs']);
         }
 
         return new crit(['message' => 'Failed to parse $h_params.']);
@@ -74,7 +74,13 @@ trait implementations {
 
         $argc = count($h_params);
         if($argc == 2 and !empty($h_params['input']) and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_input', 'key' => $h_params['input'], 'value' => $h_params['value']]);
+            return $this->set_property(
+                [
+                    'property' => 'h_arachi_input',
+                    'key' => $h_params['input'],
+                    'value' => $h_params['value']
+                ]
+            );
         }
 
         if($argc == 1 and array_key_exists('value', $h_params)) {

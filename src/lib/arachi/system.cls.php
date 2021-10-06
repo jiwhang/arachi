@@ -35,7 +35,6 @@ class system {
 
         self::$b_system_keep_errors = $h_params['b_keep_errors'] ?? TRUE;
         self::$b_system_keep_summaries = $h_params['b_keep_summaries'] ?? TRUE;
-
     }
 
     /**
@@ -43,7 +42,7 @@ class system {
       *
       *
       */
-      protected function _system_get_type() : string {
+    protected function _system_get_type() : string {
 
         $a_types = explode('\\', get_class($this));
         if($a_types[0] == 'arachi') {

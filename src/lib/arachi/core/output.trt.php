@@ -29,15 +29,15 @@ trait implementations {
         $argc = count($h_params);
         
         if($argc == 0) {
-            return $this->get_property(['property' => 'h_arachi_output']);
+            return $this->get_property(property: 'h_arachi_output');
         }
 
         if($argc == 1 and !empty($h_params['output'])) {
-            return $this->get_property(['property' => 'h_arachi_output', 'key' => $h_params['output']]);
+            return $this->get_property(property: 'h_arachi_output', key: $h_params['output']);
         }
 
         if($argc == 1 and !empty($h_params['a_outputs'])) {
-            return $this->get_property(['property' => 'h_arachi_output', 'a_keys' => $h_params['a_outputs']]);
+            return $this->get_property(property: 'h_arachi_output', a_keys: $h_params['a_outputs']);
         }
 
         return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);

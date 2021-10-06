@@ -4,102 +4,90 @@ namespace arachi\core\properties;
 /*
  *
  */
+
+use arachi\system\errors;
+
 interface contracts {
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param array $a_properties
+     * @return array|bool
+     */
     public function static_property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'a_properties' => [],
-        ]
-    ) : bool;
+        ?string $property = NULL,
+        array $a_properties = [],
+    ) : array|bool;
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param array $a_properties
+     * @return bool|array
+     */
     public function property_exists(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'a_properties' => [],
-        ]
-    );
+        string $property = NULL,
+        array $a_properties = [],
+    ): bool|array;
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_propertiesi
+     * @return bool|errors
+     */
     public function create_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'value' => [],
-            'h_properties' => [],
-        ]
-    );
+        ?string $property = NULL,
+        mixed $value = NULL,
+        array $h_propertiesi = [],
+    ): bool|errors;
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_properties
+     * @return bool|errors
+     */
     public function replace_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'value' => [],
-            'h_properties' => [],
-        ]
-    );
+        ?string $property = NULL,
+        mixed $value = NULL,
+        array $h_properties = [],
+    ): bool|errors;
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param string|null $key
+     * @param array $a_keys
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return mixed
+     */
     public function get_static_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'key' => [],
-            'a_keys' => [],
-            'a_properties' => [],
-            'h_properties' => [],
-            'b_static' => [
-                'required' => TRUE,
-                'default' => TRUE,
-            ]
-        ]
-    );
+        ?string $property = NULL,
+        ?string $key = NULL,
+        array $a_keys = [],
+        array $h_properties = [],
+        bool $b_static = TRUE,
+        ?string $on_fail = NULL,
+    ): mixed;
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $property
+     * @param string|null $key
+     * @param array $a_keys
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return mixed
+     */
     public function get_property(
-        array $h_params = [],
-        array $h_args = [
-            'property' => [],
-            'key' => [],
-            'a_keys' => [],
-            'a_properties' => [],
-            'h_properties' => [],
-            'b_static' => [
-                'required' => TRUE,
-                'default' => FALSE,
-            ],
-            'on_fail' => [],
-        ]
-    );
+        ?string $property = NULL,
+        ?string $key = NULL,
+        array $a_keys = [],
+        array $h_properties = [],
+        bool $b_static = FALSE,
+        ?string $on_fail = NULL,
+    ): mixed;
 
     /**
       *
@@ -191,5 +179,5 @@ interface contracts {
                 'default' => NULL, //[append | prepend] update / set is decided by value types types.
             ],
         ]
-    );
+    ): bool|errors;
 }
