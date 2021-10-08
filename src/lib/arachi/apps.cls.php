@@ -120,7 +120,7 @@ abstract class apps
         $h_merged_config = array_replace_recursive($h_merged_app_config, $h_params['h_app_config']['h_environments'][$h_params['environment']] ?? []);
         */
 
-        $h_merged_config = array_replace_recursive($h_app_config, $h_app_config['h_environments'][$h_params['environment']] ?? []);
+        $h_merged_config = array_replace_recursive($h_app_config, $h_app_config['h_environments'][$environment] ?? []);
         //unset($h_merged_config['h_environments']);
 
         return $h_merged_config;

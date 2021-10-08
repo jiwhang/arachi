@@ -11,7 +11,7 @@ trait implementations {
 
     public function HTTP_get_response_code() {
 
-        return $this->get_output(['output' => 'HTTP_response_code']);
+        return $this->get_output(output: 'HTTP_response_code');
     }
 
     protected function _HTTP_set_response_code(
@@ -25,14 +25,14 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $this->set_output(['output' => 'HTTP_response_code', 'value' => $h_params['code']]);
+        $this->set_output(output: 'HTTP_response_code', value: $h_params['code']);
     
         return TRUE;
     }
 
     public function HTTP_get_header() {
 
-        return $this->get_output(['output' => 'a_HTTP_headers']) ?? [];
+        return $this->get_output(output: 'a_HTTP_headers') ?? [];
 
         /*
         $a_http_headers = $this->get_output(['output' => 'a_HTTP_headers']);
@@ -56,7 +56,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $this->append_output(['output' => 'a_HTTP_headers', 'value' => $h_params['header']]);
+        $this->append_output(output: 'a_HTTP_headers', value: $h_params['header']);
     
         return TRUE;
     }
@@ -72,7 +72,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $this->set_output(['output' => 'a_HTTP_headers', 'value' => $h_params['a_headers']]);
+        $this->set_output(output: 'a_HTTP_headers', value: $h_params['a_headers']);
     
         return TRUE;
     }
@@ -110,7 +110,7 @@ trait implementations {
 
     public function HTTP_get_content() {
 
-        return $this->get_output(['output' => 'HTTP_content']);
+        return $this->get_output(output: 'HTTP_content');
     }
 
     protected  function _HTTP_set_content(
@@ -124,7 +124,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        return $this->set_output(['output' => 'HTTP_content', 'value' => $h_params['content']]);
+        return $this->set_output(output: 'HTTP_content', value: $h_params['content']);
     }
 
     public function HTTP_query_string_exists(
@@ -169,7 +169,7 @@ trait implementations {
 
     public function HTTP_get_query_string() {
 
-        return $this->get_output(['output' => 'h_HTTP_query_strings']) ?? [];
+        return $this->get_output(output: 'h_HTTP_query_strings') ?? [];
     }
 
     public function HTTP_load_query_string() {
@@ -196,10 +196,8 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         $this->set_output(
-            [
-                'output' => 'h_HTTP_query_strings',
-                'value' => $h_params['h_query_strings'],
-            ]
+            output: 'h_HTTP_query_strings',
+            value: $h_params['h_query_strings'],
         );
     
         return TRUE;
@@ -216,10 +214,8 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         $this->merge_output(
-            [
-                'output' => 'h_HTTP_query_strings',
-                'value' => $h_params['h_query_strings'],
-            ]
+            output: 'h_HTTP_query_strings',
+            value: $h_params['h_query_strings'],
         );
 
         return TRUE;

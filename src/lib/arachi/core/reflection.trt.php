@@ -16,7 +16,7 @@ trait implementations {
       *
       *
       */
-    public function get_cls() {
+    public function get_cls(): string {
 
         return '\\' . get_called_class();
     }
@@ -26,7 +26,7 @@ trait implementations {
       *
       *
       */
-    public function get_name() {
+    public function get_name(): string {
 
         $a_names = explode('\\', get_called_class());
 
@@ -123,7 +123,7 @@ trait implementations {
       *
       *
       */
-    protected function _get_path() {
+    protected function _get_path(): string {
 
         $a_namespaces = explode('\\', get_called_class());
         

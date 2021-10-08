@@ -5,121 +5,95 @@ namespace arachi\core\input;
  *
  */
 
+use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\processes\process;
 
 trait implementations {
 
     protected array $h_arachi_input = [];
-    
+
     /**
-      *
-      *
-      *
-      */
+     * @param string $provider
+     * @param string|null $input
+     * @param array $a_inputs
+     * @return mixed
+     */
     public function get_input(
-        array $h_params = [],
-        array $h_args = [
-            'input' => [],
-            'a_inputs' => [],
-            'provider' => [
-                'required' => TRUE,
-                'default' => 'input_provider',
-            ],
-        ]
-    ) {
+        string $provider = 'input_provider',
+        ?string $input = NULL,
+        array $a_inputs = [],
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $o_provider = NULL;
-        if($h_params['provider'] == 'self') {
+        if($provider == 'self') {
         //Set $this as the provider.
             $o_provider = $this;
-        } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $h_params['provider']]))) {
+        } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $provider]))) {
         //Can we find the specfied input provider?
-            return new crit(['message' => "Cannot find provider '{$h_params['provider']}."]);
+            return new crit(['message' => "Cannot find provider '$provider."]);
         }
-        $argc = count($h_params) - 1;
+        $argc = func_num_args();
 
-        if($argc == 0) {
+        if($argc == 1) {
             return $o_provider->get_property(property: 'h_arachi_input');
         }
 
-        if($argc == 1 and !empty($h_params['input'])) {
-            return $o_provider->get_property(property: 'h_arachi_input', key: $h_params['input']);
+        if($argc == 2 and $input) {
+            return $o_provider->get_property(property: 'h_arachi_input', key: $input);
         }
 
-        if($argc == 1 and !empty($h_params['a_inputs'])) {
-            return $o_provider->get_property(property: 'h_arachi_input', a_keys: $h_params['a_inputs']);
+        if($argc == 3 and !empty($a_inputs)) {
+            return $o_provider->get_property(property: 'h_arachi_input', a_keys: $a_inputs);
         }
 
-        return new crit(['message' => 'Failed to parse $h_params.']);
+        return new crit(['message' => 'Failed to parse params.']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param mixed|null $value
+     * @param string|null $input
+     * @param array $h_inputs
+     * @return bool|errors
+     */
     public function set_input(
-        array $h_params = [],
-        array $h_args = [
-            'input' => [],
-            'value' => [],
-            'h_inputs' => [],
-        ]
-    ) {
+        mixed $value = NULL,
+        ?string $input = NULL,
+        array $h_inputs = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        $argc = func_num_args();
 
-        $argc = count($h_params);
-        if($argc == 2 and !empty($h_params['input']) and array_key_exists('value', $h_params)) {
+        if($argc == 1) {
+            return $this->set_property(property:  'h_arachi_input', value: $value);
+        }
+
+        if($argc == 2 and $input) {
             return $this->set_property(
-                [
-                    'property' => 'h_arachi_input',
-                    'key' => $h_params['input'],
-                    'value' => $h_params['value']
-                ]
+                property: 'h_arachi_input',
+                value: $value,
+                key: $input
             );
         }
 
-        if($argc == 1 and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_input', 'value' => $h_params['value']]);
+        if($argc == 3 and !$h_inputs) {
+            return $this->set_property(property: 'h_arachi_input', h_values: $h_inputs);
         }
 
-        if($argc == 1 and !empty($h_params['h_inputs'])) {
-            return $this->set_property(['property' => 'h_arachi_input', 'h_values' => $h_params['h_inputs']]);
-        }
-
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $input
+     * @param array $value
+     * @return bool|errors
+     */
     public function merge_input(
-        array $h_params = [],
-        array $h_args = [
-            'input' => [
-                'required' => TRUE,
-            ],
-            'value' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        //Only arrays can be merged.
-        if(!is_array($h_params['value'])) {
-            return new crit(['message' => 'Only array input values can be merged']);
-        }
+        ?string $input = NULL,
+        array $value = [],
+    ): bool|errors {
 
         //Get specified input
-        $h_input = $this->get_input(['input' => $h_params['input'], 'provider' => 'self']);
+        $h_input = $this->get_input(provider: 'self', input: $input);
 
         //If the input is NULL, initialize it as an array.
         if($h_input === NULL) {
@@ -133,11 +107,9 @@ trait implementations {
 
         //Merge the property
         $this->set_property(
-            [
-                'property' => 'h_arachi_input',
-                'key' => $h_params['input'],
-                'value' => array_replace_recursive($h_input, $h_params['value']),
-            ]
+            property: 'h_arachi_input',
+            value: array_replace_recursive($h_input, $value),
+            key: $input,
         );
 
         return TRUE;

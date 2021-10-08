@@ -5,6 +5,7 @@ namespace arachi\core\output;
  *
  */
 
+use arachi\system\errors;
 use arachi\system\errors\crit;
 
 trait implementations {
@@ -12,87 +13,73 @@ trait implementations {
     protected array $h_arachi_output = [];
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $output
+     * @param array $a_outputs
+     * @return mixed
+     */
     public function get_output(
-        array $h_params = [],
-        array $h_args = [
-            'output' => [],
-            'a_outputs' => [],
-        ]
-    ) {
+        ?string  $output = NULL,
+        array $a_outputs = [],
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $argc = count($h_params);
+        $argc = func_num_args();
         
         if($argc == 0) {
             return $this->get_property(property: 'h_arachi_output');
         }
 
-        if($argc == 1 and !empty($h_params['output'])) {
-            return $this->get_property(property: 'h_arachi_output', key: $h_params['output']);
+        if($argc == 1 and $output) {
+            return $this->get_property(property: 'h_arachi_output', key: $output);
         }
 
-        if($argc == 1 and !empty($h_params['a_outputs'])) {
-            return $this->get_property(property: 'h_arachi_output', a_keys: $h_params['a_outputs']);
+        if($argc == 2 and $a_outputs) {
+            return $this->get_property(property: 'h_arachi_output', a_keys: $a_outputs);
         }
 
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $output
+     * @param mixed|null $value
+     * @param array $h_output
+     * @return bool|errors
+     */
     public function set_output(
-        array $h_params = [],
-        array $h_args = [
-            'output' => [],
-            //'key' => [],
-            'value' => [],
-            'h_output' => [],
-        ]
-    ) {
+        ?string $output = NULL,
+        mixed $value = NULL,
+        array $h_output = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        $argc = func_num_args();
 
-        $argc = count($h_params);
-
-        if($argc == 2 and !empty($h_params['output']) and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_output', 'key' => $h_params['output'], 'value' => $h_params['value']]);
+        if($argc == 2 and $output) {
+            return $this->set_property(property: 'h_arachi_output', value: $value, key: $output);
         }
 
-        if($argc == 1 and !empty($h_params['h_output'])) {
-            return $this->set_property(['property' => 'h_arachi_output', 'h_values' => $h_params['h_output']]);
+        if($argc == 3 and $h_output) {
+            return $this->set_property(property: 'h_arachi_output', h_values: $h_output);
         }
 
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $output
+     * @param mixed|null $value
+     * @param array $h_output
+     * @return bool|errors
+     */
     public function append_output(
-        array $h_params = [],
-        array $h_args = [
-            'output' => [],
-            'value' => [],
-            'h_output' => [],
-        ]
-    ) {
+        ?string $output = NULL,
+        mixed $value = NULL,
+        array $h_output = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        $argc = func_num_args();
 
-        $argc = count($h_params);
-
-        if($argc == 2 and !empty($h_params['output']) and array_key_exists('value', $h_params)) {
-            return $this->append_property(['property' => 'h_arachi_output', 'key' => $h_params['output'], 'value' => $h_params['value']]);
+        if($argc == 2 and $output) {
+            return $this->append_property(property: 'h_arachi_output', key: $output, value: $value);
         }
         /*
         if($argc == 1 and !empty($h_params['h_arachi_output'])) {
@@ -100,35 +87,26 @@ trait implementations {
         }
         */
 
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $output
+     * @param mixed|null $value
+     * @return bool|errors
+     */
     public function merge_output(
-        array $h_params = [],
-        array $h_args = [
-            'output' => [
-                'required' => TRUE,
-            ],
-            'value' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        ?string $output = NULL,
+        mixed $value = NULL,
+    ): bool|errors {
 
         //Only arrays can be merged.
-        if(!is_array($h_params['value'])) {
+        if(!is_array($value)) {
             return new crit(['message' => 'Only array output values can be merged']);
         }
 
         //Get specified output
-        $h_output = $this->get_output(['output' => $h_params['output']]);
+        $h_output = $this->get_output(output: $output);
 
         //If the output is NULL, initialize it as an array.
         if($h_output === NULL) {
@@ -140,11 +118,9 @@ trait implementations {
         }
 
         return $this->set_property(
-            [
-                'property' => 'h_arachi_output',
-                'key' => $h_params['output'],
-                'value' => array_replace_recursive($h_output, $h_params['value']),
-            ]
+            property: 'h_arachi_output',
+            value: array_replace_recursive($h_output, $value),
+            key: $output,
         );
     }
 }

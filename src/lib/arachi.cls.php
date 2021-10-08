@@ -12,6 +12,7 @@ use arachi\core\resources;
 
 /**
  * Base class for the all arachi classes
+ *
  */
 abstract class arachi
     implements
@@ -50,7 +51,7 @@ abstract class arachi
 
         //Inflate properties
         if(!empty($h_properties)) {
-            $this->set_property(['h_properties' => $h_properties]);
+            $this->set_property(h_properties:  $h_properties);
         }
 
         /*
@@ -62,7 +63,7 @@ abstract class arachi
 
         //Inflate input
         if(!empty($h_inputs)) {
-            $this->set_input(['h_inputs' => $h_inputs]);
+            $this->set_input(h_inputs: $h_inputs);
         }
 
         //Inflate resources
@@ -92,7 +93,7 @@ abstract class arachi
     public function __set(string $name, mixed $value) {
 
         if($this->property_exists(property: $name)) {
-            return $this->set_property(['property' => $name, 'value' => $value]);
+            return $this->set_property(property:  $name, value:  $value);
         }
     }
 

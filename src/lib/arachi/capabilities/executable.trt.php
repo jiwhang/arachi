@@ -175,7 +175,7 @@ trait implementations {
 
         $this->validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $h_phases = $this->get_output(['output' => 'h_phases']);
+        $h_phases = $this->get_output(output: 'h_phases');
 
         //Phase failed.
         if(isset($h_phases[$h_params['phase']]) and $h_phases[$h_params['phase']] === FALSE) {
@@ -187,25 +187,22 @@ trait implementations {
 
     protected function _start_execution_time(): bool {
 
-        $this->set_meta(['meta' => 'execution_started_at', 'value' => microtime(TRUE)]);
+        $this->set_meta(meta: 'execution_started_at', value: microtime(TRUE));
 
         return TRUE;
     }
 
     protected function _end_execution_time(): bool {
 
-        $execution_started_at = $this->get_meta(['meta' => 'execution_started_at']);
+        $execution_started_at = $this->get_meta(meta: 'execution_started_at');
         $execution_ended_at = microtime(TRUE);
         
         $this->set_meta(
-            [
-                'h_meta' => [
-                    'execution_ended_at' => $execution_ended_at,
-                    'execution_time' => $execution_ended_at - $execution_started_at,
-                ]
+            h_meta: [
+                'execution_ended_at' => $execution_ended_at,
+                'execution_time' => $execution_ended_at - $execution_started_at,
             ]
         );
-
 
         return TRUE;
     }
@@ -223,7 +220,7 @@ trait implementations {
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         $hh_phases = $this->get_property(property: 'h_phases');
-       $this->get_property();
+        $this->get_property();
         if(empty($hh_phases)) {
             return new crit(['message' => 'Phases not defined.']);
         }
@@ -335,19 +332,19 @@ trait implementations {
         //Stop the execution clock.
         $this->_end_execution_time();
 
-        $h_meta = $this->get_meta(['a_meta' => ['execution_started_at', 'execution_ended_at', 'execution_time']]);
+        $h_meta = $this->get_meta(a_meta: ['execution_started_at', 'execution_ended_at', 'execution_time']);
         new summary(['o_obj' => $this, 'message' => "Execution Started at: {$h_meta['execution_started_at']}"]);
         new summary(['o_obj' => $this, 'message' => "Execution Ended at: {$h_meta['execution_ended_at']}"]);
         new summary(['o_obj' => $this, 'message' => "Execution Duration: {$h_meta['execution_time']}"]);
 
         //Phase run failed.
         if($b_result !== TRUE) {
-            $this->set_meta(['meta' => 'execution_status', 'value' => 'FAILED']);
+            $this->set_meta(meta: 'execution_status', value: 'FAILED');
             new summary(['o_obj' => $this, 'message' => 'Execution Status: FAILED']);
             return new crit(['o_handler' => $this, 'message' => 'Failed to execute: ' . get_class($this)]);
         }
 
-        $this->set_meta(['meta' => 'execution_status', 'value' => 'SUCCESS']);
+        $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
         new summary(['o_obj' => $this, 'message' => 'Execution Status: SUCCESS']);
         
         return TRUE;

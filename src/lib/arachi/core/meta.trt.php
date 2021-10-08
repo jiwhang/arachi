@@ -1,10 +1,8 @@
 <?php
+
 namespace arachi\core\meta;
 
-/*
- *
- */
-
+use arachi\system\errors;
 use arachi\system\errors\crit;
 
 trait implementations {
@@ -12,84 +10,68 @@ trait implementations {
     protected array $h_arachi_meta = [];
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $meta
+     * @param mixed|null $value
+     * @return bool|errors
+     */
+    public function append_meta(
+        ?string $meta = NULL,
+        mixed $value = NULL,
+    ): bool|errors {
+
+        return $this->append_property(property: 'h_arachi_meta', key: 'meta', value: $value);
+    }
+
+    /**
+     * @param string|null $meta
+     * @param array $a_meta
+     * @param array $h_meta
+     * @return mixed
+     */
     public function get_meta(
-        array $h_params = [],
-        array $h_args = [
-            'meta' => [],
-            'a_meta' => [],
-            'h_meta' => [],
-        ]
-    ) {
+        ?string $meta = NULL,
+        array $a_meta = [],
+        array $h_meta = [],
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        $argc = func_num_args();
 
-        $argc = count($h_params);
         if($argc == 0) {
           return $this->get_property(property: 'h_arachi_meta');
         }
 
-        if($argc == 1 and !empty($h_params['meta'])) {
-            return $this->get_property(property:  'h_arachi_meta', key: $h_params['meta']);
+        if($argc == 1 and $meta) {
+            return $this->get_property(property:  'h_arachi_meta', key: $meta);
         }
 
-        if($argc == 1 and !empty($h_params['a_meta'])) {
-            return $this->get_property(...['property' =>  'h_arachi_meta', 'a_keys' =>  $h_params['a_meta']]);
+        if($argc == 2 and !empty($a_meta)) {
+            return $this->get_property(property: 'h_arachi_meta', a_keys:  $a_meta);
         }
 
         return new crit(['message' => 'Failed to parse $h_params.']);
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string|null $meta
+     * @param mixed|null $value
+     * @param array $h_meta
+     * @return bool|errors
+     */
     public function set_meta(
-        array $h_params = [],
-        array $h_args = [
-            'meta' => [],
-            'value' => [],
-            'h_meta' => [],
-        ]
-    ) {
+        ?string $meta = NULL,
+        mixed $value = NULL,
+        array $h_meta = [],
+    ): bool|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $argc = count($h_params);
-        if($argc == 2 and !empty($h_params['meta']) and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_meta', 'key' => $h_params['meta'], 'value' => $h_params['value']]);
+        $argc = func_num_args();
+        if($argc == 2 and $meta) {
+            return $this->set_property(property: 'h_arachi_meta', value: $value, key: $meta);
         }
 
-        if($argc == 1 and !empty($h_params['h_meta'])) {
-            return $this->set_property(['property' => 'h_arachi_meta', 'h_values' => $h_params['h_meta']]);
+        if($argc == 3 and $h_meta) {
+            return $this->set_property(property: 'h_arachi_meta', h_values: $h_meta);
         }
 
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
-    }
-
-    /**
-      *
-      *
-      *
-      */
-    public function append_meta(
-        array $h_params = [],
-        array $h_args = [
-            'meta' => [
-                'required' => TRUE,
-            ],
-            'value' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        return $this->append_property(['property' => 'h_arachi_meta', 'key' => $h_params['meta'], 'value' => $h_params['value']]);
+        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
     }
 }

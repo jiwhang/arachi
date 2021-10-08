@@ -225,15 +225,19 @@ trait implementations {
 
         $argc = count($h_params);
         if($argc == 2 and !empty($h_params['resource']) and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_resources', 'key' => $h_params['resource'], 'value' => $h_params['value']]);
+            return $this->set_property(
+                property: 'h_arachi_resources',
+                key: $h_params['resource'],
+                value: $h_params['value'],
+            );
         }
 
         if($argc == 1 and array_key_exists('value', $h_params)) {
-            return $this->set_property(['property' => 'h_arachi_resources', 'value' => $h_params['value']]);
+            return $this->set_property(property: 'h_arachi_resources', value: $h_params['value']);
         }
 
         if($argc == 1 and !empty($h_params['h_resources'])) {
-            return $this->set_property(['property' => 'h_arachi_resources', 'h_values' => $h_params['h_resources']]);
+            return $this->set_property(property: 'h_arachi_resources', h_values: $h_params['h_resources']);
         }
 
         return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
