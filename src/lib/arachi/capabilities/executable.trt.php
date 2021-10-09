@@ -252,7 +252,7 @@ trait implementations {
             new summary(['o_obj' => $this, 'message' => "Phase started: '$phase'"]);
             
             //Call the callback for the pahse.
-            $m_return = $this->call_callback(['callback' => $h_phase['callback'], 'h_params' => $h_params]);
+            $m_return = $this->call_callback(callback: $h_phase['callback'], h_params: $h_params);
             //$m_return = $this->{$h_phase['callback']}();
 
             new summary(['o_obj' => $this, 'message' => "Phase ended: '$phase'"]);

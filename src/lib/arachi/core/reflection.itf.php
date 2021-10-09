@@ -7,24 +7,34 @@ namespace arachi\core\reflection;
 interface contracts {
 
     /**
-      *
-      *
-      *
-      */
+     * @return string
+     */
+    public function get_cls(): string;
+
+    /**
+     * @return string
+     */
+    public function get_name(): string;
+
+    /**
+     * @return string
+     */
+    public function get_path(): string;
+
+    /**
+     * @param string $capability
+     * @return bool
+     */
     public function capable_of(
-        array $h_params = [],
-        array $h_args = [
-            'capability' => [
-                'required' => TRUE,
-            ]
-        ]
-    );
+        string $capability,
+    ): bool;
 
     /**
       *
       *
       *
       */
+    /*
     public function is_instantiable(
         array $h_params = [],
         array $h_args = [
@@ -33,6 +43,7 @@ interface contracts {
             ]
         ]
     );
+    */
 
     /**
       *
@@ -40,17 +51,12 @@ interface contracts {
       *
       */
     public function call_callback(
+        string $callback,
+        ?string $resource = NULL,
         array $h_params = [],
-        array $h_args = [
-            'callback' => [
-                'required' => TRUE, 
-            ],
-            'h_params' => [
-                'default' => [],
-            ],
-            'm_return' => [],
-            'b_passive' => [],
-            'b_summary' => [],
-        ]
-    );
+        ?string $return_as = NULL,
+        mixed $m_return = [],
+        bool $b_passive = FALSE,
+        bool $b_summary = FALSE,
+    ): mixed;
 }

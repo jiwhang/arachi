@@ -68,7 +68,7 @@ abstract class arachi
 
         //Inflate resources
         if(!empty($h_resources)) {
-            $this->set_resource(['h_resources' => $h_resources]);
+            $this->set_resource(h_resources: $h_resources);
         }
 
         return TRUE;

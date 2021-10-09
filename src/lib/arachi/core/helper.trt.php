@@ -10,28 +10,18 @@ use arachi\system\errors\crit;
 trait implementations {
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $cls
+     * @param array $h_params
+     * @param array $a_inherited_properties
+     * @return object
+     */
     public function get_object(
+        string $cls,
         array $h_params = [],
-        array $h_args = [
-            'cls' => [
-                'required' => TRUE,
-            ],
-            'h_params' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'a_inherited_properties' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-        ]
-    ) {
+        array $a_inherited_properties = [],
+    ): object {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         /*
         if(!$this->is_instantiable(['cls' => $h_params['cls']])) {
@@ -39,10 +29,10 @@ trait implementations {
         }
         */
 
-        $o_obj = new $h_params['cls']($h_params['h_params']);
+        $o_obj = new $cls($h_params);
 
         //Inherit properties.
-        foreach($h_params['a_inherited_properties'] as $property) {
+        foreach($a_inherited_properties as $property) {
             $set_method = "set_$property";
             $get_method = "get_$property";
             if(!is_callable([$o_obj, $set_method])) {

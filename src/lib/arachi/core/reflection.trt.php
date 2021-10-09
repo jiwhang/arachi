@@ -12,20 +12,16 @@ use ReflectionClass;
 trait implementations {
 
     /**
-      *
-      *
-      *
-      */
+     * @return string
+     */
     public function get_cls(): string {
 
         return '\\' . get_called_class();
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @return string
+     */
     public function get_name(): string {
 
         $a_names = explode('\\', get_called_class());
@@ -38,7 +34,7 @@ trait implementations {
       *
       *
       */
-    protected function _is_local() {
+    protected function _is_local(): bool|string {
 
        $a_path = explode('\\', get_class($this));
        if($a_path[0] != 'arachi') {
@@ -119,11 +115,9 @@ trait implementations {
     */
 
     /**
-      *
-      *
-      *
-      */
-    protected function _get_path(): string {
+     * @return string
+     */
+    public function get_path(): string {
 
         $a_namespaces = explode('\\', get_called_class());
         
@@ -131,27 +125,19 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $capability
+     * @return bool
+     */
     public function capable_of(
-        array $h_params = [],
-        array $h_args = [
-            'capability' => [
-                'required' => TRUE,
-            ]
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        string $capability,
+    ): bool {
 
         $cls = get_class($this);
         $a_traits = class_uses($cls);
         while($cls = get_parent_class($cls)) {
             $a_traits = array_merge(class_uses($cls), $a_traits);
         }
-        if(!empty(preg_grep("/capabilities\\\\{$h_params['capability']}$/", $a_traits))) {
+        if(!empty(preg_grep("/capabilities\\\\$capability$/", $a_traits))) {
             return TRUE;
         }
 
@@ -163,6 +149,7 @@ trait implementations {
       *
       *
       */
+    /*
     public function is_instantiable(
         array $h_params = [],
         array $h_args = [
@@ -178,47 +165,37 @@ trait implementations {
 
         return $o_rfl->IsInstantiable();
     }
+*/
 
     public function call_callback(
+        string $callback,
+        ?string $resource = NULL,
         array $h_params = [],
-        array $h_args = [
-            'resource' => [],
-            'callback' => [
-                'required' => TRUE, 
-            ],
-            'h_params' => [
-                'default' => [],
-            ],
-            'return_as' => [
-                'default' => NULL,
-            ],
-            'm_return' => [],
-            'b_passive' => [],
-            'b_summary' => [],
-        ]
-    ) {
+        ?string $return_as = NULL,
+        mixed $m_return = [],
+        bool $b_passive = FALSE,
+        bool $b_summary = FALSE,
+    ): mixed {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
-        $o_resource = empty($h_params['resource']) ? $this : $this->get_resource_object(['type' => $h_params['resource']]);
-        if(method_exists($o_resource, $h_params['callback']) and is_callable([$o_resource, $h_params['callback']])) {
-            if(!empty($h_params['b_summary'])) {
-                new summary(['o_obj' => $this, 'message' => "Calling callback: {$h_params['callback']}"]);
+        $o_resource = empty($resource) ? $this : $this->get_resource_object(type: $resource);
+        if(method_exists($o_resource, $callback) and is_callable([$o_resource, $callback])) {
+            if($b_summary) {
+                new summary(['o_obj' => $this, 'message' => "Calling callback: $callback"]);
             }
-            $return = $o_resource->{$h_params['callback']}($h_params['h_params']);
-            if($h_params['return_as'] == 'array') {
+            $return = $o_resource->{$callback}($h_params);
+            if($return_as == 'array') {
                 return [$return];
-            } elseif(!empty($h_params['return_as'])) {
-                return [$h_params['return_as'] => $return]; 
+            } elseif($return_as) {
+                return [$return_as => $return];
             } else {
                 return $return;
             }
         }
 
-        if(!empty($h_params['b_passive'])) {
-            return $h_params['m_return'] ?? TRUE;
+        if($b_passive) {
+            return $m_return ?? TRUE;
         }
 
-        return new crit(['message' => "Cannot call callback '{$h_params['callback']}'."]);
+        return new crit(['message' => "Cannot call callback '$callback'."]);
     }
 }

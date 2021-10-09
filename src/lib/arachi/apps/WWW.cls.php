@@ -60,7 +60,7 @@ abstract class WWW
 
         //$this->set_output(['output' => 'h_configs', 'value' => $h_config]);
         //$this->set_input(['value' => $h_config['h_inputs'] ?? []]);
-        $this->set_resource(['value' => $h_config['h_resources'] ?? []]);
+        $this->set_resource(value: $h_config['h_resources'] ?? []);
         
         return ['return' => TRUE, 'h_params' => ['h_configs' => $h_config]];
     }

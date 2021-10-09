@@ -287,7 +287,7 @@ class translator
 
         $h_list = [];
 
-        $o_resource = $this->get_resource_object(['type' => $h_params['resource']]);
+        $o_resource = $this->get_resource_object(type: $h_params['resource']);
         if(system::system_is_error($ah_result = $o_resource->fetch(
             [
                 'map_to' => 'others',

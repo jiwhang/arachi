@@ -2,6 +2,7 @@
 namespace arachi\helpers\dispatchers\apps;
 
 use arachi\helpers\dispatchers\apps;
+use arachi\helpers\routers\router;
 use arachi\system;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
@@ -34,7 +35,7 @@ class dispatcher
         }
 
         //Instantiate a router
-        $o_router = $this->get_object(['cls' => '\arachi\helpers\routers\router']);
+        $o_router = new router;
 
         //Map route to an app.
         if(system::system_is_error($o_app = $o_router->route(array('h_routes' => $h_routes)))) {

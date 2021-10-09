@@ -51,7 +51,7 @@ class router
                     return $h_route['target'];
                 }
                 //apps / tasks
-                return $this->get_object(['cls' => $h_route['target']]);
+                return $this->get_object(cls: $h_route['target']);
             }
         }
 

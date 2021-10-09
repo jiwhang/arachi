@@ -42,7 +42,7 @@ abstract class apps
     ) {
 
         
-        $config_file = DIR . '/' . $this->_get_path() . '.cfg.php';
+        $config_file = DIR . '/' . $this->get_path() . '.cfg.php';
         if(!($h_configs = include_once($config_file))) {
             return new crit(['message' => "Cannot include config file: '$config_file'"]);
         }
@@ -71,7 +71,7 @@ abstract class apps
             return new crit(['message' => 'No environment routes are available']);
         }
 
-        $o_router = $this->get_object(['cls' => '\arachi\helpers\routers\router']); //$this->get_resource_object(['type' => 'helpers/routers']);
+        $o_router = $this->get_object(cls: '\arachi\helpers\routers\router'); //$this->get_resource_object(['type' => 'helpers/routers']);
 
         //Route environment
         if(\arachi\system::system_is_error($environment = $o_router->route(['h_routes' => $h_params['h_configs']['h_environments']['h_routes']]))) {
@@ -194,7 +194,7 @@ abstract class apps
             return new error(['message' => 'No task routes are defined.']);
         }
 
-        $o_router = $this->get_resource_object(['type' => 'helpers/routers']);
+        $o_router = $this->get_resource_object(type: 'helpers/routers');
 
         //Try to map a route to a task.
         if(\arachi\system::system_is_error($o_task = $o_router->route(['h_routes' => $h_params['h_configs']['h_routes']]))) {

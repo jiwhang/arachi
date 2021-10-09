@@ -18,24 +18,14 @@ interface contracts {
     */
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $cls
+     * @param array $h_params
+     * @param array $a_inherited_properties
+     * @return object
+     */
     public function get_object(
+        string $cls,
         array $h_params = [],
-        array $h_args = [
-            'cls' => [
-                'required' => TRUE,
-            ],
-            'h_params' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'a_inherited_properties' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-        ]
-    );
+        array $a_inherited_properties = [],
+    ): object;
 }
