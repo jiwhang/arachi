@@ -7,6 +7,7 @@ use arachi\capabilities\executable\implementations;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
+use arachi\tasks\WWW;
 use const local\config\path\DIR;
 
 /*
@@ -36,10 +37,10 @@ abstract class apps
     }
 */
 
-    protected function _get_config(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    /**
+     * @return errors|array
+     */
+    protected function _get_config(): errors|array {
 
         
         $config_file = DIR . '/' . $this->get_path() . '.cfg.php';
@@ -50,61 +51,45 @@ abstract class apps
         return $h_configs;
     }
 
+    /**
+     * @param array $h_configs
+     * @return string|errors
+     */
     protected function _get_environment(
-        array $h_params = [],
-        array $h_args = [
-            'h_configs' => [
-                'required' => TRUE,
-            ],
-        ]
+        array $h_configs = [],
     ): string|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         //At least one environment available?
-        if(empty($h_params['h_configs']['h_environments'])) {
+        if(empty($h_configs['h_environments'])) {
             return new crit(['message' => 'No environments are defined.']);
         }
 
         //No environment routes are defined?
-        if(empty($h_params['h_configs']['h_environments']['h_routes'])) {
+        if(empty($h_configs['h_environments']['h_routes'])) {
             return new crit(['message' => 'No environment routes are available']);
         }
 
         $o_router = $this->get_object(cls: '\arachi\helpers\routers\router'); //$this->get_resource_object(['type' => 'helpers/routers']);
 
         //Route environment
-        if(\arachi\system::system_is_error($environment = $o_router->route(['h_routes' => $h_params['h_configs']['h_environments']['h_routes']]))) {
+        if(\arachi\system::system_is_error(
+            $environment = $o_router->route(h_routes: $h_configs['h_environments']['h_routes']))
+        ) {
             return new crit(['message' => 'Cannot map a route to an environment']);
         }
 
         return $environment;
     }
-    
+
+    /**
+     * @param string $environment
+     * @param array $h_app_config
+     * @return array
+     */
     protected function _merge_config(
         string $environment,
         array $h_app_config = [],
-        array $h_params = [],
-        //array $h_args = [
-            /*
-            'ah_domain_configs' => [
-                'required' => TRUE,
-                'default' => [], 
-            ],
-            */
-            /*
-            'h_app_config' => [
-                'required' => TRUE,
-                'default' => TRUE,
-            ],
-            'environment' => [
-                'required' => TRUE,
-            ],
-        ]
-        */
-    ) {
-
-        //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+    ): array {
 
         /*
         //Merge domain configs
@@ -178,26 +163,23 @@ abstract class apps
     }
     */
 
+    /**
+     * @param array $h_configs
+     * @return errors|tasks
+     */
     protected function _get_task(
-        array $h_params = [],
-        array $h_args = [
-            'h_configs' => [
-                'required' => TRUE,
-            ],
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        array $h_configs = [],
+    ): errors|tasks {
 
         //No task routes defined for this app
-        if(empty($h_params['h_configs']['h_routes'])) {
+        if(empty($h_configs['h_routes'])) {
             return new error(['message' => 'No task routes are defined.']);
         }
 
         $o_router = $this->get_resource_object(type: 'helpers/routers');
 
         //Try to map a route to a task.
-        if(\arachi\system::system_is_error($o_task = $o_router->route(['h_routes' => $h_params['h_configs']['h_routes']]))) {
+        if(\arachi\system::system_is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
             return new error(['message' => 'Cannot map a route to a task.']);
         }
 
@@ -231,23 +213,19 @@ abstract class apps
         return TRUE;
     }
 
+    /**
+     * @param WWW $o_task
+     * @return errors|bool
+     */
     protected function _execute_task(
-        array $h_params = [],
-        array $h_args = [
-            'o_task' => [
-                'required' => TRUE,
-            ]
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        WWW $o_task,
+    ):errors|bool {
 
         //Execute the task
-        if($h_params['o_task']->execute() !== TRUE) {
+        if($o_task->execute() !== TRUE) {
             return new error(['message' => 'A task failed to execute.']);
         }
 
-        //Execution was successful.
         return TRUE;
     }
 }

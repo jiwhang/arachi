@@ -4,6 +4,7 @@ namespace arachi\helpers\dispatchers\apps;
 use arachi\helpers\dispatchers\apps;
 use arachi\helpers\routers\router;
 use arachi\system;
+use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
 use arachi\system\processes\process;
@@ -14,7 +15,10 @@ use const local\config\path\DIR_ETC;
 class dispatcher
     extends apps {
 
-    public function dispatch() {
+    /**
+     * @return errors|bool
+     */
+    public function dispatch(): errors|bool {
 
         /* 
         if(!defined('\local\config\path\DIR_ETC')) {
@@ -38,7 +42,7 @@ class dispatcher
         $o_router = new router;
 
         //Map route to an app.
-        if(system::system_is_error($o_app = $o_router->route(array('h_routes' => $h_routes)))) {
+        if(system::system_is_error($o_app = $o_router->route(h_routes: $h_routes))) {
             return $o_app;
         } 
 

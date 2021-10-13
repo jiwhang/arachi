@@ -28,7 +28,7 @@ abstract class WWW
         $h_app_config = $this->_get_config();
         
         //Get environment this app is running in.
-        $environment = $this->_get_environment(['h_configs' => $h_app_config]);
+        $environment = $this->_get_environment(h_configs: $h_app_config);
 
         //$this->set_output(['output' => 'environment', 'value' => $environment]);
         new summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
@@ -77,7 +77,7 @@ abstract class WWW
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         
         //Get task object.
-        $o_task = $this->_get_task(['h_configs' => $h_params['h_configs']]);
+        $o_task = $this->_get_task(h_configs: $h_params['h_configs']);
         if(system::system_is_error($o_task)) {
             return new crit(['message' => 'Cannot get a task object.']);
         }
@@ -98,7 +98,7 @@ abstract class WWW
         $o_task = $h_params['o_task'];
 
         //Execute the task.
-        if(system::system_is_error($this->_execute_task(['o_task' => $o_task]))) {
+        if(system::system_is_error($this->_execute_task(o_task: $o_task))) {
             return new crit(['message' => 'Failed to execute a task.']);
         }
         

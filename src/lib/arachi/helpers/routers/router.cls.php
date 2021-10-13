@@ -5,30 +5,25 @@ namespace arachi\helpers\routers;
  *
  */
 
+use arachi\apps;
 use arachi\helpers\routers;
+use arachi\system\errors;
 use arachi\system\errors\error;
+use arachi\tasks;
 
 class router
     extends routers {
 
     /**
-      *
-      *
-      *
-      */
+     * @param array $h_routes
+     * @return errors|string|array|apps|tasks
+     */
     public function route(
-        array $h_params = [],
-        array $h_args = [
-            'h_routes' => [
-                'required' => TRUE,
-            ]
-        ]
-    ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        array $h_routes,
+    ):errors|string|array|apps|tasks {
 
         $path = NULL;
-        foreach($h_params['h_routes'] as $route => $h_route) {
+        foreach($h_routes as $route => $h_route) {
             if(empty($h_route['source']) or empty($h_route['target']) or empty($h_route['rule'])) {
                 continue;
             }
