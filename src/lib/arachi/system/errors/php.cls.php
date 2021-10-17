@@ -28,37 +28,29 @@ class php
         16384 => 'USER_DEPRECATED',
     ];
 
+    /**
+     * @param string $message
+     * @param string|null $code
+     */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'message' => [
-                'required' => TRUE,
-            ],
-            'code' => [],
-        ]
+        string $message,
+        ?string $code = NULL,
     ) {
 
-        $code= NULL;
-        if(!empty($h_params['code']) and !empty(self::H_PHP_ERROR_TYPES[$h_params['code']])) {
-            $code = self::H_PHP_ERROR_TYPES[$h_params['code']];
+        if(!empty($code) and !empty(self::H_PHP_ERROR_TYPES[$code])) {
+            $code = self::H_PHP_ERROR_TYPES[$code];
         }
 
-        $h_parent_params = [
-            'message' => "$code:\n{$h_params['message']}",
-            'code' => $code,
-            'level' => 'PHP',
-        ];
-
-        parent::__construct($h_parent_params);
+        parent::__construct(message: "$code:\n$message", level: 'PHP', code: $code);
 
         $this->_system_handle_error();
     }
 
-    protected function _system_handle_error(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    /**
+     * @return mixed
+     */
+    protected function _system_handle_error(): mixed {
 
-        parent::_system_handle_error();
+        return parent::_system_handle_error();
     }
 }

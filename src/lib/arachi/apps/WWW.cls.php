@@ -1,10 +1,6 @@
 <?php
 namespace arachi\apps;
 
-/*
- *
- */
-
 use arachi\apps;
 use arachi\capabilities\HTTP\contracts;
 use arachi\capabilities\HTTP\implementations;
@@ -19,20 +15,73 @@ abstract class WWW
 
     use implementations;
 
+    protected function _complete(
+        array $h_params = [],
+    ): bool|array|errors {
+
+        $o_task = $h_params['o_task'];
+
+        //Set HTTP response code
+        if(empty($HTTP_response_code = $o_task->HTTP_get_response_code())) {
+            return new crit(message: 'HTTP response code is not set by a task.');
+        }
+        $this->_HTTP_set_response_code(code: $HTTP_response_code);
+
+        //Set HTTP headers
+        if(!empty($a_HTTP_headers = $o_task->HTTP_get_header())) {
+            $this->_HTTP_set_header(a_headers: $a_HTTP_headers);
+        }
+
+        //Set HTTP content
+        $content = $o_task->HTTP_get_content();
+        $this->_HTTP_set_content($content);
+
+        //Dispatch HTTP headers
+        $this->_HTTP_dispatch_header();
+
+        //Dispatch content.
+        $this->_HTTP_dispatch_content();
+
+        //Write summary
+        new summary(o_obj: $this, message: 'HTTP code: ' . http_response_code());
+        new summary(o_obj: $this, message: 'HTTP headers: ' . implode(', ', headers_list()));
+
+        return TRUE;
+    }
+
+    protected function _implement(
+        array $h_params = [],
+        array $h_args = [
+            'o_task' => [
+                'required' => TRUE,
+            ],
+        ]
+    ): array|errors {
+
+        $o_task = $h_params['o_task'];
+
+        //Execute the task.
+        if(system::system_is_error($this->_execute_task(o_task: $o_task))) {
+            return new crit(message: 'Failed to execute a task.');
+        }
+
+        return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
+    }
+
     protected function _initialize(
         array $h_params = [],
         array $h_args = []
-    ): array | errors {
+    ): array|errors {
 
         //Get app level config.
         $h_app_config = $this->_get_config();
-        
+
         //Get environment this app is running in.
         $environment = $this->_get_environment(h_configs: $h_app_config);
 
         //$this->set_output(['output' => 'environment', 'value' => $environment]);
-        new summary(['o_obj' => $this, 'message' => "Environment: $environment"]);
-        
+        new summary(o_obj: $this, message: "Environment: $environment");
+
         //merge configs
         $h_config = $this->_merge_config(
             environment: $environment,
@@ -48,7 +97,7 @@ abstract class WWW
             ]
         );
         $this->set_input(['value' => $h_inputs]);
-        
+
         //Merge resources
         $h_resources = $this->_override_resources(
             [
@@ -61,86 +110,23 @@ abstract class WWW
         //$this->set_output(['output' => 'h_configs', 'value' => $h_config]);
         //$this->set_input(['value' => $h_config['h_inputs'] ?? []]);
         $this->set_resource(value: $h_config['h_resources'] ?? []);
-        
+
         return ['return' => TRUE, 'h_params' => ['h_configs' => $h_config]];
     }
 
     protected function _prepare(
         array $h_params = [],
-        array $h_args = [
-            'h_configs' => [
-                'required' => TRUE,
-            ]
-        ]
-    ): array | errors {
+    ): array|errors {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
+        //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+
         //Get task object.
         $o_task = $this->_get_task(h_configs: $h_params['h_configs']);
         if(system::system_is_error($o_task)) {
-            return new crit(['message' => 'Cannot get a task object.']);
+            return new crit(message: 'Cannot get a task object.');
         }
-        new summary(['o_obj' => $this, 'message' => 'Task: ' .  get_class($o_task)]);
+        new summary(o_obj: $this, message: 'Task: ' . get_class($o_task));
 
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
-    }
-
-    protected function _implement(
-        array $h_params = [],
-        array $h_args = [
-            'o_task' => [
-                'required' => TRUE, 
-            ]
-        ]
-    ): array | errors {
-
-        $o_task = $h_params['o_task'];
-
-        //Execute the task.
-        if(system::system_is_error($this->_execute_task(o_task: $o_task))) {
-            return new crit(['message' => 'Failed to execute a task.']);
-        }
-        
-        return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
-    }
-
-    protected function _complete(
-        array $h_params = [],
-        array $h_args = [
-            'o_task' => [
-                'required' => TRUE, 
-            ]
-        ]
-    ): bool | errors {
-
-        $o_task = $h_params['o_task'];
-        
-        //Set HTTP response code
-        if(empty($HTTP_response_code = $o_task->HTTP_get_response_code())) {
-            return new crit(['message' => 'HTTP response code is not set by a task.']);
-        }
-        $this->_HTTP_set_response_code(['code' => $HTTP_response_code]);
-
-        //Set HTTP headers
-        if(!empty($a_HTTP_headers = $o_task->HTTP_get_header())) {
-            $this->_HTTP_set_header(['a_headers' => $a_HTTP_headers]);
-        }
-
-        //Set HTTP content
-        $content = $o_task->HTTP_get_content();
-        $this->_HTTP_set_content(['content' => $content]);
-
-        //Dispatch HTTP headers
-        $this->_HTTP_dispatch_header();
-
-        //Dispatch content.
-        $this->_HTTP_dispatch_content();
-
-        //Write summary
-        new summary(['o_obj' => $this, 'message' => 'HTTP code: ' . http_response_code()]);
-        new summary(['o_obj' => $this, 'message' => 'HTTP headers: ' . implode(', ', headers_list())]);
-        
-        return TRUE;
     }
 }

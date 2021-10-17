@@ -68,18 +68,18 @@ trait implementations {
         $h_resource = $this->get_property(property: 'h_arachi_resources', key: $h_params['type']);
 
         if(empty($h_resource = $h_resource[$h_params['name']])) {
-            return new crit(['message' => "Resource type / name: {$h_params['type']} /  {$h_params['name']} is not defined by the class: " . get_class($this)]);
+            return new crit(message: "Resource type / name: {$h_params['type']} /  {$h_params['name']} is not defined by the class: " . get_class($this));
         }
 
         if(!empty($h_params['key'])) {
             if(!array_key_exists($h_params['key'], $h_resource)) {
-               return  new crit(['message' => "Resource key: {$h_params['key']} is not defined by the class: " . get_class($this)]);
+               return  new crit(message: "Resource key: {$h_params['key']} is not defined by the class: " . get_class($this));
             }
             return $h_resource[$h_params['key']];
         }
 
         if(empty($h_resource['cls'])) {
-            return new crit(['message' => 'Resource cls is not defined by the class: ' . get_class($this)]);
+            return new crit(message: 'Resource cls is not defined by the class: ' . get_class($this));
         }
 
         return $this->get_object(
@@ -113,24 +113,24 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $provider]))) {
         //Can we find the specfied input provider?
-            return new crit(['message' => "Cannot find provider '$provider'."]);
+            return new crit(message: "Cannot find provider '$provider'.");
         }
 
         $h_resource = $o_provider->get_property(property: 'h_arachi_resources', key: $type);
         if(empty($h_resource[$name])) {
-            return new crit(['message' => "Resource type / name: $type /  $name is not defined by the class: " . get_class($o_provider)]);
+            return new crit(message: "Resource type / name: $type /  $name is not defined by the class: " . get_class($o_provider));
         }
         $h_resource = $h_resource[$name];
 
         if(!empty($key)) {
             if(!array_key_exists($key, $h_resource)) {
-               return  new crit(['message' => "Resource key: $key is not defined by the class: " . get_class($o_provider)]);
+               return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($o_provider));
             }
             return $h_resource[$key];
         }
 
         if(empty($h_resource['cls'])) {
-            return new crit(['message' => 'Resource cls is not defined by the class: ' . get_class($o_provider)]);
+            return new crit(message: 'Resource cls is not defined by the class: ' . get_class($o_provider));
         }
 
         return $this->get_object(
@@ -166,7 +166,7 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $h_params['provider']]))) {
         //Can we find the specfied input provider?
-            return new crit(['message' => "Cannot find provider '{$h_params['provider']}."]);
+            return new crit(message: "Cannot find provider '{$h_params['provider']}.");
         }
 
         $argc = count($h_params) - 1;
@@ -183,7 +183,7 @@ trait implementations {
             return $o_provider->get_property(property: 'h_arachi_resources', a_keys: $h_params['a_resources']);
         }
 
-        return new crit(['message' => 'Failed to parse $h_params.']);
+        return new crit(message: 'Failed to parse $h_params.');
     }
     */
     /**
@@ -215,6 +215,6 @@ trait implementations {
             return $this->set_property(property: 'h_arachi_resources', value: $value);
         }
 
-        return new crit(['message' => 'Failed to parse \'params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse \'params\' for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

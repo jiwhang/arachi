@@ -28,13 +28,13 @@ class dispatcher
 
         //Load local routes.
         if(!($h_routes = include_once($route_cfg = DIR_ETC . '/routes.cfg.php'))) {
-            return new crit(['message' => "Cannot load routes: '$route_cfg'."]);
+            return new crit(message: "Cannot load routes: '$route_cfg'.");
         }
         
         //Load local resources
         if(!(is_file(DIR_ETC . '/resources.cfg.php') and $h_resources = include_once(DIR_ETC . '/resources.cfg.php'))) {
             if(FALSE === ($h_resources = include_once($resource_cfg = DIR_SRC_ETC . '/local/resources.cfg.php'))) {
-                return new crit(['message' => "Cannot load resource cfg: '$resource_cfg'."]);
+                return new crit(message: "Cannot load resource cfg: '$resource_cfg'.");
             }
         }
 
@@ -50,7 +50,7 @@ class dispatcher
         if(!is_object($o_app)) {
             $app = DIR . "/$o_app";
             if(!include($app)) {
-                return new error(['message' => "Cannot include non-arachi app '$app'."]);
+                return new error(message: "Cannot include non-arachi app '$app'.");
             }
             return TRUE;
         }

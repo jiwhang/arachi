@@ -11,34 +11,23 @@ class crit
     extends errors {
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $message
+     * @param string|null $code
+     */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'message' => [
-                'required' => TRUE,
-            ],
-            'code' => [],
-        ]
+        string $message,
+        ?string $code = NULL,
     ) {
 
-        $h_parent_params = [
-            'message' => $h_params['message'] ?? NULL,
-            'code' => $h_params['code'] ?? NULL,
-            'level' => 'CRIT',
-        ];
-        parent::__construct($h_parent_params);
+        parent::__construct(message: $message, level: 'CRIT', code: $code);
 
         $this->_system_handle_error();
     }
 
-    protected function _system_handle_error(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    /**
+     * @return mixed
+     */
+    protected function _system_handle_error(): mixed {
 
         parent::_system_handle_error();
         

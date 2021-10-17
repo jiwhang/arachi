@@ -4,47 +4,55 @@ namespace arachi\capabilities\HTTP;
 /*
  *
  */
+use arachi\system\errors;
+
 interface contracts {
 
-    public function HTTP_get_response_code();
+    /**
+     * @return int
+     */
+    public function HTTP_get_response_code(): int;
 
-    public function HTTP_get_header();
+    /**
+     * @return errors|array
+     */
+    public function HTTP_get_header(): errors|array;
 
-    public function HTTP_get_content();
+    /**
+     * @return errors|string
+     */
+    public function HTTP_get_content(): errors|string;
 
-    public function HTTP_get_scheme();
+    /**
+     * @return string
+     */
+    public function HTTP_get_scheme(): string;
 
+    /**
+     * @param string $query_string
+     * @param string|null $method
+     * @return bool|string|errors
+     */
     public function HTTP_query_string_exists(
-        array $h_params = [],
-        array $h_args = [
-            'method' => [
-                'a_values' => ['get', 'post'],
-            ],
-            'query_string' => [
-                'required' => TRUE,
-            ],
-        ]
-    );
+        string $query_string,
+        string $method = NULL,
+    ): bool|string|errors;
 
-    public function HTTP_get_query_string();
+    /**
+     * @return array
+     */
+    public function HTTP_get_query_string(): array;
 
-    public function HTTP_load_query_string();
+    /**
+     * @return errors|bool
+     */
+    public function HTTP_load_query_string(): errors|bool;
 
-    public function HTTP_set_query_string(
-        array $h_params = [],
-        array $h_args = [
-            'h_query_strings' => [
-                'required' => TRUE,
-            ]
-        ]
-    );
-
-    public function HTTP_merge_query_string(
-        array $h_params = [],
-        array $h_args = [
-            'h_query_strings' => [
-                'required' => TRUE,
-            ]
-        ]
-    );
+    /**
+     * @param array $h_query_strings
+     * @return errors|bool
+     */
+    public  function HTTP_merge_query_string(
+        array $h_query_strings,
+    ): errors|bool;
 }

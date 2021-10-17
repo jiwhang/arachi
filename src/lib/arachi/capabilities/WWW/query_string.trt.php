@@ -237,7 +237,7 @@ trait implementations {
 
             //The underlyin field exists?
             if(empty($h_params['h_fields_meta'][$field])) {
-                return new crit(['message' => "Cannot get field from query string, field '$field' does not exist."]);
+                return new crit(message: "Cannot get field from query string, field '$field' does not exist.");
             }
 
             //Pointing to undelying query string?

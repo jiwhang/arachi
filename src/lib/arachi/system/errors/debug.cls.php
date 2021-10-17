@@ -11,36 +11,24 @@ class debug
     extends errors {
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $message
+     * @param string|null $code
+     */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'message' => [
-                'required' => TRUE,
-            ],
-            'code' => [],
-        ]
+        string $message,
+        ?string $code = NULL,
     ) {
 
-        parent::__construct(
-            [
-                'message' => $h_params['message'] ?? NULL,
-                'code' => $h_params['code'] ?? NULL,
-                'level' => 'DEBUG',
-            ]
-        );
+        parent::__construct(message: $message, level: 'DEBUG', code: $code);
 
         $this->_system_handle_error();
     }
 
-    protected function _system_handle_error(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    /**
+     * @return mixed
+     */
+    protected function _system_handle_error(): mixed {
 
-        parent::_system_handle_error();
+        return parent::_system_handle_error();
     }
 }

@@ -23,7 +23,7 @@ trait implementations {
             return TRUE;
         }
 
-        return new crit(['message' => 'Failed to create properties, properties already exists.']);
+        return new crit(message: 'Failed to create properties, properties already exists.');
     }
 
     /**
@@ -36,7 +36,7 @@ trait implementations {
 
         if(!empty($a_properties)) {
             if(!empty($a_properties_not_existing = $this->_parent_property_exists(a_properties: $a_properties))) {
-                return new crit(['message' => "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $a_properties_not_existing)]);
+                return new crit(message: "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $a_properties_not_existing));
             }
 
             return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($a_properties));
@@ -73,7 +73,7 @@ trait implementations {
         if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
             //Make sure all the requested properties actually exists.
             if($on_fail === NULL) {
-                return new crit(['message' => "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found)]);
+                return new crit(message: "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found));
             }
 
             return $on_fail;
@@ -211,7 +211,7 @@ trait implementations {
             )) and
             !empty($m_return)
         ) {
-            return new crit(['message' => "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return)]);
+            return new crit(message: "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return));
         }
 
         foreach($h_properties as $property => $m_value) {
@@ -225,20 +225,20 @@ trait implementations {
                 //Update the keys of the property one by one.
                 if(!is_array($ref)) {
                     //Property must be an array.
-                    return new crit(['message' => "Cannot set array value to non-array property: $property."]);
+                    return new crit(message: "Cannot set array value to non-array property: $property.");
                 }
                 foreach($m_value as $key => $value) {
                     if($operation == 'append') {
                         //Append operation
                         if(!is_array($ref)) {
-                            return new crit(['message' => "Cannot perform $operation on non-array property: $property."]);
+                            return new crit(message: "Cannot perform $operation on non-array property: $property.");
                         }
                         //Create key if it does not exist yet.
                         if(!array_key_exists($key, $ref)) {
                             $ref[$key] = [];
                         }
                         if(!is_array($ref[$key])) {
-                            return new crit(['message' => "Cannot perform $operation on non-array property: $property with key: $key."]);
+                            return new crit(message: "Cannot perform $operation on non-array property: $property with key: $key.");
                         }
                         $ref[$key][] = $value;
                     } else {
@@ -253,12 +253,12 @@ trait implementations {
                 //Override the property by appending.
                 if(!is_array($ref)) {
                     //Property must be an array.
-                    return new crit(['message' => "Cannot perform $operation on non-array property: $property."]);
+                    return new crit(message: "Cannot perform $operation on non-array property: $property.");
                 }
                 $ref[] = $m_value;
             } else {
                 //Unknow operation specified.
-                return new crit(['message' => "Unknown operation '$operation' for " . get_called_class() . '::' . __METHOD__ . '()']);
+                return new crit(message: "Unknown operation '$operation' for " . get_called_class() . '::' . __METHOD__ . '()');
             }
             unset($ref);
         }
@@ -353,7 +353,7 @@ trait implementations {
             return $this->_create_property(h_properties: $h_properties);
         }
 
-        return new crit(['message' => 'Failed to parse $h_params for create_property().']);
+        return new crit(message: 'Failed to parse $h_params for create_property().');
     }
 
     /**
@@ -441,7 +441,7 @@ trait implementations {
             return $h_properties[$property];
         }
 
-        return new crit(['message' => 'Failed to parse $h_params for get_property().']);
+        return new crit(message: 'Failed to parse $h_params for get_property().');
     }
 
     /**
@@ -511,7 +511,7 @@ trait implementations {
             return $this->_replace_property(h_properties: $h_properties);
         }
 
-        return new crit(['message' => 'Failed to parse $h_params for create_property().']);
+        return new crit(message: 'Failed to parse $h_params for create_property().');
     }
 
     /**
@@ -601,7 +601,7 @@ trait implementations {
             );
         }
 
-        return new crit(['message' => 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse \'$h_params\' for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**

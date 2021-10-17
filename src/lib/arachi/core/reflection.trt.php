@@ -167,6 +167,16 @@ trait implementations {
     }
 */
 
+    /**
+     * @param string $callback
+     * @param string|null $resource
+     * @param array $h_params
+     * @param string|null $return_as
+     * @param mixed|array $m_return
+     * @param bool $b_passive
+     * @param bool $b_summary
+     * @return mixed
+     */
     public function call_callback(
         string $callback,
         ?string $resource = NULL,
@@ -180,7 +190,7 @@ trait implementations {
         $o_resource = empty($resource) ? $this : $this->get_resource_object(type: $resource);
         if(method_exists($o_resource, $callback) and is_callable([$o_resource, $callback])) {
             if($b_summary) {
-                new summary(['o_obj' => $this, 'message' => "Calling callback: $callback"]);
+                new summary(o_obj: $this, message: "Calling callback: $callback");
             }
             $return = $o_resource->{$callback}($h_params);
             if($return_as == 'array') {
@@ -196,6 +206,6 @@ trait implementations {
             return $m_return ?? TRUE;
         }
 
-        return new crit(['message' => "Cannot call callback '$callback'."]);
+        return new crit(message: "Cannot call callback '$callback'.");
     }
 }

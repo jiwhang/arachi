@@ -4,12 +4,12 @@ namespace arachi\capabilities\executable;
 /*
  *
  */
+use arachi\system\errors;
+
 interface contracts {
 
     /**
-      *
-      *
-      *
-      */
-    public function execute();
+     * @return errors|bool
+     */
+    public function execute(): errors|bool;
 }

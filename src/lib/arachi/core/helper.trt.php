@@ -36,10 +36,10 @@ trait implementations {
             $set_method = "set_$property";
             $get_method = "get_$property";
             if(!is_callable([$o_obj, $set_method])) {
-                return new crit(['message' => get_class($o_obj) . "->$set_method() is not calllable."]);
+                return new crit(message: get_class($o_obj) . "->$set_method() is not calllable.");
             }
             if(!is_callable([$o_obj, $get_method])) {
-                return new crit(['message' => get_class($o_obj) . "->$get_method() is not calllable."]);
+                return new crit(message: get_class($o_obj) . "->$get_method() is not calllable.");
             }
             $o_obj->$set_method(['value' => $this->$get_method()]);
         }

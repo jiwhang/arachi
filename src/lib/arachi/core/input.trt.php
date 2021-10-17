@@ -30,7 +30,7 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $provider]))) {
         //Can we find the specfied input provider?
-            return new crit(['message' => "Cannot find provider '$provider."]);
+            return new crit(message: "Cannot find provider '$provider.");
         }
         $argc = func_num_args();
 
@@ -46,7 +46,7 @@ trait implementations {
             return $o_provider->get_property(property: 'h_arachi_input', a_keys: $a_inputs);
         }
 
-        return new crit(['message' => 'Failed to parse params.']);
+        return new crit(message: 'Failed to parse params.');
     }
 
     /**
@@ -79,7 +79,7 @@ trait implementations {
             return $this->set_property(property: 'h_arachi_input', h_values: $h_inputs);
         }
 
-        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -102,7 +102,7 @@ trait implementations {
 
         //Only arrays can be merged.
         if(!is_array($h_input)) {
-            return new crit(['message' => 'Only array input values can be merged']);
+            return new crit(message: 'Only array input values can be merged');
         }
 
         //Merge the property

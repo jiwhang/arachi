@@ -9,6 +9,7 @@ use arachi\system\summaries\summary;
 /*
  *
  */
+
 trait implementations {
 
     protected array $h_phases = [
@@ -84,82 +85,128 @@ trait implementations {
         ],
     ];
 
-    protected function _initialize(
-        array $h_params = [],
-        array $h_args = []
-    ): array | errors {
+    /**
+     * @return errors|bool
+     */
+    public function execute(): errors|bool {
 
-        return ['return' => TRUE, 'h_params' => $h_params];
+        //Start the execution clock
+        $this->_start_execution_time();
+
+        //Run
+        $b_result = $this->_run();
+
+        //Stop the execution clock.
+        $this->_end_execution_time();
+
+        $h_meta = $this->get_meta(a_meta: ['execution_started_at', 'execution_ended_at', 'execution_time']);
+        new summary(o_obj: $this, message: "Execution Started at: {$h_meta['execution_started_at']}");
+        new summary(o_obj: $this, message: "Execution Ended at: {$h_meta['execution_ended_at']}");
+        new summary(o_obj: $this, message: "Execution Duration: {$h_meta['execution_time']}");
+
+        //Phase run failed.
+        if($b_result !== TRUE) {
+            $this->set_meta(meta: 'execution_status', value: 'FAILED');
+            new summary(o_obj: $this, message: 'Execution Status: FAILED');
+
+            return new crit(['o_handler' => $this, 'message' => 'Failed to execute: ' . get_class($this)]);
+        }
+
+        $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
+        new summary(o_obj: $this, message: 'Execution Status: SUCCESS');
+
+        return TRUE;
     }
 
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
     protected function _authenticate(
         array $h_params = [],
-        array $h_args = []
-    ): array | errors  {
+    ): array|errors {
 
         return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _validate(
-        array $h_params = [],
-        array $h_args = []
-    ): array | errors {
-        
-        return ['return' => TRUE, 'h_params' => $h_params];
-    }
-
-    protected function _translate(
-        array $h_params = [],
-        array $h_args = []
-    ): array | errors {
-        
-        return ['return' => TRUE, 'h_params' => $h_params];
-    }
-
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
     protected function _authorize(
         array $h_params = [],
-        array $h_args = []
-    ): array | errors {
-        
+    ): array|errors {
+
         return ['return' => TRUE, 'h_params' => $h_params];
     }
 
-    protected function _prepare(
-        array $h_params = [],
-        array $h_args = []
-    ): array | errors {
-        
-        return ['return' => TRUE, 'h_params' => $h_params];
-    }
-
-    protected function _implement(
-        array $h_params = [],
-        array $h_args = []
-    ): array | errors {
-        
-        return ['return' => TRUE, 'h_params' => $h_params];
-    }
-
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
     protected function _build(
         array $h_params = [],
-        array $h_args = []
-    ): bool | array | errors {
+    ): array|errors {
 
         return ['return' => TRUE, 'h_params' => $h_params];
+
     }
 
-    protected function _complete(
-        array $h_params = [],
-        array $h_args = []
-    ): bool | array | errors {
-
-        return ['return' => TRUE, 'h_params' => $h_params];
-    }
-
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
     protected function _cleanup(
         array $h_params = [],
-        array $h_args = []
-    ): array | errors {
+    ): array|errors {
+
+        return ['return' => TRUE, 'h_params' => $h_params];
+    }
+
+    /**
+     * @param array $h_params
+     * @return bool|array|errors
+     */
+    protected function _complete(
+        array $h_params = [],
+    ): bool|array|errors {
+
+        return ['return' => TRUE, 'h_params' => $h_params];
+    }
+
+    protected function _end_execution_time(): bool {
+
+        $execution_started_at = $this->get_meta(meta: 'execution_started_at');
+        $execution_ended_at = microtime(TRUE);
+
+        $this->set_meta(
+            h_meta: [
+                'execution_ended_at' => $execution_ended_at,
+                'execution_time' => $execution_ended_at - $execution_started_at,
+            ]
+        );
+
+        return TRUE;
+    }
+
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
+    protected function _implement(
+        array $h_params = [],
+    ): array|errors {
+
+        return ['return' => TRUE, 'h_params' => $h_params];
+    }
+
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
+    protected function _initialize(
+        array $h_params = [],
+    ): array|errors {
 
         return ['return' => TRUE, 'h_params' => $h_params];
     }
@@ -169,7 +216,7 @@ trait implementations {
         array $h_args = [
             'phase' => [
                 'required' => TRUE,
-            ]
+            ],
         ]
     ): bool {
 
@@ -185,26 +232,15 @@ trait implementations {
         return TRUE;
     }
 
-    protected function _start_execution_time(): bool {
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
+    protected function _prepare(
+        array $h_params = [],
+    ): array|errors {
 
-        $this->set_meta(meta: 'execution_started_at', value: microtime(TRUE));
-
-        return TRUE;
-    }
-
-    protected function _end_execution_time(): bool {
-
-        $execution_started_at = $this->get_meta(meta: 'execution_started_at');
-        $execution_ended_at = microtime(TRUE);
-        
-        $this->set_meta(
-            h_meta: [
-                'execution_ended_at' => $execution_ended_at,
-                'execution_time' => $execution_ended_at - $execution_started_at,
-            ]
-        );
-
-        return TRUE;
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 
     protected function _run(
@@ -212,8 +248,8 @@ trait implementations {
         array $h_args = [
             'phase' => [],
             'h_params' => [
-                'default' => [],              
-            ]
+                'default' => [],
+            ],
         ]
     ) {
 
@@ -222,7 +258,7 @@ trait implementations {
         $hh_phases = $this->get_property(property: 'h_phases');
         $this->get_property();
         if(empty($hh_phases)) {
-            return new crit(['message' => 'Phases not defined.']);
+            return new crit(message: 'Phases not defined.');
         }
 
         $b_phase_found = FALSE;
@@ -246,20 +282,21 @@ trait implementations {
 
             //if this phase is not callable, fire CRIT.
             if(!method_exists($this, $h_phase['callback']) or !is_callable([$this, $h_phase['callback']])) {
-                return new crit(['message' => "Failed to run the phase: $phase. The callback: {$h_phase['callback']} is not callable."]);
+                return new crit(message: "Failed to run the phase: $phase. The callback: {$h_phase['callback']} is not callable.");
             }
 
-            new summary(['o_obj' => $this, 'message' => "Phase started: '$phase'"]);
-            
+            new summary(o_obj: $this, message: "Phase started: '$phase'");
+
             //Call the callback for the pahse.
             $m_return = $this->call_callback(callback: $h_phase['callback'], h_params: $h_params);
             //$m_return = $this->{$h_phase['callback']}();
 
-            new summary(['o_obj' => $this, 'message' => "Phase ended: '$phase'"]);
-           
-           //This phase failed to run, return.
+            new summary(o_obj: $this, message: "Phase ended: '$phase'");
+
+            //This phase failed to run, return.
             if(system::system_is_error($m_return) or $m_return === FALSE) {
-                new summary(['o_obj' => $this, 'message' => "Phase status: 'FAILED'"]);
+                new summary(o_obj: $this, message: "Phase status: 'FAILED'");
+
                 return $m_return;
             }
 
@@ -270,10 +307,11 @@ trait implementations {
                 return $m_return->_run();
             }
             */
- 
+
             //The callback returned a phase, goto the phase.
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
-                new summary(['o_obj' => $this, 'message' => "Phase status: JUMPING to '$m_return'"]);
+                new summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
+
                 return $this->_run(['phase' => $m_return]);
             }
 
@@ -285,7 +323,8 @@ trait implementations {
 
                 $h_params = $m_return['h_params'] ?? [];
 
-                new summary(['o_obj' => $this, 'message' => "Phase status: JUMPING to '$m_return'"]);
+                new summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
+
                 return $this->_run(['phase' => $m_return, 'h_params' => $h_params]);
             }
 
@@ -296,7 +335,7 @@ trait implementations {
             //Successfully ran the phase, move on to the next phase.
             if($m_return === TRUE) {
                 $h_params = [];
-                new summary(['o_obj' => $this, 'message' => "Phase status: 'SUCCESS'"]);
+                new summary(o_obj: $this, message: "Phase status: 'SUCCESS'");
                 continue;
             }
 
@@ -309,7 +348,7 @@ trait implementations {
                 if(isset($m_return['h_params'])) {
                     $h_params = $m_return['h_params'];
                 }
-                new summary(['o_obj' => $this, 'message' => "Phase status: 'SUCCESS'"]);
+                new summary(o_obj: $this, message: "Phase status: 'SUCCESS'");
                 continue;
             }
 
@@ -321,32 +360,35 @@ trait implementations {
         return TRUE;
     }
 
-    public function execute() {
+    /**
+     * @return bool
+     */
+    protected function _start_execution_time(): bool {
 
-        //Start the execution clock
-        $this->_start_execution_time();
+        $this->set_meta(meta: 'execution_started_at', value: microtime(TRUE));
 
-        //Run
-        $b_result = $this->_run();
-
-        //Stop the execution clock.
-        $this->_end_execution_time();
-
-        $h_meta = $this->get_meta(a_meta: ['execution_started_at', 'execution_ended_at', 'execution_time']);
-        new summary(['o_obj' => $this, 'message' => "Execution Started at: {$h_meta['execution_started_at']}"]);
-        new summary(['o_obj' => $this, 'message' => "Execution Ended at: {$h_meta['execution_ended_at']}"]);
-        new summary(['o_obj' => $this, 'message' => "Execution Duration: {$h_meta['execution_time']}"]);
-
-        //Phase run failed.
-        if($b_result !== TRUE) {
-            $this->set_meta(meta: 'execution_status', value: 'FAILED');
-            new summary(['o_obj' => $this, 'message' => 'Execution Status: FAILED']);
-            return new crit(['o_handler' => $this, 'message' => 'Failed to execute: ' . get_class($this)]);
-        }
-
-        $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
-        new summary(['o_obj' => $this, 'message' => 'Execution Status: SUCCESS']);
-        
         return TRUE;
+    }
+
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
+    protected function _translate(
+        array $h_params = [],
+    ): array|errors {
+
+        return ['return' => TRUE, 'h_params' => $h_params];
+    }
+
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
+    protected function _validate(
+        array $h_params = [],
+    ): array|errors {
+
+        return ['return' => TRUE, 'h_params' => $h_params];
     }
 }

@@ -48,7 +48,7 @@ trait implementations {
             return $this->get_property(property: 'h_arachi_meta', a_keys:  $a_meta);
         }
 
-        return new crit(['message' => 'Failed to parse $h_params.']);
+        return new crit(message: 'Failed to parse $h_params.');
     }
 
     /**
@@ -72,6 +72,6 @@ trait implementations {
             return $this->set_property(property: 'h_arachi_meta', h_values: $h_meta);
         }
 
-        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

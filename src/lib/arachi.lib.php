@@ -72,7 +72,7 @@ function arachi_autoload($cls = NULL) {
     $file = "$base_path/$path.$extension.php";
     if(FALSE === include_once($file)) {
         $sh_autoloads[] = ['result' => FALSE, 'file' => $file];
-        return new crit(['message' => "Cannot autoload '$file'."]);
+        return new crit(message: "Cannot autoload '$file'.");
     }
     $sh_autoloads[] = ['result' => TRUE, 'file' => $file];
 
@@ -87,7 +87,7 @@ function arachi_autoload($cls = NULL) {
 function arachi_shutdown() {
 
     if(!empty($h_error = error_get_last())) {
-        new php(['code' => $h_error['type'], 'message' => $h_error['message']]);
+        new php(message: $h_error['message'], code: $h_error['type']);
     }
 
     if(!empty($GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'])) {
@@ -97,5 +97,5 @@ function arachi_shutdown() {
 
 function arachi_handle($num, $str, $file, $line) {
 
-    new php(['code' => $num, 'message' => $str]);
+    new php(message: $str, code: $num);
 }

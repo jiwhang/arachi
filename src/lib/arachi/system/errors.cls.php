@@ -16,43 +16,34 @@ abstract class errors
     protected array $ah_system_error_trace = [];
 
     /**
-      *
-      *
-      *
-      */
+     * @param string $message
+     * @param string $level
+     * @param string|null $code
+     * @param mixed|null $m_param
+     */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'message' => [
-                'required' => TRUE,
-            ],
-            'code' => [],
-            'level' => [
-                'required' => TRUE,
-            ],
-            'm_param' => [],
-        ]
+        string $message,
+        string $level,
+        ?string $code = NULL,
     ) {
 
-        $this->system_error_message = $h_params['message'];
-        $this->system_error_code = $h_params['code'];
-        $this->system_error_level = $h_params['level'];
+        $this->system_error_message = $message;
+        $this->system_error_code = $code;
+        $this->system_error_level = $level;
         
         if(self::$b_system_keep_errors) {
-            self::$ah_system_errors[$h_params['level']][] = [
-                'message' => $h_params['message'],
-                'code' => $h_params['code'] ?? NULL,
+            self::$ah_system_errors[$level][] = [
+                'message' => $message,
+                'code' => $code,
                 'ah_stack' => $this->_system_get_stack(),
             ];
         }
     }
 
     /**
-      *
-      *
-      *
-      */
-    protected function _system_get_stack() {
+     * @return array
+     */
+    protected function _system_get_stack(): array {
 
         $ah_trace = debug_backtrace();
         $ah_stack = [];
@@ -70,14 +61,9 @@ abstract class errors
     }
 
     /**
-      *
-      *
-      *
+     * @return mixed
      */
-    protected function _system_handle_error(
-        array $h_params = [],
-        array $h_args = []
-    ) {
+    protected function _system_handle_error(): mixed {
 
         $error_level = strtolower($this->system_error_level);
         $method = "arachi_handle_$error_level";
@@ -96,6 +82,8 @@ abstract class errors
         if($error_level == 'crit') {
             echo "No error handler is registered for the error: '$this->system_error_message'";
         }
+
+        return FALSE;
     }
 
     /**

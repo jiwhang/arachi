@@ -36,7 +36,7 @@ trait implementations {
             return $this->get_property(property: 'h_arachi_output', a_keys: $a_outputs);
         }
 
-        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -61,7 +61,7 @@ trait implementations {
             return $this->set_property(property: 'h_arachi_output', h_values: $h_output);
         }
 
-        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -87,7 +87,7 @@ trait implementations {
         }
         */
 
-        return new crit(['message' => 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()']);
+        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -102,7 +102,7 @@ trait implementations {
 
         //Only arrays can be merged.
         if(!is_array($value)) {
-            return new crit(['message' => 'Only array output values can be merged']);
+            return new crit(message: 'Only array output values can be merged');
         }
 
         //Get specified output
@@ -114,7 +114,7 @@ trait implementations {
         }
         //Only arrays can be merged.
         if(!is_array($h_output)) {
-            return new crit(['message' => 'Only array output values can be merged']);
+            return new crit(message: 'Only array output values can be merged');
         }
 
         return $this->set_property(

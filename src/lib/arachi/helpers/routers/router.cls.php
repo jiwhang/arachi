@@ -50,6 +50,6 @@ class router
             }
         }
 
-        return new error(['message' => "Failed to route, could not map '$path' to a target."]);
+        return new error(message: "Failed to route, could not map '$path' to a target.");
     }
 }

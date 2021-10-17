@@ -11,27 +11,18 @@ class summary
     extends system{
 
     /**
-      *
-      *
-      *
-      */
+     * @param object $o_obj
+     * @param string $message
+     */
     public function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'o_obj' => [
-                'required' => TRUE,
-            ],
-            'message' => [
-                'required' => TRUE,
-            ],
-        ]
+        object $o_obj,
+        string $message,
     ) {
 
-
         if(self::$b_system_keep_summaries) {
-            $hash = spl_object_hash($h_params['o_obj']);
-            self::$ah_system_summaries[$hash]['name'] = get_class($h_params['o_obj']);
-            self::$ah_system_summaries[$hash]['a_messages'][] = $h_params['message'];
-        }    
+            $hash = spl_object_hash($o_obj);
+            self::$ah_system_summaries[$hash]['name'] = get_class($o_obj);
+            self::$ah_system_summaries[$hash]['a_messages'][] = $message;
+        }
     }
 }

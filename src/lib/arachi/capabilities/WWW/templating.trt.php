@@ -14,11 +14,11 @@ trait implementations {
 
         $h_tpl = $this->get_input(['input' => 'h_tpl']);
         if(empty($h_tpl['TPL_theme'])) {
-            return new crit(['message' => "'TPL_theme' is not defined in 'input'."]);
+            return new crit(message: "'TPL_theme' is not defined in 'input'.");
         }
 
         if(empty($h_tpl['TPL_base_path'])) {
-            return new crit(['message' => "'TPL_base_path' is not defined in 'input'."]);
+            return new crit(message: "'TPL_base_path' is not defined in 'input'.");
         }
 
         return TRUE;
@@ -201,7 +201,7 @@ trait implementations {
         }
 
         foreach($a_included_tpl_files as $tpl_file) {
-            new summary(['o_obj' => $this, 'message' => "Included TPL file: $tpl_file"]);
+            new summary(o_obj: $this, message: "Included TPL file: $tpl_file");
         }
 
         return $content;
