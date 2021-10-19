@@ -109,7 +109,7 @@ trait implementations {
             $this->set_meta(meta: 'execution_status', value: 'FAILED');
             new summary(o_obj: $this, message: 'Execution Status: FAILED');
 
-            return new crit(['o_handler' => $this, 'message' => 'Failed to execute: ' . get_class($this)]);
+            return new crit(message: 'Failed to execute: ' . get_class($this));
         }
 
         $this->set_meta(meta: 'execution_status', value: 'SUCCESS');

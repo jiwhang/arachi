@@ -134,6 +134,9 @@ trait implementations {
         return TRUE;
     }
 
+    /**
+     * @return errors|bool
+     */
     protected function _HTTP_dispatch_content(): errors|bool {
 
         $HTTP_content = $this->HTTP_get_content();

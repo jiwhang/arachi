@@ -1,10 +1,6 @@
 <?php
 namespace arachi\system\processes;
 
-/*
- *
- */
-
 use arachi\system\processes;
 
 class process

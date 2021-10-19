@@ -17,10 +17,13 @@ abstract class WWW
     implements contracts {
 
     use implementations;
-    
+
+    /**
+     * @param array $h_params
+     * @return bool|errors
+     */
     protected function _complete(
         array $h_params = [],
-        array $h_args = []
     ): bool | errors {
         
         //Set HTTP response code.
