@@ -1,6 +1,7 @@
 <?php
 namespace arachi\lib;
 
+use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\php;
 use const arachi\config\path\DIR_SRC_LIB;
@@ -8,11 +9,12 @@ use const arachi\config\path\DIR_SRC_TPL;
 use const local\config\path\DIR;
 
 /**
- *
- *
- *
+ * @param string|null $cls
+ * @return bool|array|errors
  */
-function arachi_autoload($cls = NULL) {
+function arachi_autoload(
+    ?string $cls = NULL
+): bool|array|errors {
 
     static $sh_autoloads = [];
 
@@ -81,10 +83,8 @@ function arachi_autoload($cls = NULL) {
 
 /**
  *
- *
- *
  */
-function arachi_shutdown() {
+function arachi_shutdown(): void {
 
     if(!empty($h_error = error_get_last())) {
         new php(message: $h_error['message'], code: $h_error['type']);
@@ -95,7 +95,13 @@ function arachi_shutdown() {
     }
 }
 
-function arachi_handle($num, $str, $file, $line) {
+/**
+ * @param $num
+ * @param $str
+ * @param $file
+ * @param $line
+ */
+function arachi_handle($num, $str, $file, $line): void {
 
     new php(message: $str, code: $num);
 }

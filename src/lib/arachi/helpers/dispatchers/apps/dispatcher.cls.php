@@ -57,10 +57,10 @@ class dispatcher
 
         //Register the app as a controller/provider process.
         //From this point on, all types of events should be handled by the app.
-        new process(['type' => 'controller', 'o_process' => $o_app]);
-        new process(['type' => 'resource_provider', 'o_process' => $o_app]);
-        new process(['type' => 'input_provider', 'o_process' => $o_app]);
-        
+        new process(type: 'controller', o_process: $o_app);
+        new process(type: 'resource_provider', o_process: $o_app);
+        new process(type: 'input_provider', o_process: $o_app);
+
         //Execute the app. 
         $o_app->execute();
 

@@ -7,7 +7,6 @@ namespace arachi\core\reflection;
 
 use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
-use ReflectionClass;
 
 trait implementations {
 

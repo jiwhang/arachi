@@ -19,7 +19,6 @@ abstract class errors
      * @param string $message
      * @param string $level
      * @param string|null $code
-     * @param mixed|null $m_param
      */
     public function __construct(
         string $message,
@@ -69,7 +68,7 @@ abstract class errors
         $method = "arachi_handle_$error_level";
         
         if(
-            $o_controller = self::system_get_process(['type' => 'controller']) and
+            $o_controller = self::system_get_process(type: 'controller') and
             method_exists($o_controller, $method)
         ) {
             return $o_controller->$method();

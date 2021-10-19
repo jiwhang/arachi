@@ -20,28 +20,18 @@ class system {
     static protected array $h_system_handlers = [];
     static protected array $ho_system_processes = [];
 
-    /**
-      *
-      *
-      *
-      */
     public function __construct(
-        $h_params = [],
-        $h_args = [
-            'b_keep_errors' => [],
-            'b_keep_summaries' => [],
-        ]
+        $b_keep_errors = TRUE,
+        $b_keep_summaries = TRUE,
     ) {
 
-        self::$b_system_keep_errors = $h_params['b_keep_errors'] ?? TRUE;
-        self::$b_system_keep_summaries = $h_params['b_keep_summaries'] ?? TRUE;
+        self::$b_system_keep_errors = $b_keep_errors;
+        self::$b_system_keep_summaries = $b_keep_summaries;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * @return string
+     */
     protected function _system_get_type() : string {
 
         $a_types = explode('\\', get_class($this));
@@ -52,6 +42,10 @@ class system {
         return $a_types[1];
     }
 
+    /**
+     * @param mixed $m_arg
+     * @return bool|error
+     */
     public static function system_is_error(mixed $m_arg) : bool|error {
 
         //Is this arachi error object?
@@ -62,6 +56,10 @@ class system {
         return FALSE;
     }
 
+    /**
+     * @param mixed $m_arg
+     * @return bool|warn
+     */
     public static function system_is_warning(mixed $m_arg) : bool|warn {
 
         //Is this arachi error object?
@@ -72,6 +70,10 @@ class system {
         return FALSE;
     }
 
+    /**
+     * @param mixed $m_arg
+     * @return bool|notice
+     */
     public static function system_is_notice(mixed $m_arg) : bool|notice  {
 
         //Is this arachi error object?
@@ -82,6 +84,10 @@ class system {
         return FALSE;
     }
 
+    /**
+     * @param mixed $m_arg
+     * @return bool|info
+     */
     public static function system_is_info(mixed $m_arg) : bool|info  {
 
         //Is this arachi error object?
@@ -92,6 +98,10 @@ class system {
         return FALSE;
     }
 
+    /**
+     * @param mixed $m_arg
+     * @return bool|debug
+     */
     public static function system_is_debug(mixed $m_arg) : bool|debug {
 
         //Is this arachi error object?
@@ -103,21 +113,20 @@ class system {
     }
 
     static public function system_get_process(
-        array $h_params = [],
-        array $h_args = [
-            'type' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $type,
     ) {
 
-        if(!empty(self::$ho_system_processes[$h_params['type']])) {
-            return self::$ho_system_processes[$h_params['type']];
+        if(!empty(self::$ho_system_processes[$type])) {
+            return self::$ho_system_processes[$type];
         }
 
        return FALSE; 
     }
 
+    /**
+     * @param string $level
+     * @return callable|bool
+     */
     static public function system_get_handler(string $level) : callable|bool {
 
         if(!empty(self::$h_system_handlers[$level])) {
@@ -126,11 +135,18 @@ class system {
 
         return FALSE; 
     }
+
+    /**
+     * @return array
+     */
     public function arachi_get_summary() : array {
 
         return self::$ah_system_summaries;
     }
 
+    /**
+     * @return array
+     */
     public function arachi_get_error() : array {
 
         return self::$ah_system_errors;

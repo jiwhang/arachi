@@ -204,6 +204,7 @@ abstract class apps
         return $h_merged_config;
     }
 
+    /*
     protected function _prepare_task(
         array $h_params = [],
         array $h_args = [
@@ -222,7 +223,7 @@ abstract class apps
         ]
     ) {
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
         //$h_params['o_task']->set_input(['value' => $h_params['h_inputs']]);
         //$h_params['o_task']->set_resource(['value' => $h_params['h_resources']]);
@@ -230,4 +231,5 @@ abstract class apps
 
         return TRUE;
     }
+    */
 }

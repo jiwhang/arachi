@@ -11,15 +11,12 @@ class process
     extends processes {
 
     function __construct(
-        array $h_params = [],
-        array $h_args = [
-            'type' => [],
-            'o_process' => []
-        ]
+        ?string $type = NULL,
+        ?object $o_process = NULL,
     ) {
 
-        if(!empty($h_params['o_process']) and !empty($h_params['type'])) {
-            self::$ho_system_processes[$h_params['type']] = $h_params['o_process'];
+        if($o_process and $type) {
+            self::$ho_system_processes[$type] = $o_process;
         }
     }
 }
