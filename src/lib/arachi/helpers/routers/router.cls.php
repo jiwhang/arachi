@@ -24,13 +24,17 @@ class router
 
         $path = NULL;
         foreach($h_routes as $route => $h_route) {
-            if(empty($h_route['source']) or empty($h_route['target']) or empty($h_route['rule'])) {
+            if(
+                empty($h_route['source']) or
+                empty($h_route['target']) or
+                empty($h_route['rule'])
+            ) {
                 continue;
             }
             if($h_route['source'] == 'HTTP_host') {
                 $path = $_SERVER['HTTP_HOST'];
             } elseif($h_route['source'] == 'HTTP_path') {
-                $path = $_SERVER['REQUEST_URI'];
+                $path =  parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
             } elseif($h_route['source'] == 'HTTP_query') {
                 $path = $_SERVER['QUERY_STRING'];
             } elseif($h_route['source'] == 'HTTP_url') {
