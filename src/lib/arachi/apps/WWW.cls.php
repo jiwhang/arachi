@@ -49,13 +49,12 @@ abstract class WWW
         return TRUE;
     }
 
+    /**
+     * @param array $h_params
+     * @return array|errors
+     */
     protected function _implement(
         array $h_params = [],
-        array $h_args = [
-            'o_task' => [
-                'required' => TRUE,
-            ],
-        ]
     ): array|errors {
 
         $o_task = $h_params['o_task'];
@@ -70,7 +69,6 @@ abstract class WWW
 
     protected function _initialize(
         array $h_params = [],
-        array $h_args = []
     ): array|errors {
 
         //Get app level config.
