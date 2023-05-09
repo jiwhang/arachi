@@ -87,6 +87,8 @@ abstract class arachi
         if($this->property_exists(property: $name)) {
             return $this->get_property(property: $name);
         }
+
+        trigger_error('Undefined property ' . get_class($this) . '::' . $name, E_USER_ERROR);
     }
 
     /**
@@ -99,6 +101,8 @@ abstract class arachi
         if($this->property_exists(property: $name)) {
             return $this->set_property(property:  $name, value:  $value);
         }
+
+        trigger_error('Undefined property ' . get_class($this) . '::' . $name, E_USER_ERROR);
     }
 
     /**
