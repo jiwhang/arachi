@@ -16,13 +16,13 @@ if(FALSE === include_once(DIR_SRC_LIB . '/arachi.lib.php')) {
 }
 
 //Register error handler
-set_error_handler('\arachi\lib\arachi_handle');
+set_error_handler('\arachi\lib\handle');
 
 //Register shutdown handler
-register_shutdown_function('\arachi\lib\arachi_shutdown');
+register_shutdown_function('\arachi\lib\shutdown');
 
 //Register autoload handler.
-if(!spl_autoload_register('\arachi\lib\arachi_autoload', TRUE, TRUE)) {
+if(!spl_autoload_register('\arachi\lib\autoload', TRUE, TRUE)) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot register arachi autoload handler '\arachi\lib\arachi_autoload'";
     return FALSE;
 }

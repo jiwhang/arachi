@@ -391,34 +391,13 @@ trait implementations {
             return TRUE;
         }
 
-        switch($h_params['type']) {
-            case 'string':
-                if(is_string($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) {
-                    return TRUE;
-                }
+        return match($h_params['type']) {
+            'string' => (is_string($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a string.", 'query_string' => $h_params['query_string']]],
+            'number' => (is_numeric($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a number.", 'query_string' => $h_params['query_string']]],
+            'array' => (is_array($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be an array.", 'query_string' => $h_params['query_string']]],
+            default => new crit(message: "Cannot validate type of the query string '{$h_params['query_string']}', type '{$h_params['type']}' is unknown."),
+        };
 
-                return [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a string.", 'query_string' => $h_params['query_string']]];
-                break;
-            case 'number':
-                if(is_numeric($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) {
-                    return TRUE;
-                }
-
-                return [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a number.", 'query_string' => $h_params['query_string']]];
-                break;
-            case 'array':
-                if(is_array($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) {
-                    return TRUE;
-                }
-
-                return [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be an array.", 'query_string' => $h_params['query_string']]];
-                break;
-            default:
-                return new crit(message: "Cannot validate type of the query string '{$h_params['query_string']}', type '{$h_params['type']}' is unknown.");
-                break;
-        }
-
-        return FALSE;
     }
     /*
     protected function _arachi_upload_HTTP_file(

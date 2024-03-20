@@ -12,7 +12,7 @@ use const local\config\path\DIR;
  * @param string|null $cls
  * @return bool|array|errors
  */
-function arachi_autoload(
+function autoload(
     ?string $cls = NULL
 ): bool|array|errors {
 
@@ -84,7 +84,7 @@ function arachi_autoload(
 /**
  *
  */
-function arachi_shutdown(): void {
+function shutdown(): void {
 
     if(!empty($h_error = error_get_last())) {
         new php(message: $h_error['message'], code: $h_error['type']);
@@ -101,7 +101,7 @@ function arachi_shutdown(): void {
  * @param $file
  * @param $line
  */
-function arachi_handle($num, $str, $file, $line): void {
+function handle($num, $str, $file, $line): void {
 
     new php(message: $str, code: $num);
 }

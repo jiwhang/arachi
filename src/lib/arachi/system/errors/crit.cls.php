@@ -25,9 +25,9 @@ class crit
     }
 
     /**
-     * @return mixed
+     * @return never
      */
-    protected function _system_handle_error(): mixed {
+    protected function _system_handle_error(): never {
 
         parent::_system_handle_error();
         

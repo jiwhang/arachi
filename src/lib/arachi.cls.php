@@ -9,6 +9,7 @@ use arachi\core\params;
 use arachi\core\properties;
 use arachi\core\reflection;
 use arachi\core\resources;
+use arachi\system\errors\crit;
 
 /**
  * Base class for the all arachi classes
@@ -82,13 +83,13 @@ abstract class arachi
      * @param string $name
      * @return mixed
      */
-    public function __get(string $name) {
+    public function __get(string $name): mixed {
 
         if($this->property_exists(property: $name)) {
             return $this->get_property(property: $name);
         }
 
-        trigger_error('Undefined property ' . get_class($this) . '::' . $name, E_USER_ERROR);
+        return new crit(message: "Property: $name doesn't exist.");
     }
 
     /**
@@ -102,7 +103,7 @@ abstract class arachi
             return $this->set_property(property:  $name, value:  $value);
         }
 
-        trigger_error('Undefined property ' . get_class($this) . '::' . $name, E_USER_ERROR);
+        return new crit(message: "Property: $name doesn't exist.");
     }
 
     /**

@@ -2,15 +2,19 @@
 namespace local\config;
 
 //Load local env
-$local_env_cfg = is_file(ARACHI_STARTING_DIR . '/etc/env.cfg.php') ? ARACHI_STARTING_DIR . '/etc/env.cfg.php' : __DIR__ . '/local/env.cfg.php';
+$local_env_cfg = is_file(ARACHI_STARTING_DIR . '/etc/env.cfg.php') ?
+    ARACHI_STARTING_DIR . '/etc/env.cfg.php' :
+    __DIR__ . '/local/env.cfg.php';
 if(FALSE === include_once($local_env_cfg)) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ") Cannot load local env cfg: '$local_env_cfg'";
     return FALSE;
 }
 
 //Load local paths
-$local_paths_cfg = is_file(ARACHI_STARTING_DIR . '/etc/paths.cfg.php') ? ARACHI_STARTING_DIR . '/etc/paths.cfg.php' : __DIR__ . '/local/paths.cfg.php';
-if(FALSE === include_once($local_paths_cfg = __DIR__ . '/local/paths.cfg.php')) {
+$local_paths_cfg = is_file(ARACHI_STARTING_DIR . '/etc/paths.cfg.php') ?
+    ARACHI_STARTING_DIR . '/etc/paths.cfg.php' :
+    __DIR__ . '/local/paths.cfg.php';
+if(FALSE === include_once($local_paths_cfg)) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ") Cannot load local path cfg: '$local_paths_cfg'";
     return FALSE;
 }

@@ -5,6 +5,6 @@ namespace arachi;
  *
  */
 abstract class business
-    extends \arachi {
+    extends arachi {
 
 }

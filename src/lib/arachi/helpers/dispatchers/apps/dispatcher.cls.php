@@ -41,8 +41,8 @@ class dispatcher
         //Instantiate a router
         $o_router = new router;
 
-        //Map route to an app.
-        if(system::system_is_error($o_app = $o_router->route(h_routes: $h_routes))) {
+        //Map a route to an app.
+        if(system::is_error($o_app = $o_router->route(h_routes: $h_routes))) {
             return $o_app;
         } 
 

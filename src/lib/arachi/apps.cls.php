@@ -89,7 +89,7 @@ abstract class apps
         $o_router = $this->get_object(cls: '\arachi\helpers\routers\router'); //$this->get_resource_object(['type' => 'helpers/routers']);
 
         //Route environment
-        if(\arachi\system::system_is_error(
+        if(system::is_error(
             $environment = $o_router->route(h_routes: $h_configs['h_environments']['h_routes']))
         ) {
             return new crit(message: 'Cannot map a route to an environment');
@@ -166,7 +166,7 @@ abstract class apps
         $o_router = $this->get_resource_object(type: 'helpers/routers');
 
         //Try to map a route to a task.
-        if(\arachi\system::system_is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
+        if(system::is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
             return new error(message: 'Cannot map a route to a task.');
         }
 

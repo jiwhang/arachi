@@ -4,8 +4,8 @@ use arachi\system;
 use function arachi\lib\arachi_autoload;
 
 $o_system = new system;
-$ah_summaries = $o_system->arachi_get_summary();
-$ah_errors = $o_system->arachi_get_error();
+$ah_summaries = $o_system->get_summary();
+$ah_errors = $o_system->get_error();
 ?>
 
 <h1>Messages:</h1>

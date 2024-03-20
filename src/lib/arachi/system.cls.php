@@ -4,7 +4,7 @@ namespace arachi;
 /*
  *
  */
-
+use arachi\system\errors;
 use arachi\system\errors\debug;
 use arachi\system\errors\error;
 use arachi\system\errors\info;
@@ -13,26 +13,26 @@ use arachi\system\errors\warn;
 
 class system {
 
-    static protected bool $b_system_keep_errors= TRUE;
-    static protected bool $b_system_keep_summaries = TRUE;
-    static protected array $ah_system_errors = [];
-    static protected array $ah_system_summaries = [];
-    static protected array $h_system_handlers = [];
-    static protected array $ho_system_processes = [];
+    static protected bool $b_keep_errors= TRUE;
+    static protected bool $b_keep_summaries = TRUE;
+    static protected array $ah_errors = [];
+    static protected array $ah_summaries = [];
+    static protected array $h_handlers = [];
+    static protected array $ho_processes = [];
 
     public function __construct(
         $b_keep_errors = TRUE,
         $b_keep_summaries = TRUE,
     ) {
 
-        self::$b_system_keep_errors = $b_keep_errors;
-        self::$b_system_keep_summaries = $b_keep_summaries;
+        self::$b_keep_errors = $b_keep_errors;
+        self::$b_keep_summaries = $b_keep_summaries;
     }
 
     /**
      * @return string
      */
-    protected function _system_get_type() : string {
+    protected function _get_type() : string {
 
         $a_types = explode('\\', get_class($this));
         if($a_types[0] == 'arachi') {
@@ -42,11 +42,17 @@ class system {
         return $a_types[1];
     }
 
+    public static function register(
+
+    ) : bool|errors {
+
+    }
+
     /**
      * @param mixed $m_arg
      * @return bool|error
      */
-    public static function system_is_error(mixed $m_arg) : bool|error {
+    public static function is_error(mixed $m_arg) : bool|error {
 
         //Is this arachi error object?
         if($m_arg instanceof error) {
@@ -60,7 +66,7 @@ class system {
      * @param mixed $m_arg
      * @return bool|warn
      */
-    public static function system_is_warning(mixed $m_arg) : bool|warn {
+    public static function is_warning(mixed $m_arg) : bool|warn {
 
         //Is this arachi error object?
         if($m_arg instanceof warn) {
@@ -74,7 +80,7 @@ class system {
      * @param mixed $m_arg
      * @return bool|notice
      */
-    public static function system_is_notice(mixed $m_arg) : bool|notice  {
+    public static function is_notice(mixed $m_arg) : bool|notice  {
 
         //Is this arachi error object?
         if($m_arg instanceof notice) {
@@ -88,7 +94,7 @@ class system {
      * @param mixed $m_arg
      * @return bool|info
      */
-    public static function system_is_info(mixed $m_arg) : bool|info  {
+    public static function is_info(mixed $m_arg) : bool|info  {
 
         //Is this arachi error object?
         if($m_arg instanceof info) {
@@ -102,7 +108,7 @@ class system {
      * @param mixed $m_arg
      * @return bool|debug
      */
-    public static function system_is_debug(mixed $m_arg) : bool|debug {
+    public static function is_debug(mixed $m_arg) : bool|debug {
 
         //Is this arachi error object?
         if($m_arg instanceof debug) {
@@ -112,12 +118,12 @@ class system {
         return FALSE;
     }
 
-    static public function system_get_process(
+    static public function get_process(
         string $type,
     ) {
 
-        if(!empty(self::$ho_system_processes[$type])) {
-            return self::$ho_system_processes[$type];
+        if(!empty(self::$ho_processes[$type])) {
+            return self::$ho_processes[$type];
         }
 
        return FALSE; 
@@ -127,10 +133,10 @@ class system {
      * @param string $level
      * @return callable|bool
      */
-    static public function system_get_handler(string $level) : callable|bool {
+    static public function get_handler(string $level) : callable|bool {
 
-        if(!empty(self::$h_system_handlers[$level])) {
-            return self::$h_system_handlers[$level];
+        if(!empty(self::$h_handlers[$level])) {
+            return self::$h_handlers[$level];
         }
 
         return FALSE; 
@@ -139,16 +145,16 @@ class system {
     /**
      * @return array
      */
-    public function arachi_get_summary() : array {
+    public function get_summary() : array {
 
-        return self::$ah_system_summaries;
+        return self::$ah_summaries;
     }
 
     /**
      * @return array
      */
-    public function arachi_get_error() : array {
+    public function get_error() : array {
 
-        return self::$ah_system_errors;
+        return self::$ah_errors;
     }
 }

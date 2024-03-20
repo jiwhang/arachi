@@ -10,6 +10,8 @@ use arachi\system\errors\crit;
 
 trait implementations {
 
+    use \arachi\core\properties\implementations;
+
     protected array $h_arachi_output = [];
 
     /**

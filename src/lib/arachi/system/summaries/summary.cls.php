@@ -19,10 +19,10 @@ class summary
         string $message,
     ) {
 
-        if(self::$b_system_keep_summaries) {
+        if(self::$b_keep_summaries) {
             $hash = spl_object_hash($o_obj);
-            self::$ah_system_summaries[$hash]['name'] = get_class($o_obj);
-            self::$ah_system_summaries[$hash]['a_messages'][] = $message;
+            self::$ah_summaries[$hash]['name'] = get_class($o_obj);
+            self::$ah_summaries[$hash]['a_messages'][] = $message;
         }
     }
 }

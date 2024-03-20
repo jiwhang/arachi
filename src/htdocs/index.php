@@ -1,9 +1,13 @@
 <?php
 declare(strict_types = 1);
 
-use arachi\helpers\dispatchers\apps\dispatcher;
 use arachi\system;
-use arachi\system\handlers\handler;
+use arachi\system\handlers\errors\crit as handler_crit;
+use arachi\helpers\dispatchers\apps\dispatcher;
+
+if(!defined('ARACHI_STARTING_DIR')) {
+    define('ARACHI_STARTING_DIR', dirname(__DIR__, 5));
+}
 
 //Default error handler
 if(empty($GLOBALS['\arachi\f_error_handler'])) {
@@ -16,19 +20,23 @@ if(empty($GLOBALS['\arachi\f_error_handler'])) {
 }
 
 //Load local config file.
-$local_cfg = is_file(ARACHI_STARTING_DIR . '/etc/local.cfg.php') ? ARACHI_STARTING_DIR . '/etc/local.cfg.php' : ARACHI_STARTING_DIR . '/vendor/arachi/arachi/src/etc/local.cfg.php';
+$local_cfg = is_readable(ARACHI_STARTING_DIR . '/etc/local.cfg.php') ? ARACHI_STARTING_DIR . '/etc/local.cfg.php' : ARACHI_STARTING_DIR . '/vendor/arachi/arachi/src/etc/local.cfg.php';
 if(FALSE === (include_once($local_cfg))) {
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ")  Cannot load local cfg: '$local_cfg'";
     goto ERROR;
 }
 
+new handler_crit(f_handler: $GLOBALS['\arachi\f_error_handler']);
+//arachi\system::register(type: 'handler', level: 'crit');
+
+
 //In case something goes wrong before the app execution, register default error handler to avoid WSOD.
-new handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
+//new handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
 
 //Dispatch the requested app.
 $o_dispatcher = new dispatcher;
 if(
-    system::system_is_error($m_return = $o_dispatcher->dispatch()) or
+    system::is_error($m_return = $o_dispatcher->dispatch()) or
     $m_return === FALSE
 ) {
     goto ERROR;

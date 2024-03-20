@@ -294,7 +294,7 @@ trait implementations {
             new summary(o_obj: $this, message: "Phase ended: '$phase'");
 
             //This phase failed to run, return.
-            if(system::system_is_error($m_return) or $m_return === FALSE) {
+            if(system::is_error($m_return) or $m_return === FALSE) {
                 new summary(o_obj: $this, message: "Phase status: 'FAILED'");
 
                 return $m_return;

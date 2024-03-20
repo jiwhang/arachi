@@ -12,7 +12,7 @@ class process
     ) {
 
         if($o_process and $type) {
-            self::$ho_system_processes[$type] = $o_process;
+            self::$ho_processes[$type] = $o_process;
         }
     }
 }

@@ -60,7 +60,7 @@ abstract class WWW
         $o_task = $h_params['o_task'];
 
         //Execute the task.
-        if(system::system_is_error($this->_execute_task(o_task: $o_task))) {
+        if(system::is_error($this->_execute_task(o_task: $o_task))) {
             return new crit(message: 'Failed to execute a task.');
         }
 
@@ -120,7 +120,7 @@ abstract class WWW
 
         //Get task object.
         $o_task = $this->_get_task(h_configs: $h_params['h_configs']);
-        if(system::system_is_error($o_task)) {
+        if(system::is_error($o_task)) {
             return new crit(message: 'Cannot get a task object.');
         }
         new summary(o_obj: $this, message: 'Task: ' . get_class($o_task));

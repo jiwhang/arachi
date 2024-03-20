@@ -30,8 +30,8 @@ abstract class errors
         $this->system_error_code = $code;
         $this->system_error_level = $level;
         
-        if(self::$b_system_keep_errors) {
-            self::$ah_system_errors[$level][] = [
+        if(self::$b_keep_errors) {
+            self::$ah_errors[$level][] = [
                 'message' => $message,
                 'code' => $code,
                 'ah_stack' => $this->_system_get_stack(),
@@ -68,13 +68,13 @@ abstract class errors
         $method = "arachi_handle_$error_level";
         
         if(
-            $o_controller = self::system_get_process(type: 'controller') and
+            $o_controller = self::get_process(type: 'controller') and
             method_exists($o_controller, $method)
         ) {
             return $o_controller->$method();
         }
 
-        if($f_handler = self::system_get_handler(level: $error_level)) {
+        if($f_handler = self::get_handler(level: $error_level)) {
             return $f_handler();
         }
 

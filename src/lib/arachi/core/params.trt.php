@@ -137,7 +137,7 @@ trait implementations {
                 return new crit(message: "Values of param: '$arg' need to be one of " . implode(', ', $h_arg['a_values']));
             }
 
-            //Make sure the prefix of a param and the type of a param match
+            //Make sure the prefix of a param and the type of param matchs
             self::_validate_param_type($h_params[$arg], $arg, $h_arg);
         }
 

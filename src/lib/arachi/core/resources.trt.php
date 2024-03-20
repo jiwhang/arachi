@@ -111,7 +111,7 @@ trait implementations {
         if($provider == 'self') {
         //Set $this as the provider.
             $o_provider = $this;
-        } elseif(FALSE === ($o_provider = (new process())->system_get_process(type: $provider))) {
+        } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
         //Can we find the specfied input provider?
             return new crit(message: "Cannot find provider '$provider'.");
         }
