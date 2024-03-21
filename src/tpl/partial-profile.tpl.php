@@ -1,7 +1,7 @@
 <?php
 
 use arachi\system;
-use function arachi\lib\arachi_autoload;
+use function arachi\lib\autoload;
 
 $o_system = new system;
 $ah_summaries = $o_system->get_summary();
@@ -59,7 +59,7 @@ $ah_errors = $o_system->get_error();
 <?php endforeach; ?>
 <h1>Included Files:</h1>
 <?php
-$ah_autoloaded_files = arachi_autoload();
+$ah_autoloaded_files = autoload();
 $h_autoloaded_files_good = [];
 $h_autoloaded_files_bad = [];
 foreach($ah_autoloaded_files as $h_autoloaded_file) {
