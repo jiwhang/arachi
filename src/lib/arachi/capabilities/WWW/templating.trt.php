@@ -1,8 +1,16 @@
 <?php
 namespace arachi\capabilities\WWW\templating;
 
-/*
+/**
+ * WWW Templating capabilities trait for Arachi framework
  *
+ * Provides functionality for template management in web applications.
+ * Includes methods for template validation, translation, and content retrieval.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.WWW.Templating
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

@@ -1,17 +1,30 @@
 <?php
 namespace arachi\core\output;
 
-/*
+/**
+ * Output interface for Arachi framework
  *
+ * Defines the contract for output handling in the Arachi framework.
+ * Implementing classes must provide methods for managing output data.
+ *
+ * @package Arachi
+ * @subpackage Core.Output
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 use arachi\system\errors;
 
 interface contracts {
 
     /**
-     * @param string|null $output
-     * @param array $a_outputs
-     * @return mixed
+     * Get output value
+     *
+     * Retrieves output data from the specified output key.
+     * Supports both single and multiple output retrieval.
+     *
+     * @param string|null $output Specific output key to retrieve
+     * @param array $a_outputs Array of output keys to retrieve
+     * @return mixed Retrieved output value(s)
      */
     public function get_output(
         ?string  $output = NULL,
@@ -43,9 +56,14 @@ interface contracts {
     ): bool|errors;
 
     /**
-     * @param string|null $output
-     * @param mixed|null $value
-     * @return bool|errors
+     * Merge output values
+     *
+     * Merges additional output data into the existing output.
+     * Returns TRUE on success or an error object if merging fails.
+     *
+     * @param string|null $output Output key to merge
+     * @param mixed|null $value Value to merge
+     * @return bool|errors TRUE on success or error object on failure
      */
     public function merge_output(
         ?string $output = NULL,

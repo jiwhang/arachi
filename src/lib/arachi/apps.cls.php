@@ -10,8 +10,18 @@ use arachi\system\errors\error;
 use arachi\tasks\WWW;
 use const local\config\path\DIR;
 
-/*
+/**
+ * Application base class for Arachi framework
  *
+ * Abstract base class for Arachi applications.
+ * Extends the core arachi class and implements executable capabilities.
+ * Provides application-specific functionality and task execution.
+ * Serves as the foundation for all application components in the framework.
+ *
+ * @package Arachi
+ * @subpackage Apps
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 abstract class apps
@@ -40,8 +50,13 @@ abstract class apps
     */
 
     /**
-     * @param WWW $o_task
-     * @return errors|bool
+     * Execute task
+     *
+     * Executes a WWW task and returns the result.
+     * Returns TRUE on success or an error object if execution fails.
+     *
+     * @param WWW $o_task WWW task to execute
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _execute_task(
         WWW $o_task,

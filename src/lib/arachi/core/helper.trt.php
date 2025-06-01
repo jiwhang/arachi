@@ -1,8 +1,16 @@
 <?php
 namespace arachi\core\helper;
 
-/*
+/**
+ * Helper capabilities trait for Arachi framework
  *
+ * Provides utility methods and helper functionality for the Arachi framework.
+ * Includes methods for object creation, property inheritance, and other common operations.
+ *
+ * @package Arachi
+ * @subpackage Core.Helper
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

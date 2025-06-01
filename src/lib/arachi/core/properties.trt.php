@@ -8,265 +8,6 @@ use ReflectionClass;
 trait implementations {
 
     /**
-     * @param array $h_properties
-     * @return bool|errors
-     */
-    protected function _create_property(
-        array $h_properties = [],
-    ): bool|errors {
-
-        if($this->property_exists(a_properties: array_keys($h_properties))) {
-            foreach($h_properties as $property => $value) {
-                $this->$property = $value;
-            }
-
-            return TRUE;
-        }
-
-        return new crit(message: 'Failed to create properties, properties already exists.');
-    }
-
-    /**
-     * @param array $a_properties
-     * @return errors|array
-     */
-    protected function _get_parent_property(
-        array $a_properties = [],
-    ): errors|array {
-
-        if(!empty($a_properties)) {
-            if(!empty($a_properties_not_existing = $this->_parent_property_exists(a_properties: $a_properties))) {
-                return new crit(message: "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $a_properties_not_existing));
-            }
-
-            return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($a_properties));
-        }
-
-        return get_class_vars(get_parent_class($this));
-    }
-
-    /**
-     * @param array $h_properties
-     * @param bool $b_static
-     * @param string|null $on_fail
-     * @return errors|string|array
-     */
-    protected function _get_property(
-        array   $h_properties = [],
-        bool    $b_static = FALSE,
-        ?string $on_fail = NULL,
-    ): errors|string|array {
-
-        if(!empty($b_static)) {
-            $o_reflection = new ReflectionClass($this);
-            $h_all_properties = $o_reflection->getStaticProperties();
-        } else {
-            $h_all_properties = get_object_vars($this);
-        }
-
-        //Caller wants all properties.
-        if(empty($h_properties)) {
-            return $h_all_properties;
-        }
-
-        //Caller wants only requested properties.
-        if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
-            //Make sure all the requested properties actually exists.
-            if($on_fail === NULL) {
-                return new crit(message: "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found));
-            }
-
-            return $on_fail;
-        }
-
-        //Get the properties.
-        $h_return_properties = [];
-        foreach($h_properties as $property => $m_value) {
-            //For each requested property.
-            if(is_array($m_value)) {
-                //Get only specified keys
-                foreach($m_value as $key) {
-                    if(is_array($key)) {
-                        //'a_keys' specified
-                        foreach($key as $k => $v) {
-                            if(array_key_exists($k, $h_all_properties[$property])) {
-                                $h_return_properties[$property][$k] = $h_all_properties[$property][$k];
-                            }
-                        }
-                    } else {
-                        //'key' specified.
-                        if(array_key_exists($key, $h_all_properties[$property])) {
-                            //Make sure the key actually exiss.
-                            $h_return_properties[$property][$key] = $h_all_properties[$property][$key];
-                        }
-                    }
-                }
-            } else {
-                //Get specified property.
-                $h_return_properties[$property] = $h_all_properties[$property];
-            }
-        }
-
-        return $h_return_properties;
-    }
-
-    /**
-     * @param array $a_properties
-     * @return bool|errors
-     */
-    protected function _merge_parent_property(
-        array $a_properties = [],
-    ): bool|errors {
-
-        //Get parent properties
-        $h_parent_properties = $this->_get_parent_property(a_properties: $a_properties);
-
-        //Get properties
-        $h_properties = $this->_get_property(h_properties: array_fill_keys($a_properties, TRUE));
-
-        //Merge parent properties and properties.
-        $h_merged_properties = [];
-        foreach($a_properties as $property) {
-            $h_merged_properties[$property] = array_replace_recursive($h_parent_properties[$property], $h_properties[$property]);
-        }
-
-        //Set the merged property.
-        $this->_set_property(h_properties: $h_merged_properties);
-
-        return TRUE;
-    }
-
-    /**
-     * @param array $a_properties
-     * @return bool|array
-     */
-    protected function _parent_property_exists(
-        array $a_properties = [],
-    ): bool|array {
-
-        if(!empty($a_diff = array_diff($a_properties, array_keys(get_class_vars(get_parent_class($this)))))) {
-            return $a_diff;
-        }
-
-        return TRUE;
-    }
-
-    /**
-     * @param array $a_properties
-     * @param bool $b_static
-     * @return bool|array
-     */
-    protected function _property_exists(
-        array $a_properties = [],
-        bool  $b_static = FALSE,
-    ): bool|array {
-
-        if(!empty($b_static)) {
-            $o_reflection = new ReflectionClass($this);
-            $a_all_properties = array_keys($o_reflection->getStaticProperties());
-        } else {
-            $a_all_properties = array_keys(get_object_vars($this));
-        }
-        if(!empty($a_diff = array_diff($a_properties, $a_all_properties))) {
-            return $a_diff;
-        }
-
-        return TRUE;
-    }
-
-    /**
-     * @param array $h_properties
-     * @return bool
-     */
-    protected function _replace_property(
-        array $h_properties = [],
-    ): bool {
-
-        foreach($h_properties as $property => $value) {
-            $this->$property = $value;
-        }
-
-        return TRUE;
-    }
-
-    /**
-     * @param array $h_properties
-     * @param string|null $operation
-     * @param bool $b_static
-     * @param bool $b_update
-     * @return bool|errors
-     */
-    protected function _set_property(
-        array   $h_properties = [],
-        ?string $operation = NULL,
-        bool    $b_static = FALSE,
-        bool    $b_update = FALSE,
-    ): bool|errors {
-
-        //Makes sure the properties exist.
-        if(
-            is_array($m_return = $this->_property_exists(
-                a_properties: array_keys($h_properties),
-                b_static: !empty($b_static)
-            )) and
-            !empty($m_return)
-        ) {
-            return new crit(message: "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return));
-        }
-
-        foreach($h_properties as $property => $m_value) {
-            if(!empty($b_static)) {
-                //Point to static property.
-                $ref =& static::${$property};
-            } else {
-                $ref =& $this->$property;
-            }
-            if(!empty($b_update) and is_array($m_value)) {
-                //Update the keys of the property one by one.
-                if(!is_array($ref)) {
-                    //Property must be an array.
-                    return new crit(message: "Cannot set array value to non-array property: $property.");
-                }
-                foreach($m_value as $key => $value) {
-                    if($operation == 'append') {
-                        //Append operation
-                        if(!is_array($ref)) {
-                            return new crit(message: "Cannot perform $operation on non-array property: $property.");
-                        }
-                        //Create key if it does not exist yet.
-                        if(!array_key_exists($key, $ref)) {
-                            $ref[$key] = [];
-                        }
-                        if(!is_array($ref[$key])) {
-                            return new crit(message: "Cannot perform $operation on non-array property: $property with key: $key.");
-                        }
-                        $ref[$key][] = $value;
-                    } else {
-                        //Set operation
-                        $ref[$key] = $value;
-                    }
-                }
-            } elseif(empty($operation)) {
-                //Override the property by setting.
-                $ref = $m_value;
-            } elseif($operation == 'append') {
-                //Override the property by appending.
-                if(!is_array($ref)) {
-                    //Property must be an array.
-                    return new crit(message: "Cannot perform $operation on non-array property: $property.");
-                }
-                $ref[] = $m_value;
-            } else {
-                //Unknow operation specified.
-                return new crit(message: "Unknown operation '$operation' for " . get_called_class() . '::' . __METHOD__ . '()');
-            }
-            unset($ref);
-        }
-
-        return TRUE;
-    }
-
-    /**
      * @param string|null $property
      * @param string|null $key
      * @param mixed|null $value
@@ -658,11 +399,273 @@ trait implementations {
     }
 
     /**
-     *
-     *
-     *
+     * @param array $h_properties
+     * @return bool|errors
      */
-    /*
+    protected function _create_property(
+        array $h_properties = [],
+    ): bool|errors {
+
+        if($this->property_exists(a_properties: array_keys($h_properties))) {
+            foreach($h_properties as $property => $value) {
+                $this->$property = $value;
+            }
+
+            return TRUE;
+        }
+
+        return new crit(message: 'Failed to create properties, properties already exists.');
+    }
+
+    /**
+     * @param array $a_properties
+     * @return errors|array
+     */
+    protected function _get_parent_property(
+        array $a_properties = [],
+    ): errors|array {
+
+        if(!empty($a_properties)) {
+            if(!empty($a_properties_not_existing = $this->_parent_property_exists(a_properties: $a_properties))) {
+                return new crit(message: "Failed to get parent property for '" . get_called_class() . '. The parent property does not exists: ' . implode(', ', $a_properties_not_existing));
+            }
+
+            return array_intersect_key(get_class_vars(get_parent_class($this)), array_flip($a_properties));
+        }
+
+        return get_class_vars(get_parent_class($this));
+    }
+
+    /**
+     * @param array $h_properties
+     * @param bool $b_static
+     * @param string|null $on_fail
+     * @return errors|string|array
+     */
+    protected function _get_property(
+        array   $h_properties = [],
+        bool    $b_static = FALSE,
+        ?string $on_fail = NULL,
+    ): errors|string|array {
+
+        if(!empty($b_static)) {
+            $o_reflection = new ReflectionClass($this);
+            $h_all_properties = $o_reflection->getStaticProperties();
+        } else {
+            $h_all_properties = get_object_vars($this);
+        }
+
+        //Caller wants all properties.
+        if(empty($h_properties)) {
+            return $h_all_properties;
+        }
+
+        //Caller wants only requested properties.
+        if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
+            //Make sure all the requested properties actually exists.
+            if($on_fail === NULL) {
+                return new crit(message: "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found));
+            }
+
+            return $on_fail;
+        }
+
+        //Get the properties.
+        $h_return_properties = [];
+        foreach($h_properties as $property => $m_value) {
+            //For each requested property.
+            if(is_array($m_value)) {
+                //Get only specified keys
+                foreach($m_value as $key) {
+                    if(is_array($key)) {
+                        //'a_keys' specified
+                        foreach($key as $k => $v) {
+                            if(array_key_exists($k, $h_all_properties[$property])) {
+                                $h_return_properties[$property][$k] = $h_all_properties[$property][$k];
+                            }
+                        }
+                    } else {
+                        //'key' specified.
+                        if(array_key_exists($key, $h_all_properties[$property])) {
+                            //Make sure the key actually exiss.
+                            $h_return_properties[$property][$key] = $h_all_properties[$property][$key];
+                        }
+                    }
+                }
+            } else {
+                //Get specified property.
+                $h_return_properties[$property] = $h_all_properties[$property];
+            }
+        }
+
+        return $h_return_properties;
+    }
+
+    /**
+     * @param array $a_properties
+     * @return bool|errors
+     */
+    protected function _merge_parent_property(
+        array $a_properties = [],
+    ): bool|errors {
+
+        //Get parent properties
+        $h_parent_properties = $this->_get_parent_property(a_properties: $a_properties);
+
+        //Get properties
+        $h_properties = $this->_get_property(h_properties: array_fill_keys($a_properties, TRUE));
+
+        //Merge parent properties and properties.
+        $h_merged_properties = [];
+        foreach($a_properties as $property) {
+            $h_merged_properties[$property] = array_replace_recursive($h_parent_properties[$property], $h_properties[$property]);
+        }
+
+        //Set the merged property.
+        $this->_set_property(h_properties: $h_merged_properties);
+
+        return TRUE;
+    }
+
+    /**
+     * @param array $a_properties
+     * @return bool|array
+     */
+    protected function _parent_property_exists(
+        array $a_properties = [],
+    ): bool|array {
+
+        if(!empty($a_diff = array_diff($a_properties, array_keys(get_class_vars(get_parent_class($this)))))) {
+            return $a_diff;
+        }
+
+        return TRUE;
+    }
+
+    /**
+     * @param array $a_properties
+     * @param bool $b_static
+     * @return bool|array
+     */
+    protected function _property_exists(
+        array $a_properties = [],
+        bool  $b_static = FALSE,
+    ): bool|array {
+
+        if(!empty($b_static)) {
+            $o_reflection = new ReflectionClass($this);
+            $a_all_properties = array_keys($o_reflection->getStaticProperties());
+        } else {
+            $a_all_properties = array_keys(get_object_vars($this));
+        }
+        if(!empty($a_diff = array_diff($a_properties, $a_all_properties))) {
+            return $a_diff;
+        }
+
+        return TRUE;
+    }
+
+    /**
+     * @param array $h_properties
+     * @return bool
+     */
+    protected function _replace_property(
+        array $h_properties = [],
+    ): bool {
+
+        foreach($h_properties as $property => $value) {
+            $this->$property = $value;
+        }
+
+        return TRUE;
+    }
+
+    /**
+     * @param array $h_properties
+     * @param string|null $operation
+     * @param bool $b_static
+     * @param bool $b_update
+     * @return bool|errors
+     */
+    protected function _set_property(
+        array   $h_properties = [],
+        ?string $operation = NULL,
+        bool    $b_static = FALSE,
+        bool    $b_update = FALSE,
+    ): bool|errors {
+
+        //Makes sure the properties exist.
+        if(
+            is_array($m_return = $this->_property_exists(
+                a_properties: array_keys($h_properties),
+                b_static: !empty($b_static)
+            )) and
+            !empty($m_return)
+        ) {
+            return new crit(message: "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return));
+        }
+
+        foreach($h_properties as $property => $m_value) {
+            if(!empty($b_static)) {
+                //Point to static property.
+                $ref =& static::${$property};
+            } else {
+                $ref =& $this->$property;
+            }
+            if(!empty($b_update) and is_array($m_value)) {
+                //Update the keys of the property one by one.
+                if(!is_array($ref)) {
+                    //Property must be an array.
+                    return new crit(message: "Cannot set array value to non-array property: $property.");
+                }
+                foreach($m_value as $key => $value) {
+                    if($operation == 'append') {
+                        //Append operation
+                        if(!is_array($ref)) {
+                            return new crit(message: "Cannot perform $operation on non-array property: $property.");
+                        }
+                        //Create key if it does not exist yet.
+                        if(!array_key_exists($key, $ref)) {
+                            $ref[$key] = [];
+                        }
+                        if(!is_array($ref[$key])) {
+                            return new crit(message: "Cannot perform $operation on non-array property: $property with key: $key.");
+                        }
+                        $ref[$key][] = $value;
+                    } else {
+                        //Set operation
+                        $ref[$key] = $value;
+                    }
+                }
+            } elseif(empty($operation)) {
+                //Override the property by setting.
+                $ref = $m_value;
+            } elseif($operation == 'append') {
+                //Override the property by appending.
+                if(!is_array($ref)) {
+                    //Property must be an array.
+                    return new crit(message: "Cannot perform $operation on non-array property: $property.");
+                }
+                $ref[] = $m_value;
+            } else {
+                //Unknow operation specified.
+                return new crit(message: "Unknown operation '$operation' for " . get_called_class() . '::' . __METHOD__ . '()');
+            }
+            unset($ref);
+        }
+
+        return TRUE;
+    }
+
+    /**
+     * Validate properties.
+     *
+     * This method validates the specified properties against the given parameters.
+     *
+     * @param array $h_params
+     * @param array $h_args
+     * @return bool|errors
+     */
     protected function _validate_property(
         array $h_params = [],
         array $h_args = array(

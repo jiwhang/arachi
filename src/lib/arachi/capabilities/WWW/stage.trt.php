@@ -1,8 +1,16 @@
 <?php
 namespace arachi\capabilities\WWW\stage;
 
-/*
+/**
+ * WWW Stage capabilities trait for Arachi framework
  *
+ * Provides functionality for managing stages in web applications.
+ * Includes methods for navigating between different stages and handling stage transitions.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.WWW.Stage
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

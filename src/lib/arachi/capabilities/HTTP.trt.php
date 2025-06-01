@@ -4,10 +4,26 @@ namespace arachi\capabilities\HTTP;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 
+/**
+ * HTTP capabilities trait for Arachi framework
+ *
+ * Provides HTTP-related functionality including content handling,
+ * header management, and query string operations.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.HTTP
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ */
 trait implementations {
 
     /**
-     * @return errors|string
+     * Get HTTP content
+     *
+     * Retrieves the content of the current HTTP request/response.
+     * Returns either the content string or an error object if retrieval fails.
+     *
+     * @return string|errors HTTP content or error object
      */
     public function HTTP_get_content(): errors|string {
 
@@ -15,20 +31,38 @@ trait implementations {
     }
 
     /**
-     * @return array|mixed
+     * Get HTTP headers
+     *
+     * Retrieves all HTTP headers from the current request/response.
+     * Returns an array of headers or an error object if retrieval fails.
+     *
+     * @return array|errors Array of HTTP headers or error object
      */
     public function HTTP_get_header(): errors|array {
 
         return $this->get_output(output: 'a_HTTP_headers') ?? [];
     }
 
+    /**
+     * Get HTTP query string
+     *
+     * Retrieves the query string parameters from the current HTTP request.
+     * Returns an array of query string parameters.
+     *
+     * @return array Query string parameters
+     */
     public function HTTP_get_query_string(): array {
 
         return $this->get_output(output: 'h_HTTP_query_strings') ?? [];
     }
 
     /**
-     * @return int
+     * Get HTTP response code
+     *
+     * Retrieves the current HTTP response code.
+     * Returns an integer representing the HTTP status code.
+     *
+     * @return int HTTP response code
      */
     public function HTTP_get_response_code(): int {
 
@@ -36,7 +70,12 @@ trait implementations {
     }
 
     /**
-     * @return string
+     * Get HTTP scheme
+     *
+     * Retrieves the scheme of the current HTTP request (http or https).
+     * Automatically detects based on server configuration.
+     *
+     * @return string HTTP scheme ('http' or 'https')
      */
     public function HTTP_get_scheme(): string {
 
@@ -50,6 +89,14 @@ trait implementations {
         return 'http';
     }
 
+    /**
+     * Load query string parameters
+     *
+     * Loads query string parameters from the current HTTP request.
+     * Returns TRUE on success or an error object if loading fails.
+     *
+     * @return bool|errors TRUE on success or error object on failure
+     */
     public function HTTP_load_query_string(): errors|bool {
 
         $h_HTTP_query_strings = [
@@ -62,6 +109,15 @@ trait implementations {
         return TRUE;
     }
 
+    /**
+     * Merge query string parameters
+     *
+     * Merges additional query string parameters into the current request.
+     * Returns TRUE on success, or an error object if validation fails.
+     *
+     * @param array $h_query_strings Query string parameters to merge
+     * @return bool|errors TRUE on success or error object on failure
+     */
     public function HTTP_merge_query_string(
         array $h_query_strings,
     ): errors|bool {
@@ -75,9 +131,14 @@ trait implementations {
     }
 
     /**
-     * @param array|string[] $a_values
-     * @param string $query_string
-     * @return bool|string|errors
+     * Check if query string parameter exists
+     *
+     * Checks if a specific query string parameter exists in the current HTTP request.
+     * Returns the value of the query string parameter if it exists, or FALSE if it does not.
+     *
+     * @param string $query_string Query string parameter to check
+     * @param string $method HTTP method to check (optional)
+     * @return bool|string|errors Query string parameter value or FALSE if it does not exist
      */
     public function HTTP_query_string_exists(
         string $query_string,
@@ -109,6 +170,15 @@ trait implementations {
         return FALSE;
     }
 
+    /**
+     * Set query string parameters
+     *
+     * Sets the query string parameters for the current HTTP request.
+     * Returns TRUE on success or an error object if setting fails.
+     *
+     * @param array $h_query_strings Query string parameters to set
+     * @return bool|errors TRUE on success or error object on failure
+     */
     public function HTTP_set_query_string(
         array $h_query_strings,
     ): bool|errors {
@@ -122,8 +192,13 @@ trait implementations {
     }
 
     /**
-     * @param string $header
-     * @return errors|bool
+     * Append HTTP header
+     *
+     * Adds a new header to the HTTP response.
+     * Returns TRUE on success or an error object if appending fails.
+     *
+     * @param string $header Header to append
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _HTTP_append_header(
         string $header,
@@ -135,7 +210,12 @@ trait implementations {
     }
 
     /**
-     * @return errors|bool
+     * Dispatch HTTP content
+     *
+     * Dispatches the HTTP content to the client.
+     * Returns TRUE on success or an error object if dispatching fails.
+     *
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _HTTP_dispatch_content(): errors|bool {
 
@@ -147,7 +227,12 @@ trait implementations {
     }
 
     /**
-     * @return errors|bool
+     * Dispatch HTTP headers
+     *
+     * Dispatches the HTTP headers to the client.
+     * Returns TRUE on success or an error object if dispatching fails.
+     *
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _HTTP_dispatch_header(): errors|bool {
 
@@ -169,8 +254,13 @@ trait implementations {
     }
 
     /**
-     * @param string $content
-     * @return errors|bool
+     * Set HTTP content
+     *
+     * Sets the content for the HTTP response.
+     * Returns TRUE on success or an error object if setting fails.
+     *
+     * @param string $content Content to set in response
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _HTTP_set_content(
         string $content,

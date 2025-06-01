@@ -1,8 +1,16 @@
 <?php
 namespace arachi\capabilities\WWW;
 
-/*
+/**
+ * WWW capabilities trait for Arachi framework
  *
+ * Provides web application functionality including operation handling,
+ * activity management, and item processing.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.WWW
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

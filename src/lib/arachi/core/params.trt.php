@@ -1,8 +1,17 @@
 <?php
 namespace arachi\core\params;
 
-/*
+/**
+ * Parameter validation trait for Arachi framework
  *
+ * Provides parameter validation functionality for the Arachi framework.
+ * Includes methods for validating parameters, rules, and definitions.
+ * Ensures type safety and required parameter enforcement.
+ *
+ * @package Arachi
+ * @subpackage Core.Params
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

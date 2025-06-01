@@ -15,6 +15,16 @@ abstract class WWW
 
     use implementations;
 
+    /**
+     * Complete HTTP Response
+     *
+     * Completes the HTTP response by setting the response code, headers, and content.
+     * Returns TRUE on success, an array of headers, or an error object if any step fails.
+     * This method is called after task execution to finalize the HTTP response.
+     *
+     * @param array $h_params Parameters containing the task object
+     * @return bool|array|errors TRUE on success, array of headers, or error object on failure
+     */
     protected function _complete(
         array $h_params = [],
     ): bool|array|errors {

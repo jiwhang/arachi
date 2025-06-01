@@ -1,8 +1,17 @@
 <?php
 namespace arachi\tasks; 
 
-/*
+/**
+ * WWW Task class for Arachi framework
  *
+ * Abstract base class for web tasks in the Arachi framework.
+ * Extends the tasks class and implements HTTP capabilities.
+ * Provides web-specific functionality including HTTP response handling.
+ *
+ * @package Arachi
+ * @subpackage Tasks.WWW
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\capabilities\HTTP\contracts;
@@ -19,8 +28,13 @@ abstract class WWW
     use implementations;
 
     /**
-     * @param array $h_params
-     * @return bool|errors
+     * Complete task execution
+     *
+     * Completes the task execution by setting HTTP response code, headers, and content.
+     * Returns TRUE on success or an error object if any step fails.
+     *
+     * @param array $h_params Parameters for task completion
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _complete(
         array $h_params = [],

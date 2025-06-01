@@ -1,8 +1,16 @@
 <?php
 namespace arachi\core\reflection;
 
-/*
+/**
+ * Reflection interface for Arachi framework
  *
+ * Defines the contract for reflection capabilities in the Arachi framework.
+ * Implementing classes must provide methods for introspecting and managing class information.
+ *
+ * @package Arachi
+ * @subpackage Core.Reflection
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 interface contracts {
 
@@ -22,8 +30,12 @@ interface contracts {
     public function get_path(): string;
 
     /**
-     * @param string $capability
-     * @return bool
+     * Check capability
+     *
+     * Checks if the class implements a specific capability.
+     *
+     * @param string $capability Name of the capability to check
+     * @return bool TRUE if the class implements the capability
      */
     public function capable_of(
         string $capability,

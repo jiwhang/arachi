@@ -1,8 +1,16 @@
 <?php
 namespace arachi\system\errors;
 
-/*
+/**
+ * Error class for Arachi framework
  *
+ * Represents a standard error in the Arachi framework.
+ * Extends the base errors class with error-specific functionality.
+ *
+ * @package Arachi
+ * @subpackage System.Errors
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;
@@ -11,8 +19,13 @@ class error
     extends errors {
 
     /**
-     * @param string $message
-     * @param string|null $code
+     * Create error instance
+     *
+     * Creates a new error instance with the specified message and optional code.
+     * Automatically handles the error through the parent class.
+     *
+     * @param string $message Error message
+     * @param string|null $code Optional error code
      */
     public function __construct(
         string $message,
@@ -25,7 +38,11 @@ class error
     }
 
     /**
-     * @return mixed
+     * Handle error
+     *
+     * Handles the error using the parent class's error handling mechanism.
+     *
+     * @return mixed Result of error handling
      */
     protected function _system_handle_error(): mixed {
 

@@ -1,8 +1,18 @@
 <?php
 namespace arachi\core\resources;
 
-/*
+/**
+ * Resource management trait for Arachi framework
  *
+ * Provides resource handling functionality for the Arachi framework.
+ * Includes methods for managing resources, including existence checking,
+ * getting, and setting resources.
+ * Supports resource types, names, and keys for organization.
+ *
+ * @package Arachi
+ * @subpackage Core.Resources
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;

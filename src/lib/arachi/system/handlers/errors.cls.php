@@ -9,6 +9,7 @@ class errors
     function __construct(
         string $level,
         callable $f_handler,
+        string $code = 'DEFAULT',
     ) {
 
         /*
@@ -16,7 +17,7 @@ class errors
             return new crit(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
         }
         */
-
-        self::$h_handlers[$level] = $f_handler;
+        $code = strtoupper($code);
+        self::$h_handlers[$level][$code] = $f_handler;
     }
 }

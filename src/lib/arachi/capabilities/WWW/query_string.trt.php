@@ -1,8 +1,16 @@
 <?php
 namespace arachi\capabilities\WWW\query_string;
 
-/*
+/**
+ * WWW Query String capabilities trait for Arachi framework
  *
+ * Provides functionality for managing URL query parameters in web applications.
+ * Includes methods for getting, setting, merging, and validating query strings.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.WWW.QueryString
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

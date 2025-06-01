@@ -1,8 +1,17 @@
 <?php
 namespace arachi\system\errors;
 
-/*
+/**
+ * Warning class for Arachi framework
  *
+ * Represents a warning in the Arachi framework.
+ * Extends the base errors class with warning-specific functionality.
+ * Used to indicate non-critical issues that should be addressed.
+ *
+ * @package Arachi
+ * @subpackage System.Errors
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;

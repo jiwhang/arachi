@@ -1,8 +1,16 @@
 <?php
 namespace arachi\capabilities\WWW\form;
 
-/*
+/**
+ * WWW Form capabilities trait for Arachi framework
  *
+ * Provides web form handling functionality including form construction
+ * and field management.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.WWW.Form
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

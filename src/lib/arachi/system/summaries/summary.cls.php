@@ -1,8 +1,16 @@
 <?php
 namespace arachi\system\summaries;
 
-/*
+/**
+ * Summary class for Arachi framework
  *
+ * Class for creating and managing summary messages in the Arachi framework.
+ * Extends the system class to provide summary-specific functionality.
+ *
+ * @package Arachi
+ * @subpackage System.Summaries
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system;
@@ -11,8 +19,13 @@ class summary
     extends system{
 
     /**
-     * @param object $o_obj
-     * @param string $message
+     * Create summary instance
+     *
+     * Creates a new summary instance associated with an object and message.
+     * Stores the summary if summaries are enabled.
+     *
+     * @param object $o_obj Object to associate with the summary
+     * @param string $message Summary message
      */
     public function __construct(
         object $o_obj,

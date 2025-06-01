@@ -1,24 +1,73 @@
 <?php
 namespace arachi\system;
 
-/*
+/**
+ * Base error handling class for Arachi framework
  *
+ * Provides comprehensive error handling functionality for the Arachi framework.
+ * Includes support for multiple error levels (ERROR, WARN, NOTICE, INFO, DEBUG),
+ * custom error codes, detailed stack traces, error controller integration,
+ * and error handler registration.
+ * Serves as the foundation for all error types in the framework.
+ *
+ * @package Arachi
+ * @subpackage System
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system;
 
+/**
+ * Abstract error handling class for Arachi framework
+ *
+ * Provides a comprehensive error handling system with support for:
+ * - Multiple error levels (error, warning, notice, info, debug)
+ * - Custom error codes for specific error types
+ * - Detailed stack trace tracking
+ * - Error controller integration
+ * - Error handler registration
+ *
+ * @package Arachi
+ * @subpackage System
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ *
+ * @extends system
+ */
 abstract class errors
     extends system {
 
+    /**
+     * @var string|null Error message describing the error
+     */
     public ?string $system_error_message = NULL;
+
+    /**
+     * @var string|null Error level (e.g., 'error', 'warning', 'critical')
+     */
     public ?string $system_error_level = NULL;
+
+    /**
+     * @var string|null Optional error code for specific error types
+     */
     public ?string $system_error_code = NULL;
+
+    /**
+     * @var array Stack trace information for the error
+     */
     protected array $ah_system_error_trace = [];
 
     /**
-     * @param string $message
-     * @param string $level
-     * @param string|null $code
+     * Initialize a new error object
+     *
+     * Creates a new error object with the specified message, level, and optional code.
+     * If error tracking is enabled, stores the error in the system error history.
+     * 
+     * @param string $message Error message describing the error
+     * @param string $level Error level (e.g., 'error', 'warning', 'critical')
+     * @param string|null $code Optional error code for specific error types
+     * @return void
      */
     public function __construct(
         string $message,
@@ -40,7 +89,15 @@ abstract class errors
     }
 
     /**
-     * @return array
+     * Retrieve detailed stack trace information
+     *
+     * Gets a formatted array of stack trace information, including:
+     * - File names and paths
+     * - Class names and methods
+     * - Line numbers
+     * - Function names
+     *
+     * @return array Formatted stack trace information
      */
     protected function _system_get_stack(): array {
 
@@ -60,13 +117,19 @@ abstract class errors
     }
 
     /**
-     * @return mixed
+     * Process and handle the error
+     *
+     * Handles the error through a multi-step process:
+     * 1. Attempts to find a controller method specific to the error level
+     * 2. Falls back to registered error handlers for the error level and code
+     * 3. Uses default error handling for critical errors if no other handler is found
+     *
+     * @return mixed Result of error handling or FALSE if no handler found
      */
     protected function _system_handle_error(): mixed {
 
         $error_level = strtolower($this->system_error_level);
         $method = "arachi_handle_$error_level";
-        
         if(
             $o_controller = self::get_process(type: 'controller') and
             method_exists($o_controller, $method)
@@ -74,7 +137,12 @@ abstract class errors
             return $o_controller->$method();
         }
 
-        if($f_handler = self::get_handler(level: $error_level)) {
+        $error_code = NULL;
+        if($this->system_error_code) {
+            $error_code = strtoupper($this->system_error_code);
+        }
+
+        if($f_handler = self::get_handler(level: $error_level, code: $error_code)) {
             return $f_handler();
         }
 

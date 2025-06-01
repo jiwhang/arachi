@@ -1,8 +1,17 @@
 <?php
 namespace arachi;
 
-/*
+/**
+ * System base class for Arachi framework
  *
+ * Base class for system components in the Arachi framework.
+ * Provides core system functionality including error handling,
+ * process management, and type identification.
+ *
+ * @package Arachi
+ * @subpackage System
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 use arachi\system\errors;
 use arachi\system\errors\debug;
@@ -20,6 +29,14 @@ class system {
     static protected array $h_handlers = [];
     static protected array $ho_processes = [];
 
+    /**
+     * Construct system instance
+     *
+     * Creates a new system instance with specified error and summary handling preferences.
+     *
+     * @param bool $b_keep_errors Whether to keep error records
+     * @param bool $b_keep_summaries Whether to keep summary records
+     */
     public function __construct(
         $b_keep_errors = TRUE,
         $b_keep_summaries = TRUE,
@@ -30,7 +47,12 @@ class system {
     }
 
     /**
-     * @return string
+     * Get system type
+     *
+     * Retrieves the type of the system component.
+     * Returns the class name without the namespace prefix.
+     *
+     * @return string System type
      */
     protected function _get_type() : string {
 
@@ -42,9 +64,15 @@ class system {
         return $a_types[1];
     }
 
-    public static function register(
-
-    ) : bool|errors {
+    /**
+     * Register system component
+     *
+     * Registers a system component with the framework.
+     * Returns TRUE on success or an error object if registration fails.
+     *
+     * @return bool|errors TRUE on success or error object on failure
+     */
+    public static function register() {
 
     }
 
@@ -131,15 +159,45 @@ class system {
 
     /**
      * @param string $level
+     * @param string $code
      * @return callable|bool
      */
-    static public function get_handler(string $level) : callable|bool {
+    static public function get_handler(
+        string $level,
+        ?string $code = 'DEFAULT',
+    ) : callable|bool {
 
+        if(!empty(self::$h_handlers[$level][$code])) {
+            return self::$h_handlers[$level][$code];
+        }
+
+        /*
         if(!empty(self::$h_handlers[$level])) {
             return self::$h_handlers[$level];
         }
+        */
 
         return FALSE; 
+    }
+
+    static public function set_handler(
+        string $level,
+        callable $handler,
+        string $code = 'DEFAULT',
+    ) : callable|bool {
+
+        //if(!empty(self::$h_handlers[$level][$code])) {
+        $code = strtoupper($code);
+        self::$h_handlers[$level][$code] = $handler;
+        //}
+
+        /*
+        if(!empty(self::$h_handlers[$level])) {
+            return self::$h_handlers[$level];
+        }
+        */
+
+        return FALSE;
     }
 
     /**

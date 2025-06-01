@@ -5,6 +5,18 @@ namespace arachi\core\meta;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 
+/**
+ * Meta data management trait for Arachi framework
+ *
+ * Provides meta data management functionality for the Arachi framework.
+ * Includes methods for appending, getting, and setting meta data.
+ * Supports both single and multiple meta data operations.
+ *
+ * @package Arachi
+ * @subpackage Core.Meta
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ */
 trait implementations {
 
     protected array $h_arachi_meta = [];

@@ -12,8 +12,22 @@ use arachi\core\resources;
 use arachi\system\errors\crit;
 
 /**
- * Base class for the all arachi classes
+ * Base abstract class for Arachi framework
  *
+ * This class serves as the foundation for all Arachi framework components,
+ * providing essential functionality including:
+ * - Property management
+ * - Reflection capabilities
+ * - Input/output handling
+ * - Resource management
+ * - Parameter validation
+ * - Helper functionality
+ * - Meta data management
+ *
+ * @package Arachi
+ * @subpackage Core
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 abstract class arachi
     implements
@@ -36,10 +50,14 @@ abstract class arachi
     use resources\implementations;
 
     /**
-     * @param array $h_properties
-     * @param array $h_inputs
-     * @param array $h_resources
-     * @param array $h_outputs
+     * Initialize the base class
+     *
+     * Sets up the base class with properties, inputs, resources, and outputs.
+     *
+     * @param array $h_properties Initial properties to set
+     * @param array $h_inputs Input data
+     * @param array $h_resources Resource data
+     * @param array $h_outputs Output data
      */
     public function __construct(
         array $h_properties = [],
@@ -48,6 +66,9 @@ abstract class arachi
         array $h_resources = [],
         array $h_outputs =[],
     ) {
+
+        //Set handlers.
+        $this->_handlers();
 
         //Inflate properties
         if(!empty($h_properties)) {
@@ -93,9 +114,14 @@ abstract class arachi
     }
 
     /**
-     * @param string $name
-     * @param mixed $value
-     * @return bool|errors
+     * Set property value
+     *
+     * Sets the value of a property if it exists.
+     * Returns an error if the property doesn't exist.
+     *
+     * @param string $name Property name to set
+     * @param mixed $value Value to set
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function __set(string $name, mixed $value) {
 
@@ -107,11 +133,20 @@ abstract class arachi
     }
 
     /**
-     * @param string $method
-     * @param mixed $m_args
+     * Handle undefined method calls
+     *
+     * Throws a critical error when an undefined method is called.
+     *
+     * @param string $method Name of the undefined method
+     * @param mixed $m_args Arguments passed to the undefined method
+     * @throws crit When an undefined method is called
      */
     public function __call(string $method, mixed $m_args) {
 
         trigger_error('Call to undefined method ' . get_class($this) . '::' . $method . '()', E_USER_ERROR);
+    }
+
+    protected function _handlers(): void {
+
     }
 }

@@ -6,8 +6,17 @@ use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
 
-/*
+/**
+ * Executable capabilities trait for Arachi framework
  *
+ * Provides execution-related functionality including phase management,
+ * authentication, authorization, validation, and implementation phases.
+ * Implements a structured execution flow with error handling and summaries.
+ *
+ * @package Arachi
+ * @subpackage Capabilities.Executable
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 trait implementations {

@@ -1,8 +1,17 @@
 <?php
 namespace arachi\core\output;
 
-/*
+/**
+ * Output management trait for Arachi framework
  *
+ * Provides output handling functionality for the Arachi framework.
+ * Includes methods for getting, setting, appending, and merging outputs.
+ * Supports both single and multiple output operations.
+ *
+ * @package Arachi
+ * @subpackage Core.Output
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;

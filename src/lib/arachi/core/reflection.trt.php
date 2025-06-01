@@ -1,8 +1,17 @@
 <?php
 namespace arachi\core\reflection;
 
-/*
+/**
+ * Reflection capabilities trait for Arachi framework
  *
+ * Provides reflection functionality for the Arachi framework.
+ * Includes methods for class inspection, method calling, and capability checking.
+ * Enables runtime type inspection and dynamic method invocation.
+ *
+ * @package Arachi
+ * @subpackage Core.Reflection
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors\crit;

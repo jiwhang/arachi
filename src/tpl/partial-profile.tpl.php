@@ -57,6 +57,12 @@ $ah_errors = $o_system->get_error();
   <?php endif; ?>
 <hr>
 <?php endforeach; ?>
+<h1>Call Stack:</h1>
+<?php
+$h_call_stacks = debug_backtrace(0);
+print_r($h_call_stacks)
+?>
+<hr>
 <h1>Included Files:</h1>
 <?php
 $ah_autoloaded_files = autoload();

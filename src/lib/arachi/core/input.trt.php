@@ -1,8 +1,17 @@
 <?php
 namespace arachi\core\input;
 
-/*
+/**
+ * Input management trait for Arachi framework
  *
+ * Provides input handling functionality for the Arachi framework.
+ * Includes methods for getting and merging inputs from different providers.
+ * Supports both single and multiple input operations.
+ *
+ * @package Arachi
+ * @subpackage Core.Input
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;

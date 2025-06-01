@@ -1,8 +1,16 @@
 <?php
 namespace arachi\system\errors;
 
-/*
+/**
+ * Debug class for Arachi framework
  *
+ * Represents a debug-level error in the Arachi framework.
+ * Extends the base errors class with debug-specific functionality.
+ *
+ * @package Arachi
+ * @subpackage System.Errors
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\system\errors;
@@ -11,8 +19,13 @@ class debug
     extends errors {
 
     /**
-     * @param string $message
-     * @param string|null $code
+     * Create debug instance
+     *
+     * Creates a new debug instance with the specified message and optional code.
+     * Sets the error level to DEBUG and automatically handles the debug message.
+     *
+     * @param string $message Debug message
+     * @param string|null $code Optional debug code
      */
     public function __construct(
         string $message,
@@ -25,7 +38,11 @@ class debug
     }
 
     /**
-     * @return mixed
+     * Handle debug message
+     *
+     * Handles the debug message using the parent class's error handling mechanism.
+     *
+     * @return mixed Result of debug message handling
      */
     protected function _system_handle_error(): mixed {
 
