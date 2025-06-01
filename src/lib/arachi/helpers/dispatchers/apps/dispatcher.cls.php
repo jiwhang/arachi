@@ -10,6 +10,19 @@ use arachi\system\errors\error;
 use arachi\system\processes\process;
 use const arachi\config\path\DIR_SRC_ETC;
 use const local\config\path\DIR;
+/**
+ * Apps dispatcher class for Arachi framework
+ *
+ * Dispatcher class for handling application-level requests in the Arachi framework.
+ * Extends the apps class and provides functionality for dispatching requests
+ * to appropriate handlers based on routing rules.
+ *
+ * @package Arachi
+ * @subpackage Helpers.Dispatchers.Apps
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ */
+
 use const local\config\path\DIR_ETC;
 
 class dispatcher

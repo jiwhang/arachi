@@ -14,6 +14,16 @@ namespace arachi\core\helper;
  */
 interface contracts {
 
+    /**
+     * Create a URL-safe slug
+     *
+     * Generates a URL-safe slug from the provided parameters.
+     * Supports customization through various options.
+     *
+     * @param array $h_params Parameters for slug creation
+     * @param array $h_args Additional arguments for customization
+     * @return string Generated slug
+     */
     /*
     public function arachi_create_slug(
         array $h_params = [],
@@ -23,7 +33,7 @@ interface contracts {
             ],
         ]
     );
-    */
+
 
     /**
      * Get object instance

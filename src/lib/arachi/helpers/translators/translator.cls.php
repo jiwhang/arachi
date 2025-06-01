@@ -1,8 +1,17 @@
 <?php
 namespace arachi\helpers\translators;
 
-/*
+/**
+ * Translator class for Arachi framework
  *
+ * Translator class for converting command-line arguments to parameter arrays
+ * in the Arachi framework. Extends the translators class to provide
+ * functionality for parsing and translating command-line input.
+ *
+ * @package Arachi
+ * @subpackage Helpers.Translators
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
  */
 
 use arachi\helpers\translators;

@@ -666,6 +666,7 @@ trait implementations {
      * @param array $h_args
      * @return bool|errors
      */
+    /*
     protected function _validate_property(
         array $h_params = [],
         array $h_args = array(
@@ -673,7 +674,7 @@ trait implementations {
         )
     ) {
 
-        if($this->arachi_is_error($m_return = $this->_validate_param(array('h_params' => &$h_params, 'h_args' => $h_args))) {
+        if($this->arachi_is_error($m_return = $this->_validate_param(array('h_params' => &$h_params, 'h_args' => $h_args)))) {
             new \arachi\system\errors\crit(array('message' => 'Failed to validate \'$h_params\' for ' . get_called_class() . '::' .  __METHOD__ . '()'));
         }
         $argc = count($h_params);
