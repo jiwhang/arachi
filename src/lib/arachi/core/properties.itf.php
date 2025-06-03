@@ -6,14 +6,9 @@ use arachi\system\errors;
 interface contracts {
 
     /**
-     * Check static property existence
-     *
-     * Checks if static properties exist in the class.
-     * Returns an array of existing properties or FALSE if none exist.
-     *
-     * @param string|null $property Specific property to check
-     * @param array $a_properties Array of properties to check
-     * @return array|bool Array of existing properties or FALSE if none exist
+     * @param string|null $property
+     * @param array $a_properties
+     * @return array|bool
      */
     public function static_property_exists(
         ?string $property = NULL,
@@ -21,14 +16,9 @@ interface contracts {
     ): array|bool;
 
     /**
-     * Check property existence
-     *
-     * Checks if properties exist in the object.
-     * Returns TRUE if all properties exist, or an array of existing properties.
-     *
-     * @param string|null $property Specific property to check
-     * @param array $a_properties Array of properties to check
-     * @return bool|array TRUE if all properties exist, or array of existing properties
+     * @param string|null $property
+     * @param array $a_properties
+     * @return bool|array
      */
     public function property_exists(
         string $property = NULL,
@@ -36,15 +26,10 @@ interface contracts {
     ): bool|array;
 
     /**
-     * Create property
-     *
-     * Creates new properties in the object.
-     * Returns TRUE on success or an error object if creation fails.
-     *
-     * @param string|null $property Property name to create
-     * @param mixed|null $value Value to set for the property
-     * @param array $h_propertiesi Additional property parameters
-     * @return bool|errors TRUE on success or error object on failure
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_propertiesi
+     * @return bool|errors
      */
     public function create_property(
         ?string $property = NULL,
@@ -53,15 +38,10 @@ interface contracts {
     ): bool|errors;
 
     /**
-     * Replace property
-     *
-     * Replaces existing properties with new values.
-     * Returns TRUE on success or an error object if replacement fails.
-     *
-     * @param string|null $property Property name to replace
-     * @param mixed|null $value New value for the property
-     * @param array $h_properties Additional property parameters
-     * @return bool|errors TRUE on success or error object on failure
+     * @param string|null $property
+     * @param mixed|null $value
+     * @param array $h_properties
+     * @return bool|errors
      */
     public function replace_property(
         ?string $property = NULL,
