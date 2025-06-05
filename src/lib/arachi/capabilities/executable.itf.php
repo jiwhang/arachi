@@ -17,12 +17,19 @@ use arachi\system\errors;
 interface contracts {
 
     /**
-     * Execute the component
+     * Execute the object's phases
+     * 
+     * Main execution method that runs through all enabled phases in sequence.
+     * Tracks execution time and status, and handles phase results.
+     * 
+     * The execution flow follows these steps:
+     * 1. Start execution time tracking
+     * 2. Run through all phases in sequence
+     * 3. End execution time tracking
+     * 4. Log execution details
+     * 5. Return success or failure
      *
-     * Executes the main operation of the component.
-     * Returns TRUE on success or an error object if execution fails.
-     *
-     * @return bool|errors TRUE on success or error object on failure
+     * @return errors|bool TRUE on successful execution, error object on failure
      */
     public function execute(): errors|bool;
 }

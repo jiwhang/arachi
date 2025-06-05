@@ -15,22 +15,31 @@ namespace arachi\capabilities\WWW;
 interface contracts {
 
     /**
-     * Get current operation
+     * Get the current operation
+     * 
+     * Retrieves the current operation from the query string or uses the default operation
+     * if no operation is specified. Operations are defined in the meta data and represent
+     * high-level actions that can be performed by the web application.
+     * 
+     * If the requested operation is not supported, it will return an error message array
+     * and set the operation to the default operation.
      *
-     * Retrieves the current operation being performed in the web application.
-     *
-     * @return mixed Current operation
+     * @return string|array<int, array<string, string>>|crit The operation name, error messages array, or critical error
      */
     public function WWW_get_operation();
-        
+
     /**
-     * Set operation
+     * Set the current operation
+     * 
+     * Sets the current operation in the query string. Operations represent
+     * high-level actions that can be performed by the web application.
+     * 
+     * This method updates the query string with the new operation value,
+     * which affects subsequent calls to WWW_get_operation().
      *
-     * Sets the current operation for the web application.
-     *
-     * @param array $h_params Parameters for the operation
-     * @param array $h_args Operation arguments with validation rules
-     * @return mixed Result of setting the operation
+     * @param array<string, mixed> $h_params Parameters array containing the operation
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return bool TRUE on success
      */
     public function WWW_set_operation(
         array $h_params = [],
@@ -42,13 +51,18 @@ interface contracts {
     );
 
     /**
-     * Get activity
+     * Get the current activity for an operation
+     * 
+     * Retrieves the current activity from the query string or uses the default activity
+     * for the specified operation if no activity is specified. Activities are defined in 
+     * the meta data and represent specific actions within an operation.
+     * 
+     * If the requested activity is not supported for the operation, it will return an error 
+     * message array and set both the operation and activity to their defaults.
      *
-     * Retrieves the current activity based on the operation.
-     *
-     * @param array $h_params Parameters for the activity
-     * @param array $h_args Activity arguments with validation rules
-     * @return mixed Current activity
+     * @param array<string, mixed> $h_params Parameters array containing the operation
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return string|array<int, array<string, string>>|crit The activity name, error messages array, or critical error
      */
     public function WWW_get_activity(
         array $h_params = [],
@@ -60,13 +74,17 @@ interface contracts {
     );
 
     /**
-     * Set activity
+     * Set the current activity
+     * 
+     * Sets the current activity in the query string. Activities represent
+     * specific actions within an operation in the web application.
+     * 
+     * This method updates the query string with the new activity value,
+     * which affects subsequent calls to WWW_get_activity().
      *
-     * Sets the current activity for the web application.
-     *
-     * @param array $h_params Parameters for the activity
-     * @param array $h_args Activity arguments with validation rules
-     * @return mixed Result of setting the activity
+     * @param array<string, mixed> $h_params Parameters array containing the activity
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return bool TRUE on success
      */
     public function WWW_set_activity(
         array $h_params = [],

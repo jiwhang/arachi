@@ -17,18 +17,22 @@ use arachi\system\errors;
 interface contracts {
 
     /**
-     * Get resource object
+     * Get a resource object
+     * 
+     * Retrieves a resource object from the specified provider. Resources are organized
+     * by type, name, and optionally key. This method can either return a specific resource
+     * value (when key is provided) or instantiate a new object of the resource class.
+     * 
+     * When instantiating an object, it uses the get_object method and passes any
+     * additional parameters and inherited properties.
      *
-     * Retrieves a resource object of the specified type and name.
-     * Supports custom providers and parameter customization.
-     *
-     * @param string $type Resource type
-     * @param string $name Resource name (default: 'default')
-     * @param string $provider Resource provider (default: 'resource_provider')
-     * @param array $h_params Additional parameters for the resource
-     * @param string|null $key Optional key for the resource
-     * @param string|null $message Optional message for the resource
-     * @return object Resource object instance
+     * @param string $type The resource type to retrieve
+     * @param string $name The resource name within the type (defaults to 'default')
+     * @param string $provider The provider to get the resource from (defaults to 'resource_provider')
+     * @param array<string, mixed> $h_params Parameters to pass to the resource object constructor
+     * @param string|null $key Optional key to retrieve a specific value from the resource
+     * @param string|null $message Optional error message if the resource doesn't exist
+     * @return object The resource object or a specific resource value
      */
     public function get_resource_object(
         string $type,
@@ -55,14 +59,18 @@ interface contracts {
     */
 
     /**
-     * Set resource value
+     * Set resource data
+     * 
+     * Sets resource data in the resource storage. Can set a complete resource value,
+     * set a specific named resource, or set multiple resources at once using an associative array.
+     * 
+     * Resources are stored in the h_arachi_resources property and are typically organized
+     * in a hierarchical structure by type, name, and optionally key.
      *
-     * Sets a value for the specified resource.
-     * Returns TRUE on success or an error object if setting fails.
-     *
-     * @param mixed|null $value Value to set for the resource
-     * @param array $h_resources Additional resource parameters
-     * @return bool|errors TRUE on success or error object on failure
+     * @param mixed $value The value to set for the resource
+     * @param string|null $resource The name of the resource to set
+     * @param array<string, mixed> $h_resources Associative array of resource names and values to set
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function set_resource(
         mixed $value = NULL,

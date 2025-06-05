@@ -50,7 +50,7 @@ trait implementations {
     ) {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
+
         if(
             !array_key_exists('value', $h_params['h_item']) or
             (
@@ -81,7 +81,7 @@ trait implementations {
     ) {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
+
         $h_callback_params = [];
         foreach($h_params['h_params'] as $param => $value) {
             if(is_array($value)) {
@@ -131,14 +131,14 @@ trait implementations {
     ) {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
+
         if(!array_key_exists($h_params['item_key'], $h_params['h_items'])) {
             return new crit(message: "Cannot apply callbacks, '{$h_params['item_key']}' does not exist in h_items.");
         }
 
         $h_items = $h_params['h_items'];
         $h_item = $h_items[$h_params['item_key']];
-        
+
         //Callback not defined for this item?
         if(empty($h_item['a_callbacks'])) {
             return $h_item;
@@ -182,13 +182,25 @@ trait implementations {
         return $h_items[$h_params['item_key']];
     }
 
+    /**
+     * Get the current operation
+     * 
+     * Retrieves the current operation from the query string or uses the default operation
+     * if no operation is specified. Operations are defined in the meta data and represent
+     * high-level actions that can be performed by the web application.
+     * 
+     * If the requested operation is not supported, it will return an error message array
+     * and set the operation to the default operation.
+     *
+     * @return string|array<int, array<string, string>>|crit The operation name, error messages array, or critical error
+     */
     public function WWW_get_operation() {
 
         $h_meta = $this->get_meta();
 
         $ah_messages = [];
         $op = NULL;
-        
+
         //IF 'op' query string not exists, use 'default op'.
         if(FALSE === ($op = $this->HTTP_query_string_exists(['query_string' => 'op']))) {
             //'default_operation' not defined? Throw crit.
@@ -214,6 +226,19 @@ trait implementations {
         return $op;
     }
 
+    /**
+     * Set the current operation
+     * 
+     * Sets the current operation in the query string. Operations represent
+     * high-level actions that can be performed by the web application.
+     * 
+     * This method updates the query string with the new operation value,
+     * which affects subsequent calls to WWW_get_operation().
+     *
+     * @param array<string, mixed> $h_params Parameters array containing the operation
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return bool TRUE on success
+     */
     public function WWW_set_operation(
         array $h_params = [],
         array $h_args = [
@@ -227,10 +252,24 @@ trait implementations {
 
         new summary(o_obj: $this, message: "Setting 'op' =>  '{$h_params['op']}'");
         $this->HTTP_merge_query_string(['h_query_strings' => ['get' => ['op' => $h_params['op']]]]);
-        
+
         return TRUE;
     }
 
+    /**
+     * Get the current activity for an operation
+     * 
+     * Retrieves the current activity from the query string or uses the default activity
+     * for the specified operation if no activity is specified. Activities are defined in 
+     * the meta data and represent specific actions within an operation.
+     * 
+     * If the requested activity is not supported for the operation, it will return an error 
+     * message array and set both the operation and activity to their defaults.
+     *
+     * @param array<string, mixed> $h_params Parameters array containing the operation
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return string|array<int, array<string, string>>|crit The activity name, error messages array, or critical error
+     */
     public function WWW_get_activity(
         array $h_params = [],
         array $h_args = [
@@ -271,6 +310,19 @@ trait implementations {
         return $activity;
     }
 
+    /**
+     * Set the current activity
+     * 
+     * Sets the current activity in the query string. Activities represent
+     * specific actions within an operation in the web application.
+     * 
+     * This method updates the query string with the new activity value,
+     * which affects subsequent calls to WWW_get_activity().
+     *
+     * @param array<string, mixed> $h_params Parameters array containing the activity
+     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @return bool TRUE on success
+     */
     public function WWW_set_activity(
         array $h_params = [],
         array $h_args = [
@@ -284,10 +336,21 @@ trait implementations {
 
         new summary(o_obj: $this, message: "Setting 'activity' => '{$h_params['activity']}'");
         $this->HTTP_merge_query_string(['h_query_strings' => ['get' => ['activity' => $h_params['activity']]]]);
-        
+
         return TRUE;
     }
 
+    /**
+     * Get the associated business object
+     * 
+     * Retrieves the business object associated with this WWW object based on
+     * the business_type and business_name defined in the meta data.
+     * 
+     * This method is used to connect web functionality with business logic
+     * by retrieving the appropriate business object from the resource system.
+     *
+     * @return object|bool The associated business object or FALSE if not defined
+     */
     protected function _WWW_get_associated_object() {
 
         $h_meta = $this->get_meta();

@@ -81,10 +81,14 @@ abstract class arachi
      * 4. Set output data if provided
      * 5. Set resources if provided
      *
-     * @param array $h_properties Associative array of initial properties to set
-     * @param array $h_inputs Associative array of input data to initialize
-     * @param array $h_resources Associative array of resources to register
-     * @param array $h_outputs Associative array of output data to initialize
+     * @param array<string, mixed> $h_properties Associative array of initial properties to set
+     *        Each key is a property name and value is the property value to set
+     * @param array<string, mixed> $h_inputs Associative array of input data to initialize
+     *        Each key is an input name and value is the input data to set
+     * @param array<string, mixed> $h_resources Associative array of resources to register
+     *        Each key is a resource name and value is the resource configuration
+     * @param array<string, mixed> $h_outputs Associative array of output data to initialize
+     *        Each key is an output name and value is the output data to set
      * @return bool Always returns TRUE on successful initialization
      */
     public function __construct(

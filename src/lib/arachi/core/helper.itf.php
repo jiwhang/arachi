@@ -36,15 +36,19 @@ interface contracts {
 
 
     /**
-     * Get object instance
+     * Create and initialize an object
+     * 
+     * Creates a new object of the specified class and initializes it with the provided parameters.
+     * If inherited properties are specified, it will copy those properties from the current object
+     * to the new object using getter and setter methods.
+     * 
+     * This method is a core utility for object creation throughout the framework,
+     * particularly for resource management and dependency injection.
      *
-     * Creates and returns an instance of the specified class with the given parameters.
-     * Supports inheritance of properties from parent classes.
-     *
-     * @param string $cls Class name to instantiate
-     * @param array $h_params Parameters to pass to the class constructor
-     * @param array $a_inherited_properties Properties to inherit from parent classes
-     * @return object Instance of the specified class
+     * @param string $cls The fully qualified class name to instantiate
+     * @param array<string, mixed> $h_params Parameters to pass to the new object's constructor
+     * @param array<int, string> $a_inherited_properties List of property names to inherit from the current object
+     * @return object The newly created and initialized object
      */
     public function get_object(
         string $cls,

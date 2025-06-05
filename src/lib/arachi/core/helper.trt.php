@@ -18,10 +18,19 @@ use arachi\system\errors\crit;
 trait implementations {
 
     /**
-     * @param string $cls
-     * @param array $h_params
-     * @param array $a_inherited_properties
-     * @return object
+     * Create and initialize an object
+     * 
+     * Creates a new object of the specified class and initializes it with the provided parameters.
+     * If inherited properties are specified, it will copy those properties from the current object
+     * to the new object using getter and setter methods.
+     * 
+     * This method is a core utility for object creation throughout the framework,
+     * particularly for resource management and dependency injection.
+     *
+     * @param string $cls The fully qualified class name to instantiate
+     * @param array<string, mixed> $h_params Parameters to pass to the new object's constructor
+     * @param array<int, string> $a_inherited_properties List of property names to inherit from the current object
+     * @return object The newly created and initialized object
      */
     public function get_object(
         string $cls,
@@ -91,7 +100,7 @@ trait implementations {
         $slug = iconv('utf-8', 'us-ascii//TRANSLIT', $slug);
         $slug = strtolower($slug);
         $slug = preg_replace('~[^-\w]+~', '', $slug);
-        
+
         return $slug;
     }
      */

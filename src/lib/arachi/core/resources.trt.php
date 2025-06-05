@@ -24,10 +24,18 @@ trait implementations {
     protected array $h_arachi_resources = [];
 
     /**
-     * @param string $type
-     * @param string $name
-     * @param string|null $key
-     * @return bool
+     * Check if a resource exists
+     * 
+     * Internal method to check if a resource exists in the resource storage.
+     * Resources are identified by type, name, and optionally key.
+     * 
+     * This method checks the h_arachi_resources property for the existence of
+     * the specified resource and returns TRUE if it exists, FALSE otherwise.
+     *
+     * @param string $type The resource type to check
+     * @param string $name The resource name within the type (defaults to 'default')
+     * @param string|null $key Optional key to check within the resource
+     * @return bool TRUE if the resource exists, FALSE otherwise
      */
     protected function _exists_resource(
         string $type,
@@ -100,13 +108,22 @@ trait implementations {
     }
 
     /**
-     * @param string $type
-     * @param string $name
-     * @param string $provider
-     * @param array $h_params
-     * @param string|null $key
-     * @param string|null $message
-     * @return object
+     * Get a resource object
+     * 
+     * Retrieves a resource object from the specified provider. Resources are organized
+     * by type, name, and optionally key. This method can either return a specific resource
+     * value (when key is provided) or instantiate a new object of the resource class.
+     * 
+     * When instantiating an object, it uses the get_object method and passes any
+     * additional parameters and inherited properties.
+     *
+     * @param string $type The resource type to retrieve
+     * @param string $name The resource name within the type (defaults to 'default')
+     * @param string $provider The provider to get the resource from (defaults to 'resource_provider')
+     * @param array<string, mixed> $h_params Parameters to pass to the resource object constructor
+     * @param string|null $key Optional key to retrieve a specific value from the resource
+     * @param string|null $message Optional error message if the resource doesn't exist
+     * @return object The resource object or a specific resource value
      */
     public function get_resource_object(
         string $type,
@@ -197,10 +214,18 @@ trait implementations {
     }
     */
     /**
-     * @param string|null $resource
-     * @param mixed|null $value
-     * @param array $h_resources
-     * @return bool|errors
+     * Set resource data
+     * 
+     * Sets resource data in the resource storage. Can set a complete resource value,
+     * set a specific named resource, or set multiple resources at once using an associative array.
+     * 
+     * Resources are stored in the h_arachi_resources property and are typically organized
+     * in a hierarchical structure by type, name, and optionally key.
+     *
+     * @param mixed $value The value to set for the resource
+     * @param string|null $resource The name of the resource to set
+     * @param array<string, mixed> $h_resources Associative array of resource names and values to set
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function set_resource(
         mixed $value = NULL,

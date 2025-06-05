@@ -18,6 +18,16 @@ use arachi\system\errors\crit;
 
 trait implementations {
 
+    /**
+     * Validate parameters against rules
+     * 
+     * Wrapper method that calls the static _validate_params method.
+     * Used for validating method parameters against defined rules.
+     *
+     * @param array<string, mixed> $h_params Parameters to validate, typically containing 'h_params' and 'h_args' keys
+     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     protected function _validate_param(
         array $h_params = [],
         array $h_args = []
@@ -27,10 +37,21 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Validate parameters against rules (static version)
+     * 
+     * Core method for parameter validation. Checks if required parameters exist,
+     * validates parameter types, and applies validation rules.
+     * 
+     * This method performs several validation steps:
+     * 1. Checks if h_args and h_params exist and are arrays
+     * 2. Verifies that all parameters in h_params are defined in h_args
+     * 3. Validates parameter definitions using _validate_param_definition
+     * 4. Applies additional rules if h_rules is provided
+     *
+     * @param array<string, mixed> $h_params Parameters to validate, must contain 'h_params' and 'h_args' keys
+     * @param array<string, array<string, mixed>> $h_args Default argument definitions with validation rules
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     static protected function _validate_params(
         array $h_params = [],
         array $h_args = [
@@ -76,10 +97,17 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Validate parameters against complex rules
+     * 
+     * Applies complex validation rules to parameters, such as:
+     * - only_one: Exactly one parameter from a specified set must be provided
+     * - at_least_one: At least one parameter from a specified set must be provided
+     * - all: All parameters from a specified set must be provided
+     *
+     * @param array<string, mixed> $h_params Parameters to validate
+     * @param array<string, array<int, string>> $h_rules Rules to apply to the parameters
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     static protected function _validate_param_rule(
         array $h_params,
         array $h_rules
@@ -110,10 +138,18 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Validate parameters against their definitions
+     * 
+     * Checks parameters against their definitions in h_args. For each parameter:
+     * - If a default value is defined and the parameter is missing or empty, sets it to the default
+     * - Checks if required parameters are present
+     * - Validates parameter values against allowed values list if specified
+     * - Validates parameter types based on naming conventions or explicit type constraints
+     *
+     * @param array<string, mixed> &$h_params Parameters to validate, passed by reference to allow modification
+     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     static protected function _validate_param_definition(
         array &$h_params,
         array $h_args
@@ -155,10 +191,23 @@ trait implementations {
 
 
     /**
-      *
-      *
-      *
-      */
+     * Validate parameter type
+     * 
+     * Checks if a parameter's type matches its expected type based on:
+     * 1. Explicit type constraint in the 'type' field of h_arg
+     * 2. Naming convention prefix (e.g., o_ for objects, a_ for arrays, etc.)
+     * 
+     * Supported prefixes and their corresponding types:
+     * - o_: Object (can also validate against specific class if 'cls' is specified)
+     * - a_/h_: Array (can also check if array is not empty if 'no_empty' is specified)
+     * - ah_/ha_/aa_/hh_: Array of arrays
+     * - ao_/ho_: Array of objects
+     *
+     * @param mixed $m_param The parameter value to validate
+     * @param string $arg The parameter name (used for prefix-based type checking)
+     * @param array<string, mixed> $h_arg Argument definition with validation rules
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     static protected function _validate_param_type(
         $m_param,
         string $arg,
