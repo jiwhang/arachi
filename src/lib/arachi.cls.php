@@ -5,7 +5,7 @@ use arachi\core\helper;
 use arachi\core\input;
 use arachi\core\meta;
 use arachi\core\output;
-use arachi\core\params;
+//use arachi\core\params;
 use arachi\core\properties;
 use arachi\core\reflection;
 use arachi\core\resources;
@@ -48,7 +48,7 @@ use arachi\system\errors\crit;
  */
 abstract class arachi
     implements
-        params\contracts,
+        //params\contracts,
         reflection\contracts,
         helper\contracts,
         properties\contracts,
@@ -57,7 +57,7 @@ abstract class arachi
         output\contracts,
         resources\contracts {
 
-    use params\implementations;
+    //use params\implementations;
     use reflection\implementations;
     use helper\implementations;
     use properties\implementations;

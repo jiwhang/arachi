@@ -18,9 +18,16 @@ use arachi\system\summaries\summary;
 
 trait implementations {
 
+    /**
+     * Validate template configuration
+     *
+     * Checks if the required template configuration parameters are defined.
+     * Verifies that TPL_theme and TPL_base_path are set in the input.
+     *
+     * @return bool|crit TRUE if validation passes, error object if validation fails
+     */
     public function WWW_validate_tpl() {
-
-        $h_tpl = $this->get_input(['input' => 'h_tpl']);
+        $h_tpl = $this->get_input(input: 'h_tpl');
         if(empty($h_tpl['TPL_theme'])) {
             return new crit(message: "'TPL_theme' is not defined in 'input'.");
         }
@@ -32,40 +39,49 @@ trait implementations {
         return TRUE;
     }
 
+    /**
+     * Translate template configuration
+     *
+     * Converts the template configuration from input format to output format.
+     * Maps TPL_base_path to base_path and TPL_theme to theme in the output.
+     *
+     * @return bool TRUE on successful translation
+     */
     public function WWW_translate_tpl() {
-
-        $h_tpl = $this->get_input(['input' => 'h_tpl']);
+        $h_tpl = $this->get_input(input: 'h_tpl');
 
         $this->merge_output(
-            [
-                'output' => 'h_tpl',
-                'value' => [
-                    'base_path' => $h_tpl['TPL_base_path'],
-                    'theme' => $h_tpl['TPL_theme'],
-                ],
+            output: 'h_tpl',
+            value: [
+                'base_path' => $h_tpl['TPL_base_path'],
+                'theme' => $h_tpl['TPL_theme'],
             ]
         );
 
         return TRUE;
     }
 
+    /**
+     * Get template files
+     *
+     * Locates template files based on the specified type, name, and operation.
+     * Searches for template files in the template path hierarchy and returns
+     * an array of found template files.
+     *
+     * @param string $type Template type to search for
+     * @param string|null $name Optional template name
+     * @param string|null $op Optional operation name
+     * @return array Array of found template file paths
+     */
     public function WWW_get_tpl_files(
-        array $h_params = [],
-        array $h_args = [
-            'type' => [
-                'required' => TRUE,
-            ],
-            'name' => [],
-            'op' => []
-        ]
+        string $type,
+        ?string $name = NULL,
+        ?string $op = NULL
     ) {
+        $h_tpl = $this->get_output(output: 'h_tpl');
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $h_tpl = $this->get_output(['output' => 'h_tpl']);
-        
         $a_tpl_task_paths = [];
-        if(!empty($tpl_task_path = $this->get_meta(['meta' => 'tpl']))) {
+        if(!empty($tpl_task_path = $this->get_meta(meta: 'tpl'))) {
             $a_tpl_task_paths = explode('/', $tpl_task_path);
         }
         array_unshift($a_tpl_task_paths, NULL);
@@ -79,9 +95,9 @@ trait implementations {
             }
             $file_name = NULL;
             foreach([NULL, '.pp', '.ap', '.rap'] as $attribute) {
-           
+
                 //region.tpl.php
-                $file_name = "{$h_params['type']}$attribute.tpl.php";
+                $file_name = "{$type}$attribute.tpl.php";
                 $tpl_file = "{$h_tpl['base_path']}/$task_path$file_name";
                 if(is_readable($tpl_file)) {
                     $a_tpl_files[] = $tpl_file;
@@ -89,8 +105,8 @@ trait implementations {
                 }
 
                 //region-footer.tpl.php
-                if(!empty($h_params['name'])) {
-                    $file_name = "{$h_params['type']}-{$h_params['name']}$attribute.tpl.php";
+                if(!empty($name)) {
+                    $file_name = "{$type}-{$name}$attribute.tpl.php";
                     $tpl_file = "{$h_tpl['base_path']}/$task_path$file_name";
                     if(is_readable($tpl_file)) {
                         $a_tpl_files[] = $tpl_file;
@@ -99,8 +115,8 @@ trait implementations {
                 }
 
                 //region-list.tpl.php
-                if(!empty($h_params['op'])) { 
-                    $file_name = "{$h_params['type']}-{$h_params['op']}$attribute.tpl.php";
+                if(!empty($op)) { 
+                    $file_name = "{$type}-{$op}$attribute.tpl.php";
                     $tpl_file = "{$h_tpl['base_path']}/$task_path$file_name";
                     if(is_readable($tpl_file)) {
                         $a_tpl_files[] = $tpl_file;
@@ -109,9 +125,9 @@ trait implementations {
                 }
 
                 //region-footer-list.tpl.php
-                if(!empty($h_params['op']) and !empty($h_params['name'])) { 
-                    $file_name = "{$h_params['type']}-{$h_params['name']}-{$h_params['op']}$attribute.tpl.php";
-                    $file_name_ap = "{$h_params['type']}-{$h_params['name']}-{$h_params['op']}.ap.tpl.php";
+                if(!empty($op) and !empty($name)) { 
+                    $file_name = "{$type}-{$name}-{$op}$attribute.tpl.php";
+                    $file_name_ap = "{$type}-{$name}-{$op}.ap.tpl.php";
                     $tpl_file = "{$h_tpl['base_path']}/$task_path$file_name";
                     if(is_readable($tpl_file)) {
                         $a_tpl_files[] = $tpl_file;
@@ -130,68 +146,44 @@ trait implementations {
         return $a_tpl_files;
     }
 
+    /**
+     * Get template content
+     *
+     * Processes template files and generates content by including the template files.
+     * Handles prepend, append, and replace operations based on template file naming.
+     * Makes template variables available to the included template files.
+     *
+     * @param string $op Current operation name
+     * @param string $activity Current activity name
+     * @param array $a_tpl_files Array of template files to process
+     * @param array $h_tpls Template configuration
+     * @param array $h_meta Metadata for templates
+     * @param array $h_data Data to make available to templates
+     * @param array $h_form Form data to make available to templates
+     * @param array $h_auth Authentication data to make available to templates
+     * @param array $h_output Output data to make available to templates
+     * @param array $h_input Input data to make available to templates
+     * @param array $ah_validations Validation messages to make available to templates
+     * @return string Generated template content
+     */
     public function WWW_get_tpl_content(
-        array $h_params = [],
-        array $h_args = [
-            'op' => [
-                'required' => TRUE,
-            ],
-            'activity' => [
-                'required' => TRUE,
-            ],
-            'a_tpl_files' => [
-                'required' => TRUE,
-            ],
-            'h_tpls' => [
-                'required' => TRUE,
-            ],
-            'h_meta' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_data' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_form' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_auth' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_output' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_input' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'ah_validations' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-        ]
+        string $op,
+        string $activity,
+        array $a_tpl_files,
+        array $h_tpls,
+        array $h_meta = [],
+        array $h_data = [],
+        array $h_form = [],
+        array $h_auth = [],
+        array $h_output = [],
+        array $h_input = [],
+        array $ah_validations = []
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         $content = NULL;
-        $op = $h_params['op'];
-        $activity = $h_params['activity'];
-        $h_tpls = $h_params['h_tpls'];
-        $h_meta = $h_params['h_meta'];
-        $h_data = $h_params['h_data'];
-        $h_form = $h_params['h_form'];
-        $h_auth = $h_params['h_auth'];
-        $h_output = $h_params['h_output'];
-        $h_input = $h_params['h_input'];
-        $ah_validations = $h_params['ah_validations'];
 
         //$h_query_strings = $this->WWW_get_query_string();//(['output' => 'h_query_strings']);
         $a_included_tpl_files = [];
-        foreach($h_params['a_tpl_files'] as $tpl_file) {
+        foreach($a_tpl_files as $tpl_file) {
             ob_start();
             if(include_once($tpl_file)) {
                 $a_included_tpl_files[] = $tpl_file;

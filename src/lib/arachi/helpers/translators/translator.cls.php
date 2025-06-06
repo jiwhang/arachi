@@ -23,25 +23,21 @@ class translator
     extends translators {
 
     /**
-      *
-      *
-      *
-      */
+     * Translate command-line arguments to parameter array
+     *
+     * Converts command-line arguments in the format --key=value to an associative array.
+     * Removes the first argument (typically the script name) and processes the remaining
+     * arguments by extracting key-value pairs.
+     *
+     * @param array $a_args Array of command-line arguments
+     * @return array Associative array of parsed command-line arguments
+     */
     protected function _translate_from_argv_to_params(
-        array $h_params = [],
-        array $h_args = [
-            'a_args' => [
-                'required' => TRUE,
-            ],
-        ]
+        array $a_args
     ) {
-
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        array_shift($h_params['a_args']);
+        array_shift($a_args);
         $h_args = [];
-        foreach($h_params['a_args'] as $arg) {
+        foreach($a_args as $arg) {
             $a_args = explode('=', preg_replace('/^--/', '', $arg));
             if(isset($a_args[1])) {
                 $h_args[$a_args[0]] = $a_args[1];
@@ -52,33 +48,28 @@ class translator
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Convert array of objects to multi-line string
+     *
+     * Extracts a specified field from each object in an array and combines them
+     * into a multi-line string with each value on a separate line. Optionally sorts
+     * the lines using natural case-insensitive sorting.
+     *
+     * @param array $ao_objs Array of objects to extract fields from
+     * @param string $field Field name to extract from each object
+     * @param bool $b_sort Whether to sort the resulting lines
+     * @return string Multi-line string with each field value on a separate line
+     */
     protected function _translate_from_objects_to_multi_lines(
-        array $h_params = [],
-        array $h_args = [
-            'ao_objs' => [
-                'required' => TRUE,
-            ],
-            'field' => [
-                'required' => TRUE, 
-            ],
-            'b_sort' => [
-                'required' => TRUE,
-                'default' => FALSE,
-            ],
-        ]
+        array $ao_objs,
+        string $field,
+        bool $b_sort = FALSE
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        foreach($h_params['ao_objs'] as $o_obj) {
-            $a_lines[] =  $o_obj->get_field(['field' => $h_params['field']]);
+        $a_lines = [];
+        foreach($ao_objs as $o_obj) {
+            $a_lines[] = $o_obj->get_field(field: $field);
         }
 
-        if($h_params['b_sort']) {
+        if($b_sort) {
             natcasesort($a_lines);
         }
 
@@ -88,57 +79,45 @@ class translator
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Count occurrences of a separator in a string
+     *
+     * Counts the number of times a specified separator appears in a string,
+     * which can be used to determine the number of rows or elements.
+     * Optionally returns the count as a key in an associative array.
+     *
+     * @param string $string The input string to analyze
+     * @param string $seperator The separator string to count
+     * @param string|null $return_as Optional key name to use in the return array
+     * @return int|array Count of separators or associative array with the count
+     */
     protected function _translate_from_string_to_number_of_rows(
-        array $h_params = [],
-        array $h_args = [
-            'string' => [
-                'required' => TRUE,
-            ],
-            'seperator' => [
-                'required' => TRUE,
-            ],
-            'return_as' => [
-                'required' => TRUE,
-                'default' => NULL,
-            ],
-        ]
+        string $string,
+        string $seperator,
+        ?string $return_as = NULL
     ) {
+        $n_rows = substr_count($string, $seperator);
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
-        $n_rows = substr_count($h_params['string'], $h_params['seperator']);
-
-        return $h_params['return_as'] ? [$h_params['return_as'] => $n_rows] : $n_rows;
+        return $return_as ? [$return_as => $n_rows] : $n_rows;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Split a string into multiple lines
+     *
+     * Splits a string into an array of lines using the specified separator,
+     * cleans and trims each line, and optionally sorts the lines.
+     * Returns the lines as a multi-line string.
+     *
+     * @param string $string The input string to split
+     * @param string $seperator The separator pattern to split on
+     * @param bool $b_sort Whether to sort the resulting lines
+     * @return string Multi-line string with each part on a separate line
+     */
     protected function _translate_from_string_to_multi_lines(
-        array $h_params = [],
-        array $h_args = [
-            'string' => [
-                'required' => TRUE,
-            ],
-            'seperator' => [
-                'required' => TRUE,
-            ],
-            'b_sort' => [
-                'required' => TRUE,
-                'default' => FALSE,
-            ],
-        ]
+        string $string,
+        string $seperator,
+        bool $b_sort = FALSE
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $a_lines = preg_split($h_params['seperator'], $h_params['string']);
+        $a_lines = preg_split($seperator, $string);
         $a_lines_cleaned = [];
         foreach($a_lines as $line) {
             $line = str_replace(["\r", "\t"], ['', '', ''], trim($line));
@@ -148,7 +127,7 @@ class translator
             $a_lines_cleaned[] = $line;
         }
         $a_lines_cleaned = array_unique($a_lines_cleaned);
-        if($h_params['b_sort']) {
+        if($b_sort) {
             natcasesort($a_lines_cleaned);
         }
 
@@ -157,25 +136,24 @@ class translator
         return $multi_lines;
     }
 
+    /**
+     * Split a string into an array
+     *
+     * Splits a string into an array of elements using the specified separator,
+     * cleans and trims each element, removes empty elements, and ensures uniqueness.
+     * Optionally sorts the resulting array using natural case-insensitive sorting.
+     *
+     * @param string $string The input string to split
+     * @param string $seperator The separator pattern to split on
+     * @param bool $b_sort Whether to sort the resulting array
+     * @return array Array of unique, non-empty elements from the split string
+     */
     protected function _translate_from_string_to_array(
-        array $h_params = [],
-        array $h_args = [
-            'string' => [
-                'required' => TRUE,
-            ],
-            'seperator' => [
-                'required' => TRUE,
-            ],
-            'b_sort' => [
-                'required' => TRUE,
-                'default' => FALSE,
-            ],
-        ]
+        string $string,
+        string $seperator,
+        bool $b_sort = FALSE
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $a_lines = preg_split($h_params['seperator'], $h_params['string']);
+        $a_lines = preg_split($seperator, $string);
         $a_lines_cleaned = [];
         foreach($a_lines as $line) {
             $line = str_replace(["\r", "\t"], ['', '', ''], trim($line));
@@ -185,33 +163,29 @@ class translator
             $a_lines_cleaned[] = $line;
         }
         $a_lines_cleaned = array_unique($a_lines_cleaned);
-        if($h_params['b_sort']) {
+        if($b_sort) {
             natcasesort($a_lines_cleaned);
         }
 
         return $a_lines_cleaned;
     }
     /**
-      *
-      *
-      *
-      */
+     * Format JSON string for readability
+     *
+     * Converts a compact JSON string into a formatted, human-readable JSON string
+     * with proper indentation and line breaks. Validates that the input is valid JSON
+     * and returns an error if the JSON is invalid or not an array/object.
+     *
+     * @param string $json The JSON string to format
+     * @return string|crit Formatted JSON string or error if JSON is invalid
+     */
     protected function _translate_from_json_to_pretty_json(
-        array $h_params = [],
-        array $h_args = [
-            'json' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $json
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         if(
-            !is_array($h_field = json_decode($h_params['json'], TRUE)) or
+            !is_array($h_field = json_decode($json, TRUE)) or
             !(json_last_error() == JSON_ERROR_NONE)
         ) {
-
             return new crit(message: 'Cannot translate JSON to pretty JSON.');
         }
 
@@ -219,97 +193,80 @@ class translator
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Extract a field value from an object as a string
+     *
+     * Retrieves a specified field value from an object using the object's
+     * get_field method and returns it as a string.
+     *
+     * @param object $o_obj The object to extract the field from
+     * @param string $field The name of the field to extract
+     * @return string The field value as a string
+     */
     protected function _translate_from_object_to_string(
-        array $h_params = [],
-        array $h_args = [
-            'o_obj' => [
-                'required' => TRUE,
-            ],
-            'field' => [
-                'required' => TRUE,
-            ],
-        ]
+        object $o_obj,
+        string $field
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $string = $h_params['o_obj']->get_field(['field' => $h_params['field']]);
+        $string = $o_obj->get_field(field: $field);
 
         return $string;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Extract field values from multiple objects into an array
+     *
+     * Retrieves a specified field value from each object in an array of objects
+     * using each object's get_field method and returns the values as an array.
+     *
+     * @param array $ao_objs Array of objects to extract fields from
+     * @param string $field The name of the field to extract from each object
+     * @return array Array of field values extracted from the objects
+     */
     protected function _translate_from_objects_to_array(
-        array $h_params = [],
-        array $h_args = [
-            'ao_objs' => [
-                'required' => TRUE,
-            ],
-            'field' => [
-                'required' => TRUE,
-            ],
-        ]
+        array $ao_objs,
+        string $field
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         $a_array = [];
 
         //Loop through each objects
-        foreach($h_params['ao_objs'] as $o_obj) {
-            $a_array[] =  $o_obj->get_field(['field' => $h_params['field']]);
+        foreach($ao_objs as $o_obj) {
+            $a_array[] = $o_obj->get_field(field: $field);
         }
 
         return $a_array;
     }
 
-    
+
 
     /**
-      *
-      *
-      *
-      */
+     * Convert resource data to an associative list
+     *
+     * Fetches data from a specified resource and converts it into an associative array
+     * (key-value pairs) using specified fields as keys and values. Useful for creating
+     * dropdown lists or option arrays from resource data.
+     *
+     * @param string $resource The resource type to fetch data from
+     * @param string $key The field to use as the array keys
+     * @param string $value The field to use as the array values
+     * @return array|crit Associative array of key-value pairs or error if fetch fails
+     */
     protected function _translate_from_resource_to_list(
-        array $h_params = [],
-        array $h_args = [
-            'resource' => [
-                'required' => TRUE,
-            ],
-            'key' => [
-                'required' => TRUE,
-            ],
-            'value' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $resource,
+        string $key,
+        string $value
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         $h_list = [];
 
-        $o_resource = $this->get_resource_object(type: $h_params['resource']);
+        $o_resource = $this->get_resource_object(type: $resource);
         if(system::is_error($ah_result = $o_resource->fetch(
-            [
-                'map_to' => 'others',
-                'want' => 'hash',
-            ]
+            map_to: 'others',
+            want: 'hash'
         ))) {
-
             return new crit(message: 'Cannot translate resource to list.');
         }
 
         //Loop through each objects
         foreach($ah_result as $h_result) {
-            $h_list[$h_result[$h_params['key']]] = $h_result[$h_params['value']];
+            $h_list[$h_result[$key]] = $h_result[$value];
         }
 
         return $h_list;
@@ -347,7 +304,7 @@ class translator
 
         $a_lines = preg_split($h_params['seperator'], $h_params['multi_lines']);
         $o_resource= $this->get_resource_object(['type' => $h_params['resource']]);
-        
+
         //Fetch $ao_resources using resource_key
         if(
             \arachi\system::system_is_error($ao_resources = $o_resource->fetch(
@@ -412,7 +369,7 @@ class translator
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
         //Instantiate $o_resource. 
         $o_resource= $this->get_resource_object(['type' => $h_params['resource']]);
-        
+
         //Fetch $ao_resources using resource_key
         if(
             \arachi\system::system_is_error($ao_resources = $o_resource->fetch(
@@ -433,98 +390,83 @@ class translator
     */
 
     /**
-      *
-      *
-      *
-      */
+     * Convert a date/time from one timezone to another
+     *
+     * Converts a date/time string from a source timezone to a local timezone.
+     * Handles the timezone conversion by temporarily changing the default timezone
+     * settings to perform the conversion.
+     *
+     * @param string $date_time The date/time string to convert
+     * @param string $timezone The source timezone
+     * @param string $local_timezone The target local timezone
+     * @return string|crit Converted date/time string in local timezone format or error if parsing fails
+     */
     protected function _translate_from_date_time_to_local_date_time(
-        array $h_params = [],
-        array $h_args = [
-            'date_time' => [
-                'required' => TRUE,
-            ],
-            'timezone' => [
-                'required' => TRUE,
-            ],
-            'local_timezone' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $date_time,
+        string $timezone,
+        string $local_timezone
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
-        if(empty($time = strtotime($h_params['date_time']))) {
-            return new crit(message: "Cannot parse string '{$h_params['date_time']}' to time.");
+        if(empty($time = strtotime($date_time))) {
+            return new crit(message: "Cannot parse string '{$date_time}' to time.");
         }
 
         //Convert local date time to timestamp.
-        date_default_timezone_set($h_params['local_timezone']);
+        date_default_timezone_set($local_timezone);
         //-4 hours
         $local_date_time = date('Y-m-d H:i:s', $time);
-        date_default_timezone_set($h_params['timezone']);
-        
+        date_default_timezone_set($timezone);
+
         return $local_date_time;
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Convert a date/time from local timezone to another timezone
+     *
+     * Converts a date/time string from a local timezone to a specified target timezone.
+     * Handles the timezone conversion by temporarily changing the default timezone
+     * settings to perform the conversion.
+     *
+     * @param string $local_date_time The local date/time string to convert
+     * @param string $timezone The target timezone
+     * @param string $local_timezone The source local timezone
+     * @return string|error Converted date/time string in target timezone format or error if parsing fails
+     */
     protected function _translate_from_local_date_time_to_date_time(
-        array $h_params = [],
-        array $h_args = [
-            'local_date_time' => [
-                'required' => TRUE,
-            ],
-            'timezone' => [
-                'required' => TRUE,
-            ],
-            'local_timezone' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $local_date_time,
+        string $timezone,
+        string $local_timezone
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-        
         //Convert local date time to timestamp.
         //+4 hours
-        date_default_timezone_set($h_params['local_timezone']);
-        if(empty($time = strtotime($h_params['local_date_time']))) {
-            return new error(message: "Cannot parse string '{$h_params['local_date_time']}' to time.");
+        date_default_timezone_set($local_timezone);
+        if(empty($time = strtotime($local_date_time))) {
+            return new error(message: "Cannot parse string '{$local_date_time}' to time.");
         }
-        date_default_timezone_set($h_params['timezone']);
+        date_default_timezone_set($timezone);
         $date_time = date('Y-m-d H:i:s', $time);
-        
+
         return $date_time;
     }
-    
+
     /**
-      *
-      *
-      *
-      */
+     * Main translation method that routes to specific translators
+     *
+     * Public interface method that dynamically calls the appropriate translation method
+     * based on the 'from' and 'to' parameters. Constructs a method name in the format
+     * _translate_from_{from}_to_{to} and calls that method with the provided parameters.
+     *
+     * @param string $from Source format/type for translation
+     * @param string $to Target format/type for translation
+     * @param array $h_params Parameters to pass to the specific translator method
+     * @return mixed Result of the specific translator method that was called
+     */
     public function translate(
-        array $h_params = [],
-        array $h_args = [
-            'from' => [
-                'required' => TRUE,
-            ],
-            'to' => [
-                'required' => TRUE, 
-            ],
-            'h_params' => [
-                'default' => [],
-            ],
-        ]
+        string $from,
+        string $to,
+        array $h_params = []
     ) {
+        $callback = "_translate_from_{$from}_to_{$to}";
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $callback = "_translate_from_{$h_params['from']}_to_{$h_params['to']}";
-        
-        return $this->$callback($h_params['h_params']);
+        return $this->$callback(...$h_params);
     }
 }

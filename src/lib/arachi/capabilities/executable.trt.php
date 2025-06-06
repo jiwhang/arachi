@@ -303,25 +303,16 @@ trait implementations {
      * Determines if a specific execution phase completed successfully.
      * Checks the phase status in the output data to make this determination.
      *
-     * @param array<string, mixed> $h_params Parameters containing the phase name to check
-     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @param string $phase The name of the phase to check
      * @return bool TRUE if the phase was successful, FALSE otherwise
      */
     protected function _is_phase_success(
-        array $h_params = [],
-        array $h_args = [
-            'phase' => [
-                'required' => TRUE,
-            ],
-        ]
+        string $phase
     ): bool {
-
-        $this->validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         $h_phases = $this->get_output(output: 'h_phases');
 
         //Phase failed.
-        if(isset($h_phases[$h_params['phase']]) and $h_phases[$h_params['phase']] === FALSE) {
+        if(isset($h_phases[$phase]) and $h_phases[$phase] === FALSE) {
             return FALSE;
         }
 
@@ -354,28 +345,19 @@ trait implementations {
      * Handles phase callbacks, phase jumping, and error conditions.
      * 
      * This method:
-     * 1. Validates input parameters
-     * 2. Gets the defined phases from the object
-     * 3. Iterates through each phase in order
-     * 4. Calls the appropriate callback for each phase
-     * 5. Handles the result of each phase (success, failure, or jumping to another phase)
+     * 1. Gets the defined phases from the object
+     * 2. Iterates through each phase in order
+     * 3. Calls the appropriate callback for each phase
+     * 4. Handles the result of each phase (success, failure, or jumping to another phase)
      *
-     * @param array<string, mixed> $h_params Parameters for execution, may include starting phase
-     * @param array<string, array<string, mixed>> $h_args Argument validation rules
+     * @param string|null $phase Optional starting phase name
+     * @param array<string, mixed> $h_params Parameters to pass to phase callbacks
      * @return bool|errors TRUE on successful execution, error object on failure
      */
     protected function _run(
-        array $h_params = [],
-        array $h_args = [
-            'phase' => [],
-            'h_params' => [
-                'default' => [],
-            ],
-        ]
+        ?string $phase = NULL,
+        array $h_params = []
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         $hh_phases = $this->get_property(property: 'h_phases');
         $this->get_property();
         if(empty($hh_phases)) {
@@ -383,16 +365,15 @@ trait implementations {
         }
 
         $b_phase_found = FALSE;
-        $h_params = $h_params['h_params'];
-        foreach($hh_phases as $phase => $h_phase) {
+        foreach($hh_phases as $current_phase => $h_phase) {
 
             //If phases specified, we need to start from the specified phase.
-            if(!empty($h_params['phase']) and $h_params['phase'] == $phase) {
+            if(!empty($phase) and $phase == $current_phase) {
                 $b_phase_found = TRUE;
             }
 
             //The specified phase not found yet, move on to the next phase.
-            if(!empty($h_params['phase']) and !$b_phase_found) {
+            if(!empty($phase) and !$b_phase_found) {
                 continue;
             }
 
@@ -403,16 +384,16 @@ trait implementations {
 
             //if this phase is not callable, fire CRIT.
             if(!method_exists($this, $h_phase['callback']) or !is_callable([$this, $h_phase['callback']])) {
-                return new crit(message: "Failed to run the phase: $phase. The callback: {$h_phase['callback']} is not callable.");
+                return new crit(message: "Failed to run the phase: $current_phase. The callback: {$h_phase['callback']} is not callable.");
             }
 
-            new summary(o_obj: $this, message: "Phase started: '$phase'");
+            new summary(o_obj: $this, message: "Phase started: '$current_phase'");
 
-            //Call the callback for the pahse.
+            //Call the callback for the phase.
             $m_return = $this->call_callback(callback: $h_phase['callback'], h_params: $h_params);
             //$m_return = $this->{$h_phase['callback']}();
 
-            new summary(o_obj: $this, message: "Phase ended: '$phase'");
+            new summary(o_obj: $this, message: "Phase ended: '$current_phase'");
 
             //This phase failed to run, return.
             if(system::is_error($m_return) or $m_return === FALSE) {
@@ -433,7 +414,7 @@ trait implementations {
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
                 new summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
 
-                return $this->_run(['phase' => $m_return]);
+                return $this->_run(phase: $m_return);
             }
 
             if(
@@ -444,13 +425,13 @@ trait implementations {
 
                 $h_params = $m_return['h_params'] ?? [];
 
-                new summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
+                new summary(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
 
-                return $this->_run(['phase' => $m_return, 'h_params' => $h_params]);
+                return $this->_run(phase: $m_return['phase'], h_params: $h_params);
             }
 
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
-                return $this->_run(['phase' => $m_return]);
+                return $this->_run(phase: $m_return);
             }
 
             //Successfully ran the phase, move on to the next phase.

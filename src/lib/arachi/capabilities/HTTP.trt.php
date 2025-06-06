@@ -312,72 +312,59 @@ trait implementations {
      * Can check if parameters are required, of a specific type, and within size constraints.
      * Returns TRUE if validation passes, or an array of error messages if validation fails.
      *
-     * @param array<string, mixed> $h_params Parameters to validate, including method, query_string, required, type, size_min, size_max
-     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
-     * @param array<string, array<int, string>> $h_rules Additional validation rules
+     * @param string $method HTTP method ('get' or 'post')
+     * @param string $query_string Name of the query string parameter to validate
+     * @param bool $required Whether the parameter is required
+     * @param string|null $type Expected type of the parameter ('string', 'number', 'array')
+     * @param int|null $size_min Minimum size constraint for the parameter
+     * @param int|null $size_max Maximum size constraint for the parameter
      * @return bool|array<int, array<string, string>> TRUE if validation passes, or array of error messages
      */
     protected function _HTTP_validate_query_string(
-        array $h_params = [],
-        array $h_args = [
-            'method' => [
-                'required' => TRUE,
-                'a_values' => ['get', 'post'],
-            ],
-            'query_string' => [
-                'required' => TRUE,
-            ],
-            'required' => [],
-            'type' => [
-                'a_values' => ['string', 'number', 'array'],
-            ],
-            'size_min' => [
-                'type' => 'number',
-            ],
-            'size_max' => [
-                'type' => 'number',
-            ],
-        ],
-        array $h_rules = [
-            'at_least_one' => ['required', 'type', 'size_min', 'size_max'],
-        ]
+        string $method,
+        string $query_string,
+        bool $required = FALSE,
+        ?string $type = NULL,
+        ?int $size_min = NULL,
+        ?int $size_max = NULL
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         $h_HTTP_query_strings = $this->HTTP_get_query_string();
         $ah_messages = [];
+
         //Required?
-        if(!empty($h_params['required'])) {
+        if($required) {
             //The query string does not exist.
             if(!$this->HTTP_query_string_exists(
-                query_string: $h_params['query_string'],
-                method: $h_params['method'],
+                query_string: $query_string,
+                method: $method,
             )) {
                 $ah_messages[] = [
                     'alert' => 'danger',
                     'level' => 'error',
-                    'message' => "The required query string '{$h_params['query_string']}' is missing.",
-                    'query_string' => $h_params['query_string'],
+                    'message' => "The required query string '{$query_string}' is missing.",
+                    'query_string' => $query_string,
                 ];
             }
         }
 
-        if(!empty($h_params['type'])) {
+        if($type !== NULL) {
             if(!(TRUE === ($m_return = $this->_HTTP_validate_query_string_type(
-                    [
-                        'method' => $h_params['method'],
-                        'query_string' => $h_params['query_string'],
-                        'type' => $h_params['type'],
-                    ]
+                    method: $method,
+                    query_string: $query_string,
+                    type: $type
                 )))) {
                 $ah_messages = $ah_messages + $m_return;
             }
         }
 
-        if(isset($h_params['size_min']) or isset($h_params['size_max'])) {
-            unset($h_params['required']);
-            if(!(TRUE === ($m_return = $this->_HTTP_validate_query_string_size($h_params)))) {
+        if($size_min !== NULL || $size_max !== NULL) {
+            if(!(TRUE === ($m_return = $this->_HTTP_validate_query_string_size(
+                    method: $method,
+                    query_string: $query_string,
+                    type: $type ?? 'string',
+                    size_min: $size_min,
+                    size_max: $size_max
+                )))) {
                 $ah_messages = $ah_messages + $m_return;
             }
         }
@@ -392,92 +379,78 @@ trait implementations {
      * Different validation logic is applied based on the parameter type (string, number, array).
      * Returns TRUE if validation passes, or an array of error messages if validation fails.
      *
-     * @param array<string, mixed> $h_params Parameters to validate, including query_string, method, type, size_min, size_max
-     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
-     * @param array<string, array<int, string>> $h_rules Additional validation rules
+     * @param string $query_string Name of the query string parameter to validate
+     * @param string $method HTTP method ('get' or 'post')
+     * @param string $type Type of the parameter ('string', 'number', 'array')
+     * @param int|null $size_min Minimum size constraint for the parameter
+     * @param int|null $size_max Maximum size constraint for the parameter
      * @return bool|array<int, array<string, string>> TRUE if validation passes, or array of error messages
      */
     protected function _HTTP_validate_query_string_size(
-        array $h_params = [],
-        array $h_args = [
-            'query_string' => [
-                'required' => TRUE,
-            ],
-            'method' => [
-                'required' => TRUE,
-                'a_values' => ['get', 'post'],
-            ],
-            'type' => [
-                'required' => TRUE,
-                'a_values' => ['string', 'number', 'array'],
-            ],
-            'size_min' => [
-                'type' => 'number',
-            ],
-            'size_max' => [
-                'type' => 'number',
-            ],
-        ],
-        array $h_rules = [
-            'at_least_one' => ['size_min', 'size_max'],
-        ]
+        string $query_string,
+        string $method,
+        string $type,
+        ?int $size_min = NULL,
+        ?int $size_max = NULL
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
+        // At least one size constraint must be provided
+        if($size_min === NULL && $size_max === NULL) {
+            return TRUE;
+        }
 
         $h_HTTP_query_strings = $this->HTTP_get_query_string();
 
         //The query string does not exist.
         if(!$this->HTTP_query_string_exists(
-            query_string: $h_params['query_string'],
-            method: $h_params['method'],
+            query_string: $query_string,
+            method: $method,
         )) {
             return TRUE;
         }
 
-        $query_string_value = $h_HTTP_query_strings[$h_params['method']][$h_params['query_string']];
+        $query_string_value = $h_HTTP_query_strings[$method][$query_string];
 
         $ah_messages = [];
-        switch($h_params['type']) {
+        switch($type) {
             case 'string':
-                if(isset($h_params['size_max'])) {
-                    if(strlen($query_string_value) > $h_params['size_max']) {
+                if($size_max !== NULL) {
+                    if(strlen($query_string_value) > $size_max) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = '$query_string_value' has more than {$h_params['size_max']} characters."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = '$query_string_value' has more than {$size_max} characters."];
                     }
                 }
-                if(isset($h_params['size_min'])) {
-                    if(strlen($query_string_value) < $h_params['size_min']) {
+                if($size_min !== NULL) {
+                    if(strlen($query_string_value) < $size_min) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = '$query_string_value' has less than {$h_params['size_min']} characters."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = '$query_string_value' has less than {$size_min} characters."];
                     }
                 }
                 break;
             case 'number':
-                if(isset($h_params['size_max'])) {
-                    if($query_string_value > $h_params['size_max']) {
+                if($size_max !== NULL) {
+                    if($query_string_value > $size_max) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = $query_string_value is bigger than {$h_params['size_max']}."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = $query_string_value is bigger than {$size_max}."];
                     }
                 }
-                if(isset($h_params['size_min'])) {
-                    if($query_string_value < $h_params['size_min']) {
+                if($size_min !== NULL) {
+                    if($query_string_value < $size_min) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = $query_string_value is smaller than {$h_params['size_min']}."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = $query_string_value is smaller than {$size_min}."];
                     }
                 }
                 break;
             case 'array':
-                if(isset($h_params['size_max'])) {
-                    if(count($query_string_value) > $h_params['size_max']) {
+                if($size_max !== NULL) {
+                    if(count($query_string_value) > $size_max) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = " . print_r($query_string_value, TRUE) . " has more than than {$h_params['size_max']} elements."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = " . print_r($query_string_value, TRUE) . " has more than than {$size_max} elements."];
                     }
                 }
-                if(isset($h_params['size_min'])) {
-                    if(count($query_string_value) < $h_params['size_min']) {
+                if($size_min !== NULL) {
+                    if(count($query_string_value) < $size_min) {
                         //return FALSE;
-                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$h_params['query_string']}' = " . print_r($query_string_value, TRUE) . " has less than {$h_params['size_min']} elements."];
+                        $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "The query string '{$query_string}' = " . print_r($query_string_value, TRUE) . " has less than {$size_min} elements."];
                     }
                 }
                 break;
@@ -493,44 +466,31 @@ trait implementations {
      * Supported types include string, number, array, and date.
      * Returns TRUE if validation passes, or an array of error messages if validation fails.
      *
-     * @param array<string, mixed> $h_params Parameters to validate, including method, query_string, type
-     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
+     * @param string $method HTTP method ('get' or 'post')
+     * @param string $query_string Name of the query string parameter to validate
+     * @param string $type Expected type of the parameter ('string', 'number', 'array', 'date')
      * @return bool|array<int, array<string, string>>|crit TRUE if validation passes, array of error messages, or critical error
      */
     protected function _HTTP_validate_query_string_type(
-        array $h_params = [],
-        array $h_args = [
-            'method' => [
-                'required' => TRUE,
-                'a_values' => ['get', 'post'],
-            ],
-            'query_string' => [
-                'required' => TRUE,
-            ],
-            'type' => [
-                'required' => TRUE,
-                'a_values' => ['string', 'number', 'array', 'date'],
-            ],
-        ]
+        string $method,
+        string $query_string,
+        string $type
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
         $h_HTTP_query_strings = $this->HTTP_get_query_string();
 
         //The query string does not exist.
         if(!$this->HTTP_query_string_exists(
-            query_string: $h_params['query_string'],
-            method: $h_params['method'],
+            query_string: $query_string,
+            method: $method,
         )) {
             return TRUE;
         }
 
-        return match($h_params['type']) {
-            'string' => (is_string($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a string.", 'query_string' => $h_params['query_string']]],
-            'number' => (is_numeric($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be a number.", 'query_string' => $h_params['query_string']]],
-            'array' => (is_array($h_HTTP_query_strings[$h_params['method']][$h_params['query_string']])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$h_params['query_string']}' must be an array.", 'query_string' => $h_params['query_string']]],
-            default => new crit(message: "Cannot validate type of the query string '{$h_params['query_string']}', type '{$h_params['type']}' is unknown."),
+        return match($type) {
+            'string' => (is_string($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a string.", 'query_string' => $query_string]],
+            'number' => (is_numeric($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a number.", 'query_string' => $query_string]],
+            'array' => (is_array($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be an array.", 'query_string' => $query_string]],
+            default => new crit(message: "Cannot validate type of the query string '{$query_string}', type '{$type}' is unknown."),
         };
 
     }

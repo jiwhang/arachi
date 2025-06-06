@@ -61,39 +61,37 @@ trait implementations {
     }
 
     /**
-      *
-      *
-      *
-      */
+     * Get a resource from internal storage
+     * 
+     * Internal method to retrieve a resource from the h_arachi_resources property.
+     * Resources are identified by type, name, and optionally key.
+     * 
+     * This method can either return a specific resource value (when key is provided)
+     * or prepare to instantiate a new object of the resource class.
+     *
+     * @param string $type The resource type to retrieve
+     * @param string $name The resource name within the type (defaults to 'default')
+     * @param string|null $key Optional key to retrieve a specific value from the resource
+     * @param string|null $message Optional error message if the resource doesn't exist
+     * @return mixed The resource value, object, or an error object
+     */
     protected function _get_resource(
-        array $h_params = [],
-        array $h_args = [
-            'type' => [
-                'required' => TRUE,
-            ],
-            'name' => [
-                'required' => TRUE,
-                'default' => 'default'
-            ],
-            'key' => [],
-            'message' => [],
-        ]
+        string $type,
+        string $name = 'default',
+        ?string $key = NULL,
+        ?string $message = NULL
     ) {
+        $h_resource = $this->get_property(property: 'h_arachi_resources', key: $type);
 
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-
-        $h_resource = $this->get_property(property: 'h_arachi_resources', key: $h_params['type']);
-
-        if(empty($h_resource = $h_resource[$h_params['name']])) {
-            return new crit(message: "Resource type / name: {$h_params['type']} /  {$h_params['name']} is not defined by the class: " . get_class($this));
+        if(empty($h_resource = $h_resource[$name])) {
+            return new crit(message: "Resource type / name: $type / $name is not defined by the class: " . get_class($this));
         }
 
-        if(!empty($h_params['key'])) {
-            if(!array_key_exists($h_params['key'], $h_resource)) {
-               return  new crit(message: "Resource key: {$h_params['key']} is not defined by the class: " . get_class($this));
+        if(!empty($key)) {
+            if(!array_key_exists($key, $h_resource)) {
+               return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($this));
             }
-            return $h_resource[$h_params['key']];
+            return $h_resource[$key];
         }
 
         if(empty($h_resource['cls'])) {

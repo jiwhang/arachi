@@ -58,7 +58,7 @@ trait implementations {
             if(!is_callable([$o_obj, $get_method])) {
                 return new crit(message: get_class($o_obj) . "->$get_method() is not calllable.");
             }
-            $o_obj->$set_method(['value' => $this->$get_method()]);
+            $o_obj->$set_method(value: $this->$get_method());
         }
 
         return $o_obj;

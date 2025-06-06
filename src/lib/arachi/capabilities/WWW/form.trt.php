@@ -17,31 +17,25 @@ use arachi\system\errors\crit;
 
 trait implementations {
 
+    /**
+     * Construct a web form with elements
+     *
+     * Builds a form structure by mapping form elements to fields and query strings.
+     * Applies callbacks to elements and handles validation.
+     *
+     * @param array $h_form Form configuration array with elements
+     * @param array $h_fields_meta Metadata for fields including default values
+     * @param array $h_query_strings Query string parameters to use for form values
+     * @param array $ah_validations Validation rules for form elements
+     * @return array|crit Constructed form array or critical error
+     */
     protected function WWW_construct_form(
-        array $h_params = [],
-        array $h_args = [
-            'h_form' => [
-                'required' => TRUE,
-            ],
-            'h_fields_meta' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'h_query_strings' => [
-                'required' => TRUE,
-                'default' => [],
-            ],
-            'ah_validations' => [
-                'required' => TRUE,
-                'default' => [],
-            ]
-        ]
+        array $h_form,
+        array $h_fields_meta = [],
+        array $h_query_strings = [],
+        array $ah_validations = []
     ) {
-
-        $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
-
-        $h_form = $h_params['h_form'];
-        foreach($h_params['h_form']['h_elements'] as $element => $h_element) {
+        foreach($h_form['h_elements'] as $element => $h_element) {
 
             $field_associated = FALSE;   
             $query_string_associated = FALSE;   
@@ -50,7 +44,7 @@ trait implementations {
             if(!empty($h_element['field'])) {
                 $field_associated = $h_element['field'];   
             }
-           
+
             if(!empty($h_element['query_string'])) {
                 $query_string_associated = $h_element['query_string'];   
             }
@@ -58,34 +52,32 @@ trait implementations {
             //Set the element's value to the field's value.
             if($field_associated) {
                 if( 
-                    !array_key_exists($field_associated, $h_params['h_fields_meta']) or
-                    !array_key_exists('value', $h_params['h_fields_meta'][$field_associated])
+                    !array_key_exists($field_associated, $h_fields_meta) or
+                    !array_key_exists('value', $h_fields_meta[$field_associated])
                 ) {
                     return new crit(message: "Cannot construct form, cannot map '$element' to field, field  '$field_associated' does not exist.");
                 }
-                $h_form['h_elements'][$element]['value'] = $h_params['h_fields_meta'][$field_associated]['value'];
+                $h_form['h_elements'][$element]['value'] = $h_fields_meta[$field_associated]['value'];
             } 
-            
+
             //Set the element's value to the query string's value.
             if($query_string_associated) {
                 if(   
-                    array_key_exists($query_string_associated, $h_params['h_query_strings']) and
-                    array_key_exists('value', $h_params['h_query_strings'][$query_string_associated])
+                    array_key_exists($query_string_associated, $h_query_strings) and
+                    array_key_exists('value', $h_query_strings[$query_string_associated])
                 ) {
-                    $h_form['h_elements'][$element]['value'] = $h_params['h_query_strings'][$query_string_associated]['value'];
+                    $h_form['h_elements'][$element]['value'] = $h_query_strings[$query_string_associated]['value'];
                 }
-            } 
+            }
 
-            if($this->_WWW_stop_processing_item(['h_item' => $h_form['h_elements'][$element]])) {
+            if($this->_WWW_stop_processing_item(h_item: $h_form['h_elements'][$element])) {
                 continue;
             }
 
             //Apply callbacks.
             $h_form['h_elements'][$element] = $this->_WWW_apply_callback(
-                [
-                    'item_key' => $element,
-                    'h_items' => $h_form['h_elements'],
-                ]
+                item_key: $element,
+                h_items: $h_form['h_elements']
             );
         }
 

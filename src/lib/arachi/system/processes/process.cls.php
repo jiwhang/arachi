@@ -19,6 +19,17 @@ use arachi\system\processes;
 class process
     extends processes {
 
+    /**
+     * Initialize a new process
+     *
+     * Creates a new process instance and optionally registers it in the process registry.
+     * If both a type and process object are provided, the process is stored in the
+     * static process registry under the specified type.
+     *
+     * @param string|null $type Process type identifier
+     * @param object|null $o_process Process object to register
+     * @return void
+     */
     function __construct(
         ?string $type = NULL,
         ?object $o_process = NULL,
