@@ -4,6 +4,7 @@ declare(strict_types = 1);
 use arachi\system;
 use arachi\system\handlers\errors\crit as handler_crit;
 use arachi\helpers\dispatchers\apps\dispatcher;
+use arachi\system\exceptions;
 
 if(!defined('ARACHI_STARTING_DIR')) {
     define('ARACHI_STARTING_DIR', dirname(__DIR__, 5));
@@ -28,8 +29,6 @@ if(FALSE === (include_once($local_cfg))) {
 
 new handler_crit(f_handler: $GLOBALS['\arachi\f_error_handler']);
 //arachi\system::register(type: 'handler', level: 'crit');
-
-
 //In case something goes wrong before the app execution, register default error handler to avoid WSOD.
 //new handler(['level' => 'crit', 'f_handler' => $GLOBALS['\arachi\f_error_handler']]);
 
@@ -41,7 +40,18 @@ if(
 ) {
     goto ERROR;
 }
-
+/*
+try {
+    system::is_error($m_return = $o_dispatcher->dispatch();
+} catch(exceptions\error) {
+    goto ERROR;
+}
+try {
+    throw new exceptions\crit(message: 'Hello');
+} catch(exceptions\crit $e) {
+    goto ERROR;
+}
+*/
 exit(0);
 
 //Handles errors can't/won't be handled by the app.

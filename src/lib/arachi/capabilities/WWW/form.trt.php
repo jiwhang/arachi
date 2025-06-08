@@ -23,10 +23,23 @@ trait implementations {
      * Builds a form structure by mapping form elements to fields and query strings.
      * Applies callbacks to elements and handles validation.
      *
-     * @param array $h_form Form configuration array with elements
-     * @param array $h_fields_meta Metadata for fields including default values
-     * @param array $h_query_strings Query string parameters to use for form values
-     * @param array $ah_validations Validation rules for form elements
+     * @param array<string, mixed> $h_form Form configuration array with shape:
+     *                                     ['h_elements' => array<string, array{
+     *                                         field?: string,
+     *                                         query_string?: string,
+     *                                         value?: mixed,
+     *                                         on_empty?: string,
+     *                                         a_callbacks?: array<int, array{
+     *                                             callback: string,
+     *                                             resource?: string,
+     *                                             return_as?: string,
+     *                                             on_empty?: string,
+     *                                             h_params?: array<string, mixed>
+     *                                         }>
+     *                                     }>]
+     * @param array<string, array{value: mixed}> $h_fields_meta Metadata for fields including default values
+     * @param array<string, array{value: mixed}> $h_query_strings Query string parameters to use for form values
+     * @param array<int, array<string, string>> $ah_validations Validation rules for form elements
      * @return array|crit Constructed form array or critical error
      */
     protected function WWW_construct_form(

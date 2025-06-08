@@ -1,6 +1,17 @@
 <?php
 namespace arachi\helpers\dispatchers\apps;
 
+/**
+ * Import statements for the dispatcher class
+ *
+ * These imports bring in the necessary components for the dispatcher's functionality:
+ * - Base classes (apps) for inheritance
+ * - Router component for request mapping
+ * - System utilities for general functionality
+ * - Error classes for structured error handling
+ * - Process management for application registration
+ * - Path constants for configuration loading
+ */
 use arachi\helpers\dispatchers\apps;
 use arachi\helpers\routers\router;
 use arachi\system;
@@ -29,7 +40,43 @@ class dispatcher
     extends apps {
 
     /**
-     * @return errors|bool
+     * Dispatch incoming requests to appropriate application handlers
+     *
+     * This method represents the core of the request/response flow in the Arachi framework:
+     *
+     * REQUEST PROCESSING FLOW:
+     * ======================
+     * 1. CONFIGURATION LOADING:
+     *    - Load routes configuration (routes.cfg.php) defining URL patterns → app mappings
+     *    - Load resources configuration (resources.cfg.php) with service/database settings
+     *    - Configurations are loaded from local directory first, with framework defaults as fallback
+     *
+     * 2. ROUTING:
+     *    - Instantiate the router component to handle URL mapping
+     *    - Match current HTTP request against configured route patterns
+     *    - Determine the appropriate application handler based on the matching route
+     *
+     * 3. APPLICATION EXECUTION:
+     *    - For non-Arachi apps: Include the specified file and execute directly
+     *    - For Arachi apps: Register the application with the process system and execute
+     *
+     * 4. PROCESS REGISTRATION:
+     *    The application is registered as three types of processes:
+     *    - Controller: Handles business logic and request processing
+     *    - Resource Provider: Supplies resources like database connections
+     *    - Input Provider: Handles request data validation and sanitization
+     *
+     * 5. RESPONSE GENERATION:
+     *    - The application's execute() method handles request processing
+     *    - Application generates and sends appropriate HTTP response
+     *
+     * ERROR HANDLING:
+     * ==============
+     * Throughout this flow, errors are handled with structured error objects:
+     * - Critical errors (crit): Fatal errors that prevent further processing
+     * - Standard errors (error): Non-fatal errors that might allow alternate paths
+     * 
+     * @return errors|bool Returns TRUE on successful dispatch, or an error object on failure
      */
     public function dispatch(): errors|bool {
 

@@ -25,6 +25,7 @@ class system {
     static protected bool $b_keep_errors= TRUE;
     static protected bool $b_keep_summaries = TRUE;
     static protected array $ah_errors = [];
+    static protected array $ah_exceptions = [];
     static protected array $ah_summaries = [];
     static protected array $h_handlers = [];
     static protected array $ho_processes = [];
@@ -214,5 +215,13 @@ class system {
     public function get_error() : array {
 
         return self::$ah_errors;
+    }
+
+    /**
+     * @return array
+     */
+    public function get_exception() : array {
+
+        return self::$ah_exceptions;
     }
 }

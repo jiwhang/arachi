@@ -6,6 +6,36 @@
  * It initializes the framework by loading necessary paths and libraries,
  * registering error handlers, and setting up class autoloading.
  *
+ * BOOTSTRAP PROCESS:
+ * =================
+ * 1. PATHS CONFIGURATION: First, we load the paths.cfg.php file which defines
+ *    all directory constants used throughout the framework. This establishes
+ *    the filesystem structure for locating resources, libraries, and applications.
+ *
+ * 2. CORE LIBRARY: Next, we load the core library (arachi.lib.php) which contains
+ *    essential framework functions including error handling, utility functions,
+ *    and the autoloading mechanism for class resolution.
+ *
+ * 3. ERROR HANDLING: We register custom error and shutdown handlers to provide
+ *    consistent, framework-specific error handling. This replaces PHP's default
+ *    error behavior with Arachi's structured error system.
+ *
+ * 4. AUTOLOADING: Finally, we set up the class autoloading system in two parts:
+ *    - Arachi autoloader: Handles framework-specific class loading with namespace mapping
+ *    - Composer autoloader: Handles third-party dependencies (when available)
+ *
+ * EXECUTION FLOW:
+ * ==============
+ * After this bootstrap completes, control typically passes to an application dispatcher
+ * which handles routing the request to the appropriate application handler based on
+ * URL patterns and configured routes in routes.cfg.php.
+ *
+ * ERROR TRACKING:
+ * ==============
+ * Throughout the bootstrap process, any errors encountered are logged to the global
+ * message array: $GLOBALS['\arachi\a_messages']. Critical errors that prevent
+ * framework initialization will cause the configuration to return FALSE.
+ *
  * The configuration process follows this sequence:
  * 1. Load Arachi paths configuration
  * 2. Load Arachi core library

@@ -43,7 +43,6 @@ class router
     public function route(
         array $h_routes,
     ):errors|string|array|apps|tasks {
-
         $path = NULL;
         // Iterate through each route configuration
         foreach($h_routes as $route => $h_route) {
