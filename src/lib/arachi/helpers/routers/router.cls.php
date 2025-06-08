@@ -2,88 +2,131 @@
 namespace arachi\helpers\routers;
 
 /**
- * Router implementation class for Arachi framework
+ * HTTP Router Implementation
  *
- * Concrete implementation of the router component in the Arachi framework.
- * Extends the abstract routers class to provide specific routing functionality.
- * Used for mapping HTTP requests to appropriate application handlers.
+ * This class handles HTTP request routing by matching incoming requests against
+ * defined route patterns and dispatching them to appropriate handlers. It extends
+ * the base routers class and implements specific HTTP routing functionality.
  *
- * @package Arachi
- * @subpackage Helpers.Routers
+ * Key features:
+ * - Extracts different components from HTTP requests (host, path, query, full URL)
+ * - Matches request paths against regular expression patterns
+ * - Routes requests to appropriate handler objects or returns target information
+ * - Supports both object instantiation and direct value returns based on configuration
+ *
+ * @package arachi\helpers
+ * @subpackage routers
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @copyright Copyright (c) 2025, truecoder.org
+ * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
  */
 
 use arachi\apps;
-use arachi\helpers\routers;
+use arachi\helpers\routers as BaseRouters;
 use arachi\system\errors;
 use arachi\system\errors\error;
 use arachi\tasks;
 
-class router
-    extends routers {
+    class router extends BaseRouters {
 
     /**
-     * Route HTTP requests to appropriate handlers
+     * Extract path information from HTTP request based on source type
      *
-     * Processes the provided routes configuration to match the current HTTP request
-     * against defined routing rules. Returns the appropriate target based on the
-     * first matching route, or an error if no route matches.
+     * @param string $source The source type to retrieve the path from.
+     *                       Acceptable values are 'HTTP_host', 'HTTP_path', 'HTTP_query', or 'HTTP_url'.
+     * @return string|null Returns the resolved path as a string or null if the source type is unrecognized.
+     * @test
+     * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+     * @access protected
+     */
+    protected function _get_source_path(
+        string $source,
+    ): ?string {
+
+        $path = match($source) {
+            'HTTP_host' => $_SERVER['HTTP_HOST'], //Host name (e.g., 'example.com')
+            'HTTP_path' => parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), //Path portion ('/users/profile')
+            'HTTP_query' => $_SERVER['QUERY_STRING'], //Query string ('id=123&action=view')
+            'HTTP_url' => "{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}", //Full URL
+            default => NULL,
+        };
+
+        return $path;
+    }
+
+    /**
+     * Determines if a target matches a given path based on a specified rule.
      *
-     * @param array $h_routes Array of route configurations with keys:
-     *                        'source' => Source type ('HTTP_host', 'HTTP_path', 'HTTP_query', 'HTTP_url')
-     *                        'target' => Target handler (class name or string identifier)
-     *                        'rule' => Regular expression pattern to match against the source
-     *                        'target_type' => [Optional] If not 'object', returns target as string/array
-     * @return errors|string|array|apps|tasks Returns:
-     *                                       - error object if no route matches
-     *                                       - string/array if target_type is not 'object'
-     *                                       - apps/tasks object instance if target_type is 'object' or not specified
+     * @param string $target The target being matched.
+     * @param string $rule The pattern rule used to match against the path.
+     * @param string $path The path to be checked against the rule.
+     * @return bool Returns TRUE if the path matches the rule; otherwise, FALSE.
+     * @test
+     * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+     * @access protected
+     */
+    protected function _is_target_match_path(
+        string $target,
+        string $rule,
+        string $path,
+    ): bool {
+
+        $b_return = FALSE;
+        if(preg_match($rule, $path)) {
+            //Matching route found
+            $b_return = TRUE;
+        }
+
+        return $b_return;
+    }
+
+    /**
+     * Processes a set of route configurations and attempts to map the current path to a target.
+     *
+     * @param array $h_routes An array of route configurations where each configuration includes 'source', 'target', 'rule', and optionally 'target_type'.
+     * @return errors|string|apps|tasks Returns an error object if no route matches, a string for non-object targets, or an instantiated object for apps or tasks.
+     * @test
+     * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+     * @access public
+     * @throws error When no matching route is found
      */
     public function route(
         array $h_routes,
-    ):errors|string|array|apps|tasks {
+    ):errors|string|apps|tasks {
         $path = NULL;
-        // Iterate through each route configuration
+
+        //Iterate through each route configuration
         foreach($h_routes as $route => $h_route) {
-            // Skip routes with missing required parameters
+            //Skip routes with missing required parameters
             if(
-                empty($h_route['source']) or
-                empty($h_route['target']) or
-                empty($h_route['rule'])
+                empty($h_route['source']) or  //Source (what to match)
+                empty($h_route['target']) or  //Target (where to route)
+                empty($h_route['rule'])       //Rule (matching pattern)
             ) {
                 continue;
             }
-            // Determine which part of the HTTP request to use based on source type
-            if($h_route['source'] == 'HTTP_host') {
-                // Use the hostname from the request
-                $path = $_SERVER['HTTP_HOST'];
-            } elseif($h_route['source'] == 'HTTP_path') {
-                // Use the path portion of the URL
-                $path =  parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-            } elseif($h_route['source'] == 'HTTP_query') {
-                // Use the query string parameters
-                $path = $_SERVER['QUERY_STRING'];
-            } elseif($h_route['source'] == 'HTTP_url') {
-                // Use the full URL (host + request URI)
-                $path = "{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}";
-            } else {
-                // Skip routes with invalid source types
+
+            //Get path from HTTP request based on source type
+            if(empty($path = $this->_get_source_path(source: $h_route['source']))) {
                 continue;
             }
-            // Check if the current path matches the route's rule pattern
-            if(preg_match($h_route['rule'], $path)) {
-                // Matching route found - determine how to return the target
-                if(!empty($h_route['target_type']) and $h_route['target_type'] != 'object') {
-                    // For non-object targets (like sites/environments), return the target directly
-                    return $h_route['target'];
-                }
-                // For object targets (apps/tasks), instantiate and return the target object
-                return $this->get_object(cls: $h_route['target']);
+
+            //Check if path matches the rule pattern
+            if($this->_is_target_match_path(
+                target: $h_route['target'],
+                rule: $h_route['rule'],
+                path: $path,
+            )) {
+                    //For non-object targets, return the target directly
+                    if (!empty($h_route['target_type']) and $h_route['target_type'] != 'object') {
+                        return $h_route['target'];
+                    }
+
+                    //For object targets, instantiate and return the object
+                    return $this->get_object(cls: $h_route['target']);
             }
         }
 
-        // No matching route found - return an error with the path that couldn't be mapped
+        //No matching route found
         return new error(message: "Failed to route, could not map '$path' to a target.");
     }
 }

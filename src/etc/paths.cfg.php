@@ -48,6 +48,13 @@ const DIR_SRC = DIR . '/src';
  */
 const DIR_TEST = DIR . '/tests';
 
+const DIR_DOCS = DIR . '/docs';
+
+const DIR_BIN = DIR . '/bin';
+
+const DIR_HTDOCS = DIR . '/htdocs';
+
+const DIR_ETC = DIR . '/etc';
 /**
  * Vendor libraries directory constant
  * 
@@ -76,7 +83,7 @@ const DIR_SRC_LIB = DIR_SRC . '/lib';
  * 
  * @var string Absolute path to the binary directory
  */
-const DIR_SRC_BIN = DIR_SRC . '/bin';
+const DIR_SRC_BIN = DIR . '/bin';
 
 /**
  * Configuration directory constant
@@ -97,6 +104,7 @@ const DIR_SRC_ETC = DIR_SRC . '/etc';
  * @var string Absolute path to the templates directory
  */
 const DIR_SRC_TPL = DIR_SRC . '/tpl';
+
 
 // Return empty array as path constants are defined directly via define() and const
 return [];

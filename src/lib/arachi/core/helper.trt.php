@@ -52,13 +52,19 @@ trait implementations {
         foreach($a_inherited_properties as $property) {
             $set_method = "set_$property";
             $get_method = "get_$property";
-            if(!is_callable([$o_obj, $set_method])) {
-                return new crit(message: get_class($o_obj) . "->$set_method() is not calllable.");
+            
+            // Check if the target object has the setter method
+            if(!method_exists($o_obj, $set_method) || !is_callable([$o_obj, $set_method])) {
+                return new crit(message: get_class($o_obj) . "->$set_method() is not callable.");
             }
-            if(!is_callable([$o_obj, $get_method])) {
-                return new crit(message: get_class($o_obj) . "->$get_method() is not calllable.");
+            
+            // Check if the current object has the getter method
+            if(!method_exists($this, $get_method) || !is_callable([$this, $get_method])) {
+                return new crit(message: get_class($this) . "->$get_method() is not callable.");
             }
-            $o_obj->$set_method(value: $this->$get_method());
+            
+            // Call the setter with the value from the getter
+            $o_obj->$set_method($this->$get_method());
         }
 
         return $o_obj;

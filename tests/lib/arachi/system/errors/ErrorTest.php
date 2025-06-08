@@ -1,0 +1,67 @@
+<?php
+
+namespace tests\lib\arachi\system\errors;
+
+use PHPUnit\Framework\TestCase;
+use arachi\system\errors\error;
+
+/**
+ * Test case for the error class
+ *
+ * This test case covers the functionality of the error class, which represents
+ * standard errors in the Arachi framework.
+ *
+ * @package arachi.system.errors
+ * @group   system.errors
+ */
+class ErrorTest extends TestCase
+{
+    /**
+     * Test that an error can be instantiated with a message
+     *
+     * @covers \arachi\system\errors\error::__construct
+     * @covers \arachi\system\errors\error::get_message
+     * @return void
+     */
+    public function testErrorCanBeInstantiated(): void
+    {
+        $message = 'Test error message';
+        $error = new error($message);
+        
+        $this->assertInstanceOf(error::class, $error);
+        $this->assertEquals($message, $error->system_error_message);
+        $this->assertEquals('ERROR', $error->system_error_level);
+        $this->assertNull($error->system_error_code);
+        $this->assertEquals($message, $error->get_message());
+    }
+
+    /**
+     * Test that an error can be instantiated with a code
+     *
+     * @covers \arachi\system\errors\error::__construct
+     * @return void
+     */
+    public function testErrorCanBeInstantiatedWithCode(): void
+    {
+        $message = 'Test error message';
+        $code = 'TEST_CODE';
+        $error = new error($message, $code);
+        
+        $this->assertEquals($message, $error->system_error_message);
+        $this->assertEquals('ERROR', $error->system_error_level);
+        $this->assertEquals($code, $error->system_error_code);
+    }
+
+    /**
+     * Test that the error message is set correctly
+     *
+     * @covers \arachi\system\errors\error::get_message
+     * @return void
+     */
+    public function testGetMessageReturnsCorrectMessage(): void
+    {
+        $message = 'Test message';
+        $error = new error($message);
+        $this->assertEquals($message, $error->get_message());
+    }
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.3/phpunit.xsd"
+         bootstrap="../src/lib/arachi.cfg.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache">
+  <testsuites>
+    <testsuite name="Arachi Test Suite">
+      <directory>../tests</directory>
+    </testsuite>
+  </testsuites>
+  <coverage>
+    <report>
+      <html outputDirectory="vendor/arachi/arachi/docs"/>
+      <clover outputFile="vendor/arachi/arachi/docs/clover.xml"/>
+      <text outputFile="vendor/arachi/arachi/docs/coverage.txt"/>
+    </report>
+    <include>
+      <directory suffix=".php">../src</directory>
+      <directory suffix=".cls.php">../src</directory>
+      <directory suffix=".trt.php">../src</directory>
+      <directory suffix=".itf.php">../src</directory>
+    </include>
+    <exclude>
+      <directory suffix=".php">../src/tpl</directory>
+    </exclude>
+  </coverage>
+  <php>
+    <ini name="error_reporting" value="-1"/>
+    <ini name="display_errors" value="On"/>
+    <ini name="display_startup_errors" value="On"/>
+  </php>
+</phpunit>

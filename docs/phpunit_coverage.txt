@@ -1,0 +1,30 @@
+
+
+Code Coverage Report:       
+  2025-06-08 21:21:18       
+                            
+ Summary:                   
+  Classes:  6.82% (3/44)    
+  Methods:  8.25% (16/194)  
+  Lines:    7.22% (110/1524)
+
+arachi
+  Methods:  20.00% ( 1/ 5)   Lines:  38.89% (  7/ 18)
+arachi\helpers\routers\router
+  Methods: 100.00% ( 3/ 3)   Lines: 100.00% ( 29/ 29)
+arachi\system
+  Methods:  14.29% ( 2/14)   Lines:  17.65% (  6/ 34)
+arachi\system\errors
+  Methods: 100.00% ( 4/ 4)   Lines: 100.00% ( 32/ 32)
+arachi\system\errors\debug
+  Methods:  50.00% ( 1/ 2)   Lines:  66.67% (  2/  3)
+arachi\system\errors\error
+  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  3/  3)
+arachi\system\errors\info
+  Methods:  50.00% ( 1/ 2)   Lines:  66.67% (  2/  3)
+arachi\system\errors\notice
+  Methods:  50.00% ( 1/ 2)   Lines:  66.67% (  2/  3)
+arachi\system\errors\php
+  Methods:   0.00% ( 0/ 2)   Lines:  60.00% (  3/  5)
+arachi\system\errors\warn
+  Methods:  50.00% ( 1/ 2)   Lines:  66.67% (  2/  3)

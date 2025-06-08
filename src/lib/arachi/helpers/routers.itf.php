@@ -29,5 +29,5 @@ interface contracts {
      */
     public function route(
         array $h_routes,
-    ): errors|string|array|apps|tasks;
+    ): errors|string|apps|tasks;
 }

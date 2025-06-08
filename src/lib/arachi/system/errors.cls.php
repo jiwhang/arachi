@@ -122,9 +122,8 @@ abstract class errors
      * Handles the error through a multi-step process:
      * 1. Attempts to find a controller method specific to the error level
      * 2. Falls back to registered error handlers for the error level and code
-     * 3. Uses default error handling for critical errors if no other handler is found
      *
-     * @return mixed Result of error handling or FALSE if no handler found
+     * @return mixed Result of error handling or '__ERROR_HANDLER_NOT_FOUND__' if no handler found
      */
     protected function _system_handle_error(): mixed {
 
@@ -146,11 +145,25 @@ abstract class errors
             return $f_handler();
         }
 
+        /*
         if($error_level == 'crit') {
-            echo "No error handler is registered for the error: '$this->system_error_message'";
+            return "No error handler is registered for the error: '$this->system_error_message'";
         }
+        */
 
-        return FALSE;
+        return '__ERROR_' . strtoupper($error_level) . '_HANDLER_NOT_FOUND__';
+    }
+
+    /**
+     * Get error message
+     *
+     * Returns the error message associated with this error.
+     *
+     * @return string The error message
+     */
+    public function get_message(): string {
+
+        return $this->system_error_message;
     }
 
     /**
