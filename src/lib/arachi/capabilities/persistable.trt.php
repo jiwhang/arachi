@@ -42,7 +42,10 @@ trait implementations {
      * Creates a dynamic Eloquent model instance and initializes it.
      * Calls the parent constructor to handle standard initialization.
      *
-     * @param array<string, mixed> $h_params Parameters for initialization
+     * @param array{
+     *     table?: string,
+     *     fillable?: array<int, string>
+     * } $h_params Parameters for initialization
      * @return bool Always returns TRUE on successful initialization
      */
     public function __construct(
@@ -53,6 +56,15 @@ trait implementations {
 
             protected bool $b_initialized = FALSE;
 
+            /**
+             * Initialize the model with table and fillable fields
+             * 
+             * @param array{
+             *     table: string,
+             *     fillable: array<int, string>
+             * } $h_params Parameters for model initialization
+             * @return bool TRUE on successful initialization
+             */
             public function initialize($h_params = []) {
 
                 if($this->b_initialized) {

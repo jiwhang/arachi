@@ -21,6 +21,14 @@ trait implementations {
 
     use \arachi\core\properties\implementations;
 
+    /**
+     * Output storage array
+     * 
+     * Stores all output data organized by output name.
+     * Each output can be a scalar value or an array.
+     *
+     * @var array<string, mixed> $h_arachi_output
+     */
     protected array $h_arachi_output = [];
 
     /**

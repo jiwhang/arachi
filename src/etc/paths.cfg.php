@@ -48,12 +48,44 @@ const DIR_SRC = DIR . '/src';
  */
 const DIR_TEST = DIR . '/tests';
 
+/**
+ * Documentation directory constant
+ * 
+ * This directory contains the framework's documentation files,
+ * located in the 'docs' subdirectory of the framework root.
+ * 
+ * @var string Absolute path to the documentation directory
+ */
 const DIR_DOCS = DIR . '/docs';
 
+/**
+ * Binary directory constant
+ * 
+ * This directory contains executable binaries and scripts
+ * located in the 'bin' subdirectory of the framework root.
+ * 
+ * @var string Absolute path to the binaries directory
+ */
 const DIR_BIN = DIR . '/bin';
 
+/**
+ * Web root directory constant
+ * 
+ * This is the document root for the web server,
+ * located in the 'htdocs' subdirectory of the framework root.
+ * 
+ * @var string Absolute path to the web root directory
+ */
 const DIR_HTDOCS = DIR . '/htdocs';
 
+/**
+ * Configuration directory constant
+ * 
+ * This directory contains framework configuration files,
+ * located in the 'etc' subdirectory of the framework root.
+ * 
+ * @var string Absolute path to the configuration directory
+ */
 const DIR_ETC = DIR . '/etc';
 /**
  * Vendor libraries directory constant

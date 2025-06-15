@@ -24,7 +24,10 @@ trait implementations {
      * Determines if processing of an item should be stopped based on its configuration.
      * If the item is configured to be ignored when empty and it is empty, processing stops.
      *
-     * @param array $h_item Item configuration array with optional 'on_empty' setting
+     * @param array{
+     *     on_empty?: 'ignore'|'process',
+     *     value?: mixed
+     * } $h_item Item configuration array with optional 'on_empty' setting
      * @return bool TRUE if processing should stop, FALSE otherwise
      */
     protected function _WWW_stop_processing_item(
@@ -48,7 +51,9 @@ trait implementations {
      * An item is considered empty if it has no value key, or if its value
      * is empty and not numeric.
      *
-     * @param array $h_item Item configuration array to check
+     * @param array{
+     *     value?: mixed
+     * } $h_item Item configuration array to check
      * @return bool TRUE if the item is empty, FALSE otherwise
      */
     protected function _WWW_empty(
@@ -74,9 +79,18 @@ trait implementations {
      * and resolving references to other items. Supports recursive parameter structures.
      *
      * @param string $item_key Key of the current item being processed
-     * @param array $h_items Collection of all items
-     * @param array $h_params Parameters to process, may contain placeholders
-     * @return array|crit Processed parameters array or error if reference resolution fails
+     * @param array<string, array{
+     *     value?: mixed,
+     *     a_callbacks?: array<int, array{
+     *         callback: string,
+     *         resource?: array,
+     *         return_as?: string,
+     *         h_params?: array<string, mixed>,
+     *         on_empty?: 'ignore'|'process'
+     *     }>
+     * }> $h_items Collection of all items
+     * @param array<string, mixed> $h_params Parameters to process, may contain placeholders
+     * @return array<string, mixed>|crit Processed parameters array or error if reference resolution fails
      */
     protected function _WWW_create_callback_params(
         string $item_key,
@@ -122,8 +136,26 @@ trait implementations {
      * Each callback can transform the item's data based on its configuration.
      *
      * @param string $item_key Key of the item to process
-     * @param array $h_items Collection of all items
-     * @return array|crit Processed item or error if callback application fails
+     * @param array<string, array{
+     *     value?: mixed,
+     *     a_callbacks?: array<int, array{
+     *         callback: string,
+     *         resource?: array,
+     *         return_as?: string,
+     *         h_params?: array<string, mixed>,
+     *         on_empty?: 'ignore'|'process'
+     *     }>
+     * }> $h_items Collection of all items
+     * @return array{
+     *     value?: mixed,
+     *     a_callbacks?: array<int, array{
+     *         callback: string,
+     *         resource?: array,
+     *         return_as?: string,
+     *         h_params?: array<string, mixed>,
+     *         on_empty?: 'ignore'|'process'
+     *     }>
+     * }|crit Processed item or error if callback application fails
      */
     protected function _WWW_apply_callback(
         string $item_key,
@@ -184,7 +216,11 @@ trait implementations {
      * If the requested operation is not supported, it will return an error message array
      * and set the operation to the default operation.
      *
-     * @return string|array<int, array<string, string>>|crit The operation name, error messages array, or critical error
+     * @return string|array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }>|crit The operation name, error messages array, or critical error
      */
     public function WWW_get_operation() {
         $h_meta = $this->get_meta();
@@ -249,7 +285,11 @@ trait implementations {
      * message array and set both the operation and activity to their defaults.
      *
      * @param string $op Operation name to get activity for
-     * @return string|array<int, array<string, string>>|crit The activity name, error messages array, or critical error
+     * @return string|array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }>|crit The activity name, error messages array, or critical error
      */
     public function WWW_get_activity(
         string $op

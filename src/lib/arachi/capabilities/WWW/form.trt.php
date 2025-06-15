@@ -39,8 +39,12 @@ trait implementations {
      *                                     }>]
      * @param array<string, array{value: mixed}> $h_fields_meta Metadata for fields including default values
      * @param array<string, array{value: mixed}> $h_query_strings Query string parameters to use for form values
-     * @param array<int, array<string, string>> $ah_validations Validation rules for form elements
-     * @return array|crit Constructed form array or critical error
+     * @param array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }> $ah_validations Validation rules for form elements
+     * @return array<string, mixed>|crit Constructed form array or critical error
      */
     protected function WWW_construct_form(
         array $h_form,

@@ -95,7 +95,7 @@ use const local\config\path\DIR;
  * @subpackage Applications
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
- * @see \arachi\tasks Tasks that applications can execute
+ * @see \arachi\tasks\WWW Tasks that applications can execute
  * @see \arachi\capabilities\executable\contracts For the execution lifecycle interface
  */
 abstract class apps
@@ -168,7 +168,27 @@ abstract class apps
      * - h_resources: Resource definitions (databases, services, etc.)
      * - h_inputs: Input processing rules and defaults
      *
-     * @return errors|array{h_routes?: array<string, array>, h_environments?: array{h_routes?: array, development?: array, production?: array, testing?: array}, h_resources?: array, h_inputs?: array} The loaded configuration array, or a critical error if loading fails
+     * @return errors|array{
+     *     h_routes?: array<string, array{
+     *         pattern: string,
+     *         task: string,
+     *         method?: string,
+     *         content_type?: string,
+     *         conditions?: array
+     *     }>,
+     *     h_environments?: array{
+     *         h_routes?: array<string, array{
+     *             pattern?: string,
+     *             controller?: string,
+     *             conditions?: array
+     *         }>,
+     *         development?: array,
+     *         production?: array,
+     *         testing?: array
+     *     },
+     *     h_resources?: array,
+     *     h_inputs?: array
+     * } The loaded configuration array, or a critical error if loading fails
      * @throws crit If the configuration file cannot be loaded
      * @see get_path() For determining the application's path
      */
@@ -205,7 +225,16 @@ abstract class apps
      * - staging.example.com might map to 'testing'
      * - example.com might map to 'production'
      *
-     * @param array{h_environments?: array{h_routes?: array<string, array{pattern?: string, controller?: string, action?: string, conditions?: array}>}} $h_configs Application configuration array containing environment definitions
+     * @param array{
+     *     h_environments?: array{
+     *         h_routes?: array<string, array{
+     *             pattern?: string,
+     *             controller?: string,
+     *             action?: string,
+     *             conditions?: array
+     *         }>
+     *     }
+     * } $h_configs Application configuration array containing environment definitions
      * @return string|errors String environment identifier on success, error object on failure
      * @throws crit If environments are not defined or cannot be determined
      */

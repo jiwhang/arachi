@@ -6,6 +6,21 @@ use arachi\system\handlers;
 class errors
     extends handlers {
 
+    /**
+     * @var array<string, array<string, callable>> Map of error levels to their handlers
+     */
+    protected static array $h_handlers = [];
+
+    /**
+     * Create error handler instance
+     *
+     * Creates a new error handler instance for a specific error level and code.
+     * Registers the handler function in the static handlers array.
+     *
+     * @param string $level Error level to handle
+     * @param callable $f_handler Handler function to call
+     * @param string $code Optional error code, defaults to 'DEFAULT'
+     */
     function __construct(
         string $level,
         callable $f_handler,

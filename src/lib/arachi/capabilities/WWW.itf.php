@@ -24,7 +24,11 @@ interface contracts {
      * If the requested operation is not supported, it will return an error message array
      * and set the operation to the default operation.
      *
-     * @return string|array<int, array<string, string>>|crit The operation name, error messages array, or critical error
+     * @return string|array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }>|crit The operation name, error messages array, or critical error
      */
     public function WWW_get_operation();
 
@@ -37,8 +41,12 @@ interface contracts {
      * This method updates the query string with the new operation value,
      * which affects subsequent calls to WWW_get_operation().
      *
-     * @param array<string, mixed> $h_params Parameters array containing the operation
-     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @param array{
+     *     op?: string
+     * } $h_params Parameters array containing the operation
+     * @param array<string, array{
+     *     required: bool
+     * }> $h_args Argument validation rules
      * @return bool TRUE on success
      */
     public function WWW_set_operation(
@@ -60,9 +68,17 @@ interface contracts {
      * If the requested activity is not supported for the operation, it will return an error 
      * message array and set both the operation and activity to their defaults.
      *
-     * @param array<string, mixed> $h_params Parameters array containing the operation
-     * @param array<string, array<string, bool>> $h_args Argument validation rules
-     * @return string|array<int, array<string, string>>|crit The activity name, error messages array, or critical error
+     * @param array{
+     *     op?: string
+     * } $h_params Parameters array containing the operation
+     * @param array<string, array{
+     *     required: bool
+     * }> $h_args Argument validation rules
+     * @return string|array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }>|crit The activity name, error messages array, or critical error
      */
     public function WWW_get_activity(
         array $h_params = [],
@@ -82,8 +98,12 @@ interface contracts {
      * This method updates the query string with the new activity value,
      * which affects subsequent calls to WWW_get_activity().
      *
-     * @param array<string, mixed> $h_params Parameters array containing the activity
-     * @param array<string, array<string, bool>> $h_args Argument validation rules
+     * @param array{
+     *     activity?: string
+     * } $h_params Parameters array containing the activity
+     * @param array<string, array{
+     *     required: bool
+     * }> $h_args Argument validation rules
      * @return bool TRUE on success
      */
     public function WWW_set_activity(

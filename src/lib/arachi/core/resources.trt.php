@@ -21,6 +21,18 @@ use arachi\system\processes\process;
 
 trait implementations {
 
+    /**
+     * Resource storage array
+     * 
+     * Stores all resources organized by type, name, and optional key.
+     * Each resource can have a class name and inherited properties.
+     *
+     * @var array<string, array<string, array{
+     *   cls?: string,
+     *   a_inherited_properties?: array<string, mixed>,
+     *   [key: string]: mixed
+     * }>> $h_arachi_resources
+     */
     protected array $h_arachi_resources = [];
 
     /**
@@ -222,7 +234,11 @@ trait implementations {
      *
      * @param mixed $value The value to set for the resource
      * @param string|null $resource The name of the resource to set
-     * @param array<string, mixed> $h_resources Associative array of resource names and values to set
+     * @param array<string, array{
+     *   cls?: string,
+     *   a_inherited_properties?: array<string, mixed>,
+     *   [key: string]: mixed
+     * }> $h_resources Associative array of resource names and values to set
      * @return bool|errors TRUE on success, error object on failure
      */
     public function set_resource(

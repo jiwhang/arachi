@@ -76,7 +76,10 @@ interface contracts {
      *
      * Retrieves all query string parameters from the current HTTP request.
      *
-     * @return array<string, array<string, mixed>> Query string parameters
+     * @return array{
+     *     get: array<string, mixed>,
+     *     post: array<string, mixed>
+     * } Query string parameters
      */
     public function HTTP_get_query_string(): array;
 
@@ -96,7 +99,10 @@ interface contracts {
      * Merges additional query string parameters into the current request.
      * Returns TRUE on success, or an error object if validation fails.
      *
-     * @param array<string, array<string, mixed>> $h_query_strings Query string parameters to merge
+     * @param array{
+     *     get?: array<string, mixed>,
+     *     post?: array<string, mixed>
+     * } $h_query_strings Query string parameters to merge
      * @return errors|bool TRUE on success or error object on failure
      */
     public function HTTP_merge_query_string(

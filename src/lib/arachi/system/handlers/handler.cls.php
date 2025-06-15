@@ -11,6 +11,23 @@ use arachi\system\handlers;
 class handler
     extends handlers {
 
+    /**
+     * @var array<string, callable> Map of error levels to their handlers
+     */
+    protected static array $h_handlers = [];
+
+    /**
+     * Create handler instance
+     *
+     * Creates a new handler instance with the specified parameters.
+     * Registers the handler function in the static handlers array.
+     *
+     * @param array{
+     *     f_handler: callable,
+     *     level: string
+     * } $h_params Parameters for handler creation
+     * @return void|crit Returns void on success or critical error if required parameters are missing
+     */
     function __construct(
         array $h_params = [],
     ) {

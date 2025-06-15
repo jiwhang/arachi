@@ -19,9 +19,16 @@ interface contracts {
      *
      * Retrieves the current query string parameters.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Query string arguments
-     * @return mixed Current query string parameters
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Query string arguments
+     * @return array<string, array{value: mixed}> Current query string parameters
      */
     public function WWW_get_query_string(
         array $h_params = [],
@@ -34,9 +41,16 @@ interface contracts {
      * Sets new query string parameters.
      * Requires at least one query string parameter.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Query string arguments with validation rules
-     * @return mixed Result of setting the query string
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Query string arguments with validation rules
+     * @return bool|crit Result of setting the query string or error object
      */
     public function WWW_set_query_string(
         array $h_params = [],
@@ -53,9 +67,16 @@ interface contracts {
      * Merges additional query string parameters with existing ones.
      * Requires at least one query string parameter.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Query string arguments with validation rules
-     * @return mixed Result of merging the query string
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Query string arguments with validation rules
+     * @return bool|crit Result of merging the query string or error object
      */
     public  function WWW_merge_query_string(
         array $h_params = [],
@@ -72,9 +93,16 @@ interface contracts {
      * Validates the query string parameters against the specified operation and activity.
      * Requires both operation and activity parameters.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Validation arguments with required parameters
-     * @return mixed Validation result
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Validation arguments with required parameters
+     * @return bool|crit Validation result or error object
      */
     public function WWW_validate_query_string(
         array $h_params = [],
@@ -94,9 +122,16 @@ interface contracts {
      * Loads query string parameters based on the specified operation and activity.
      * Requires both operation and activity parameters.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Loading arguments with required parameters
-     * @return mixed Loaded query string parameters
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Loading arguments with required parameters
+     * @return array<string, array{value: mixed}>|crit Loaded query string parameters or error object
      */
     public function WWW_load_query_string(
         array $h_params = [],

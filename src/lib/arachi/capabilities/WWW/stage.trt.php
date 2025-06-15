@@ -32,7 +32,11 @@ trait implementations {
      *
      * @param string|null $op Operation name for the stage
      * @param string|null $activity Activity name for the stage
-     * @param array $ah_messages Array of validation messages to display
+     * @param array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }> $ah_messages Array of validation messages to display
      * @param string $result Result code that determines which stage to navigate to
      * @return string|crit Phase name to execute or error object
      */

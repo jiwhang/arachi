@@ -20,6 +20,14 @@ use arachi\system\processes\process;
 
 trait implementations {
 
+    /**
+     * Input storage array
+     * 
+     * Stores all input data organized by input name.
+     * Each input can be a scalar value or an array.
+     *
+     * @var array<string, mixed> $h_arachi_input
+     */
     protected array $h_arachi_input = [];
 
     /**

@@ -22,8 +22,10 @@ abstract class WWW
      * Returns TRUE on success, an array of headers, or an error object if any step fails.
      * This method is called after task execution to finalize the HTTP response.
      *
-     * @param array $h_params Parameters containing the task object
-     * @return bool|array|errors TRUE on success, array of headers, or error object on failure
+     * @param array{
+     *   o_task: \arachi\tasks\WWW
+     * } $h_params Parameters containing the task object
+     * @return bool|array<int, string>|errors TRUE on success, array of headers, or error object on failure
      */
     protected function _complete(
         array $h_params = [],
@@ -60,8 +62,19 @@ abstract class WWW
     }
 
     /**
-     * @param array $h_params
-     * @return array|errors
+     * Implement the application
+     *
+     * Executes the task and returns the result.
+     *
+     * @param array{
+     *   o_task: \arachi\tasks\WWW
+     * } $h_params Parameters containing the task object
+     * @return array{
+     *   return: bool,
+     *   h_params: array{
+     *     o_task: \arachi\tasks\WWW
+     *   }
+     * }|errors Result of task execution or error object
      */
     protected function _implement(
         array $h_params = [],
@@ -77,6 +90,19 @@ abstract class WWW
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }
 
+    /**
+     * Initialize the application
+     *
+     * Sets up the application environment and configuration.
+     *
+     * @param array<string, mixed> $h_params Initialization parameters
+     * @return array{
+     *   return: bool,
+     *   h_params: array{
+     *     h_configs: array<string, mixed>
+     *   }
+     * }|errors Initialization result or error object
+     */
     protected function _initialize(
         array $h_params = [],
     ): array|errors {
@@ -122,6 +148,21 @@ abstract class WWW
         return ['return' => TRUE, 'h_params' => ['h_configs' => $h_config]];
     }
 
+    /**
+     * Prepare the application
+     *
+     * Prepares the task for execution.
+     *
+     * @param array{
+     *   h_configs: array<string, mixed>
+     * } $h_params Parameters containing configuration
+     * @return array{
+     *   return: bool,
+     *   h_params: array{
+     *     o_task: \arachi\tasks\WWW
+     *   }
+     * }|errors Preparation result or error object
+     */
     protected function _prepare(
         array $h_params = [],
     ): array|errors {

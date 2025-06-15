@@ -1,7 +1,7 @@
 <?php
 /**
- * Arachi Framework Entry Point
- * ==========================
+ * Example of Arachi Framework WWW Entry Point
+ * ==========================================
  *
  * This file serves as the main entry point for the Arachi framework application.
  * It handles the initial bootstrap process, error handling setup, configuration loading,
@@ -15,7 +15,6 @@
  * 5. Handle any unrecoverable errors
  *
  * @package Arachi
- * @subpackage Bootstrap
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */

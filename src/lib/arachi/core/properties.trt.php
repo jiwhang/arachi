@@ -8,15 +8,20 @@ use ReflectionClass;
 trait implementations {
 
     /**
-     * @param string|null $property
-     * @param string|null $key
-     * @param mixed|null $value
-     * @param array $h_values
-     * @param array $a_properties
-     * @param array $h_properties
-     * @param bool $b_static
-     * @param string|null $operation
-     * @return bool|errors
+     * Append a value to a property
+     * 
+     * Appends a value to a property, either as a new element in an array property
+     * or as a new key-value pair in an associative array property.
+     *
+     * @param string|null $property The name of the property to append to
+     * @param string|null $key The key to use when appending (for associative arrays)
+     * @param mixed|null $value The value to append
+     * @param array<string, mixed> $h_values Values to append for multiple properties
+     * @param array<int, string> $a_properties List of properties to append to
+     * @param array<string, mixed> $h_properties Associative array mapping property names to values
+     * @param bool $b_static Whether to append to static properties
+     * @param string|null $operation The operation to perform (default: 'append')
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function append_property(
         ?string $property = NULL,
@@ -42,15 +47,20 @@ trait implementations {
     }
 
     /**
-     * @param string|null $property
-     * @param string|null $key
-     * @param mixed|null $value
-     * @param array $h_values
-     * @param array $a_properties
-     * @param array $h_properties
-     * @param bool $b_static
-     * @param string|null $operation
-     * @return bool|errors
+     * Append a value to a static property
+     * 
+     * Appends a value to a static property, either as a new element in an array property
+     * or as a new key-value pair in an associative array property.
+     *
+     * @param string|null $property The name of the static property to append to
+     * @param string|null $key The key to use when appending (for associative arrays)
+     * @param mixed|null $value The value to append
+     * @param array<string, mixed> $h_values Values to append for multiple properties
+     * @param array<int, string> $a_properties List of static properties to append to
+     * @param array<string, mixed> $h_properties Associative array mapping property names to values
+     * @param bool $b_static Whether to append to static properties (default: TRUE)
+     * @param string|null $operation The operation to perform (default: 'append')
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function append_static_property(
         ?string $property = NULL,
@@ -285,18 +295,25 @@ trait implementations {
     /**
      * Set property values
      * 
-     * Sets property values in the object. This is a versatile method that can set a single property,
-     * set a specific key within a property, or set multiple properties at once.
-     * Supports different operations like setting, appending, and updating.
+     * Sets values for one or more properties. This method supports various operations:
+     * - append: Add a value to an array property
+     * - replace: Replace an existing property value
+     * - update: Update an existing property value
+     * 
+     * The method can handle:
+     * - Single property with a value
+     * - Multiple properties with values
+     * - Properties with specific keys
+     * - Static and instance properties
      *
-     * @param bool $b_static Whether to set static properties instead of instance properties
-     * @param string|null $operation The operation to perform ('append' or null for standard set)
+     * @param bool $b_static Whether to set static properties
+     * @param string|null $operation The operation to perform (append, replace, update)
      * @param string|null $property The name of the property to set
-     * @param mixed|null $value The value to set for the property
-     * @param string|null $key The key within the property to set (for array properties)
-     * @param array<string|int, mixed> $h_values Associative array of values to set for a property
-     * @param array<int, string> $a_properties List of property names to set with the same value
-     * @param array<string, mixed> $h_properties Associative array of property names and values to set
+     * @param mixed|null $value The value to set
+     * @param string|null $key The key to use when setting (for associative arrays)
+     * @param array<string, mixed> $h_values Values to set for multiple properties
+     * @param array<int, string> $a_properties List of properties to set
+     * @param array<string, mixed> $h_properties Associative array mapping property names to values
      * @return bool|errors TRUE on success, error object on failure
      */
     public function set_property(
@@ -629,16 +646,13 @@ trait implementations {
     /**
      * Internal method to set property values
      * 
-     * Sets property values in the object. This protected method is called by set_property
-     * and handles the actual property setting logic.
-     * 
-     * Supports different operations like setting, appending, and updating. Can set values
-     * for both instance and static properties. For array properties, can update specific keys.
-     * 
-     * @param array<string, mixed> $h_properties Associative array of property names and values to set
-     * @param string|null $operation The operation to perform ('append' or null for standard set)
-     * @param bool $b_static Whether to set static properties instead of instance properties
-     * @param bool $b_update Whether to update existing properties (true) or replace them (false)
+     * Core implementation for setting property values. This method handles the actual
+     * property setting logic, including validation and error handling.
+     *
+     * @param array<string, mixed> $h_properties Associative array mapping property names to values
+     * @param string|null $operation The operation to perform (append, replace, update)
+     * @param bool $b_static Whether to set static properties
+     * @param bool $b_update Whether to update existing properties
      * @return bool|errors TRUE on success, error object on failure
      */
     protected function _set_property(

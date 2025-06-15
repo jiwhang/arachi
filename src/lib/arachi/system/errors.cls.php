@@ -54,7 +54,12 @@ abstract class errors
     public ?string $system_error_code = NULL;
 
     /**
-     * @var array Stack trace information for the error
+     * @var array<int, array{
+     *     file: string|null,
+     *     class: string|null,
+     *     line: int|null,
+     *     function: string|null
+     * }> Stack trace information for the error
      */
     protected array $ah_system_error_trace = [];
 
@@ -97,7 +102,12 @@ abstract class errors
      * - Line numbers
      * - Function names
      *
-     * @return array Formatted stack trace information
+     * @return array<int, array{
+     *     file: string|null,
+     *     class: string|null,
+     *     line: int|null,
+     *     function: string|null
+     * }> Formatted stack trace information
      */
     protected function _system_get_stack(): array {
 

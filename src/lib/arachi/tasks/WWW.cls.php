@@ -33,7 +33,11 @@ abstract class WWW
      * Completes the task execution by setting HTTP response code, headers, and content.
      * Returns TRUE on success or an error object if any step fails.
      *
-     * @param array $h_params Parameters for task completion
+     * @param array{
+     *     HTTP_response_code?: int,
+     *     a_HTTP_headers?: array<string, string>,
+     *     HTTP_content?: string
+     * } $h_params Parameters for task completion
      * @return bool|errors TRUE on success or error object on failure
      */
     protected function _complete(

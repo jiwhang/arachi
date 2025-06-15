@@ -20,9 +20,17 @@ interface contracts {
      * Navigates to a specific stage in the web application.
      * Requires messages and result parameters, with optional activity and operation.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Stage navigation arguments with required parameters
-     * @return mixed Result of stage navigation
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     default?: mixed,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Stage navigation arguments with required parameters
+     * @return string|crit Result of stage navigation or error object
      */
     public function WWW_goto_stage(
         array $h_params = [],

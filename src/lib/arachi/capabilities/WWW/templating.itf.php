@@ -39,9 +39,16 @@ interface contracts {
      * Retrieves template files based on the specified type and optional name.
      * Requires template type parameter.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Template file arguments with required parameters
-     * @return mixed Array of template files
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Template file arguments with required parameters
+     * @return array<int, string> Array of template files
      */
     public function WWW_get_tpl_files(
         array $h_params = [],
@@ -60,9 +67,16 @@ interface contracts {
      * Retrieves template content based on the specified operation, activity, and template files.
      * Requires operation, activity, template files, and template parameters.
      *
-     * @param array $h_params Additional parameters
-     * @param array $h_args Template content arguments with required parameters
-     * @return mixed Template content
+     * @param array<string, mixed> $h_params Additional parameters
+     * @param array<string, array{
+     *     required?: bool,
+     *     value?: mixed,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: string
+     * }> $h_args Template content arguments with required parameters
+     * @return string Template content
      */
     public function WWW_get_tpl_content(
         array $h_params = [],

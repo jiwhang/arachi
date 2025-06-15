@@ -21,6 +21,15 @@ use arachi\system\summaries\summary;
 
 trait implementations {
 
+    /**
+     * @var array<string, array{
+     *     callback: string,
+     *     status: 'enabled'|'disabled',
+     *     result: mixed,
+     *     h_params: array<string, mixed>,
+     *     h_store: array<string, mixed>
+     * }> $h_phases Phase definitions for execution
+     */
     protected array $h_phases = [
         'initiation' => [
             'callback' => '_initialize',
@@ -149,7 +158,10 @@ trait implementations {
      * Derived classes should override this method to implement actual authentication logic.
      *
      * @param array<string, mixed> $h_params Parameters for the authentication phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _authenticate(
         array $h_params = [],
@@ -168,7 +180,10 @@ trait implementations {
      * Derived classes should override this method to implement actual authorization logic.
      *
      * @param array<string, mixed> $h_params Parameters for the authorization phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _authorize(
         array $h_params = [],
@@ -187,7 +202,10 @@ trait implementations {
      * Derived classes should override this method to implement actual build logic.
      *
      * @param array<string, mixed> $h_params Parameters for the build phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _build(
         array $h_params = [],
@@ -208,7 +226,10 @@ trait implementations {
      * Derived classes should override this method to implement actual cleanup logic.
      *
      * @param array<string, mixed> $h_params Parameters for the cleanup phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _cleanup(
         array $h_params = [],
@@ -227,7 +248,10 @@ trait implementations {
      * Derived classes should override this method to implement actual completion logic.
      *
      * @param array<string, mixed> $h_params Parameters for the completion phase
-     * @return bool|array<string, mixed>|errors TRUE, array with 'return' status and parameters, or error object
+     * @return bool|array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors TRUE, array with 'return' status and parameters, or error object
      */
     protected function _complete(
         array $h_params = [],
@@ -262,14 +286,17 @@ trait implementations {
     /**
      * Implementation phase
      * 
-     * Handles the implementation phase of execution. This is the core phase where
-     * the main business logic is executed after all validation and preparation is complete.
+     * Handles the implementation phase of execution. This method performs the main
+     * business logic or core functionality of the execution.
      * 
      * In the base implementation, this method simply returns success.
-     * Derived classes should override this method to implement actual business logic.
+     * Derived classes should override this method to implement actual implementation logic.
      *
      * @param array<string, mixed> $h_params Parameters for the implementation phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _implement(
         array $h_params = [],
@@ -281,14 +308,17 @@ trait implementations {
     /**
      * Initialization phase
      * 
-     * Handles the initialization phase of execution. This is the first phase
-     * where basic setup and configuration is performed before proceeding to other phases.
+     * Handles the initialization phase of execution. This method sets up any
+     * necessary resources or state before the main execution begins.
      * 
      * In the base implementation, this method simply returns success.
      * Derived classes should override this method to implement actual initialization logic.
      *
      * @param array<string, mixed> $h_params Parameters for the initialization phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _initialize(
         array $h_params = [],
@@ -322,14 +352,17 @@ trait implementations {
     /**
      * Preparation phase
      * 
-     * Handles the preparation phase of execution. This phase prepares data and resources
-     * needed for the implementation phase after validation and authorization are complete.
+     * Handles the preparation phase of execution. This method prepares any
+     * necessary resources or state before the implementation phase.
      * 
      * In the base implementation, this method simply returns success.
      * Derived classes should override this method to implement actual preparation logic.
      *
      * @param array<string, mixed> $h_params Parameters for the preparation phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _prepare(
         array $h_params = [],
@@ -480,15 +513,17 @@ trait implementations {
     /**
      * Translation phase
      * 
-     * Handles the translation phase of execution. This phase translates input data
-     * into the format needed for processing, such as converting between different data formats
-     * or languages.
+     * Handles the translation phase of execution. This method translates input
+     * data into a format suitable for the implementation phase.
      * 
      * In the base implementation, this method simply returns success.
      * Derived classes should override this method to implement actual translation logic.
      *
      * @param array<string, mixed> $h_params Parameters for the translation phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _translate(
         array $h_params = [],
@@ -500,14 +535,17 @@ trait implementations {
     /**
      * Validation phase
      * 
-     * Handles the validation phase of execution. This phase validates input data
-     * to ensure it meets the requirements for processing.
+     * Handles the validation phase of execution. This method validates input
+     * data and parameters before proceeding with the implementation phase.
      * 
      * In the base implementation, this method simply returns success.
      * Derived classes should override this method to implement actual validation logic.
      *
      * @param array<string, mixed> $h_params Parameters for the validation phase
-     * @return array<string, mixed>|errors Array with 'return' status and parameters, or error object
+     * @return array{
+     *     return: bool,
+     *     h_params: array<string, mixed>
+     * }|errors Array with 'return' status and parameters, or error object
      */
     protected function _validate(
         array $h_params = [],

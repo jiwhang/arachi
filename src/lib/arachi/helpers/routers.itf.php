@@ -24,8 +24,24 @@ interface contracts {
      * Routes the request to the appropriate handler based on the provided routes.
      * Returns either an error, string, array, app, or task object.
      *
-     * @param array $h_routes Array of route definitions
-     * @return errors|string|array|apps|tasks Route handling result
+     * @param array<string, array{
+     *   pattern: string,
+     *   task: string,
+     *   method?: string,
+     *   content_type?: string,
+     *   conditions?: array<string, mixed>
+     * }> $h_routes Array of route definitions where:
+     *   - pattern: URL pattern to match
+     *   - task: Task class to instantiate
+     *   - method: Optional HTTP method requirement (GET, POST, etc.)
+     *   - content_type: Optional required Content-Type header
+     *   - conditions: Optional additional matching conditions
+     * @return errors|string|array<string, mixed>|apps|tasks Route handling result:
+     *   - errors: If routing fails
+     *   - string: If route returns a string response
+     *   - array: If route returns structured data
+     *   - apps: If route returns an application instance
+     *   - tasks: If route returns a task instance
      */
     public function route(
         array $h_routes,

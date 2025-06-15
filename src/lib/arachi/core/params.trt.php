@@ -24,8 +24,19 @@ trait implementations {
      * Wrapper method that calls the static _validate_params method.
      * Used for validating method parameters against defined rules.
      *
-     * @param array<string, mixed> $h_params Parameters to validate, typically containing 'h_params' and 'h_args' keys
-     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
+     * @param array{
+     *   h_params: array<string, mixed>,
+     *   h_args: array<string, mixed>,
+     *   h_rules?: array<string, mixed>
+     * } $h_params Parameters to validate, typically containing 'h_params' and 'h_args' keys
+     * @param array<string, array{
+     *   required?: bool,
+     *   default?: mixed,
+     *   no_empty?: bool,
+     *   a_values?: array<mixed>,
+     *   type?: string,
+     *   cls?: string
+     * }> $h_args Argument definitions with validation rules
      * @return bool|crit TRUE if validation passes, error object if validation fails
      */
     protected function _validate_param(
@@ -48,8 +59,19 @@ trait implementations {
      * 3. Validates parameter definitions using _validate_param_definition
      * 4. Applies additional rules if h_rules is provided
      *
-     * @param array<string, mixed> $h_params Parameters to validate, must contain 'h_params' and 'h_args' keys
-     * @param array<string, array<string, mixed>> $h_args Default argument definitions with validation rules
+     * @param array{
+     *   h_params: array<string, mixed>,
+     *   h_args: array<string, mixed>,
+     *   h_rules?: array<string, mixed>
+     * } $h_params Parameters to validate, must contain 'h_params' and 'h_args' keys
+     * @param array<string, array{
+     *   required?: bool,
+     *   default?: mixed,
+     *   no_empty?: bool,
+     *   a_values?: array<mixed>,
+     *   type?: string,
+     *   cls?: string
+     * }> $h_args Default argument definitions with validation rules
      * @return bool|crit TRUE if validation passes, error object if validation fails
      */
     static protected function _validate_params(
@@ -105,7 +127,11 @@ trait implementations {
      * - all: All parameters from a specified set must be provided
      *
      * @param array<string, mixed> $h_params Parameters to validate
-     * @param array<string, array<int, string>> $h_rules Rules to apply to the parameters
+     * @param array{
+     *   only_one?: array<int, string>,
+     *   at_least_one?: array<int, string>,
+     *   all?: array<int, string>
+     * } $h_rules Rules to apply to the parameters
      * @return bool|crit TRUE if validation passes, error object if validation fails
      */
     static protected function _validate_param_rule(
@@ -147,7 +173,14 @@ trait implementations {
      * - Validates parameter types based on naming conventions or explicit type constraints
      *
      * @param array<string, mixed> &$h_params Parameters to validate, passed by reference to allow modification
-     * @param array<string, array<string, mixed>> $h_args Argument definitions with validation rules
+     * @param array<string, array{
+     *   required?: bool,
+     *   default?: mixed,
+     *   no_empty?: bool,
+     *   a_values?: array<mixed>,
+     *   type?: string,
+     *   cls?: string
+     * }> $h_args Argument definitions with validation rules
      * @return bool|crit TRUE if validation passes, error object if validation fails
      */
     static protected function _validate_param_definition(

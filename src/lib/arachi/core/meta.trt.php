@@ -19,6 +19,14 @@ use arachi\system\errors\crit;
  */
 trait implementations {
 
+    /**
+     * Meta data storage array
+     * 
+     * Stores all meta data organized by meta data key.
+     * Each meta data item can be a scalar value or an array.
+     *
+     * @var array<string, mixed> $h_arachi_meta
+     */
     protected array $h_arachi_meta = [];
 
     /**

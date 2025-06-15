@@ -82,7 +82,12 @@ use arachi\tasks;
     /**
      * Processes a set of route configurations and attempts to map the current path to a target.
      *
-     * @param array $h_routes An array of route configurations where each configuration includes 'source', 'target', 'rule', and optionally 'target_type'.
+     * @param array<string, array{
+     *     source: string,
+     *     target: string,
+     *     rule: string,
+     *     target_type?: string
+     * }> $h_routes An array of route configurations where each configuration includes 'source', 'target', 'rule', and optionally 'target_type'.
      * @return errors|string|apps|tasks Returns an error object if no route matches, a string for non-object targets, or an instantiated object for apps or tasks.
      * @test
      * @author Jiwhang Kim <jiwhang.kim@truecoder.org>

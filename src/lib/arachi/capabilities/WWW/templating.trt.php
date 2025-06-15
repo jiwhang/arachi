@@ -66,12 +66,12 @@ trait implementations {
      *
      * Locates template files based on the specified type, name, and operation.
      * Searches for template files in the template path hierarchy and returns
-     * an array of found template files.
+     * an array of found template file paths.
      *
      * @param string $type Template type to search for
      * @param string|null $name Optional template name
      * @param string|null $op Optional operation name
-     * @return array Array of found template file paths
+     * @return array<int, string> Array of found template file paths
      */
     public function WWW_get_tpl_files(
         string $type,
@@ -155,15 +155,19 @@ trait implementations {
      *
      * @param string $op Current operation name
      * @param string $activity Current activity name
-     * @param array $a_tpl_files Array of template files to process
-     * @param array $h_tpls Template configuration
-     * @param array $h_meta Metadata for templates
-     * @param array $h_data Data to make available to templates
-     * @param array $h_form Form data to make available to templates
-     * @param array $h_auth Authentication data to make available to templates
-     * @param array $h_output Output data to make available to templates
-     * @param array $h_input Input data to make available to templates
-     * @param array $ah_validations Validation messages to make available to templates
+     * @param array<int, string> $a_tpl_files Array of template files to process
+     * @param array<string, mixed> $h_tpls Template configuration
+     * @param array<string, mixed> $h_meta Metadata for templates
+     * @param array<string, mixed> $h_data Data to make available to templates
+     * @param array<string, mixed> $h_form Form data to make available to templates
+     * @param array<string, mixed> $h_auth Authentication data to make available to templates
+     * @param array<string, mixed> $h_output Output data to make available to templates
+     * @param array<string, mixed> $h_input Input data to make available to templates
+     * @param array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }> $ah_validations Validation messages to make available to templates
      * @return string Generated template content
      */
     public function WWW_get_tpl_content(

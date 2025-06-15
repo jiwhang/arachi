@@ -10,6 +10,9 @@ use arachi\system\errors;
 class php
     extends errors {
 
+    /**
+     * @var array<int, string> Map of PHP error type codes to their string representations
+     */
     const H_PHP_ERROR_TYPES = [
         1 => 'ERROR',
         2 => 'WARNING',

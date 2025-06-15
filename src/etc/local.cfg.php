@@ -43,13 +43,5 @@ if(FALSE === include_once($arachi_cfg = path\DIR_VENDOR . '/arachi/arachi/src/li
     return FALSE;
 }
 
-/*
-// Load environments configuration (currently disabled)
-// Would load environment-specific settings from the environments.cfg.php file
-if(FALSE === ($h_environments = include_once(\local\config\path\DIR_ETC . '/environments.cfg.php'))) {
-    return new \arachi\system\errors\crit(['message' => "Cannot load environments."]);
-}
-*/
-
 // Return empty array as this configuration file doesn't provide any direct settings
 return [];

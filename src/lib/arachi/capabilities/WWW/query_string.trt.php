@@ -23,7 +23,16 @@ trait implementations {
      * Retrieves the query string parameters specific to the WWW capability.
      * Returns an array of query string parameters.
      *
-     * @return array Query string parameters
+     * @return array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> Query string parameters
      */
     public function WWW_get_query_string() {
 
@@ -36,7 +45,16 @@ trait implementations {
      * Sets the query string parameters for the WWW capability.
      * Returns TRUE on success.
      *
-     * @param array $h_query_strings Query string parameters to set
+     * @param array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> $h_query_strings Query string parameters to set
      * @return bool TRUE on success
      */
     public function WWW_set_query_string(
@@ -56,7 +74,16 @@ trait implementations {
      * Merges additional query string parameters into the current WWW query strings.
      * Returns TRUE on success.
      *
-     * @param array $h_query_strings Query string parameters to merge
+     * @param array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> $h_query_strings Query string parameters to merge
      * @return bool TRUE on success
      */
     public function WWW_merge_query_string(
@@ -79,7 +106,11 @@ trait implementations {
      *
      * @param string $op Operation name to validate query strings for
      * @param string $activity Activity name to validate query strings for
-     * @return bool|array TRUE if validation passes, or array of error messages
+     * @return bool|array<int, array{
+     *     alert: 'danger'|'warning'|'info'|'success',
+     *     level: 'error'|'warning'|'info'|'success',
+     *     message: string
+     * }> TRUE if validation passes, or array of error messages
      */
     public function WWW_validate_query_string(
         string $op,
@@ -160,7 +191,10 @@ trait implementations {
      * If the query string is configured to continue when empty and it is empty,
      * it should be ignored.
      *
-     * @param array $h_query_string Query string configuration array
+     * @param array{
+     *     value?: mixed,
+     *     on_empty?: 'continue'|'stop'
+     * } $h_query_string Query string configuration array
      * @return bool TRUE if the query string should be ignored, FALSE otherwise
      */
     protected function _WWW_query_string_should_be_ignored(
@@ -183,8 +217,26 @@ trait implementations {
      * Processes query string parameters by applying callbacks and resolving references.
      * Returns an array of processed query string objects.
      *
-     * @param array $h_query_strings Query string parameters to process
-     * @return array Processed query string objects
+     * @param array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> $h_query_strings Query string parameters to process
+     * @return array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> Processed query string objects
      */
     protected function _WWW_translate_query_strings(
         array $h_query_strings
@@ -221,9 +273,21 @@ trait implementations {
      * to their corresponding fields and applying any necessary transformations.
      * Returns an array of field values.
      *
-     * @param array $h_fields_meta Metadata for fields including default values
-     * @param array $h_query_strings Query string parameters to process
-     * @return array|crit Array of field values or critical error
+     * @param array<string, array{
+     *     value?: mixed,
+     *     default?: mixed
+     * }> $h_fields_meta Metadata for fields including default values
+     * @param array<string, array{
+     *     value?: mixed,
+     *     field?: string,
+     *     query_string?: string,
+     *     required?: bool,
+     *     type?: string,
+     *     size_min?: int,
+     *     size_max?: int,
+     *     on_empty?: 'continue'|'stop'
+     * }> $h_query_strings Query string parameters to process
+     * @return array<string, mixed>|crit Array of field values or critical error
      */
     protected function _WWW_construct_fields_from_query_strings(
         array $h_fields_meta,

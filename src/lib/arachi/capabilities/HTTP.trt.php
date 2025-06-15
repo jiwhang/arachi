@@ -36,7 +36,7 @@ trait implementations {
      * Retrieves all HTTP headers from the current request/response.
      * Returns an array of headers or an error object if retrieval fails.
      *
-     * @return array|errors Array of HTTP headers or error object
+     * @return array<int, string>|errors Array of HTTP headers or error object
      */
     public function HTTP_get_header(): errors|array {
 
@@ -49,7 +49,10 @@ trait implementations {
      * Retrieves the query string parameters from the current HTTP request.
      * Returns an array of query string parameters.
      *
-     * @return array Query string parameters
+     * @return array{
+     *     get: array<string, mixed>,
+     *     post: array<string, mixed>
+     * } Query string parameters
      */
     public function HTTP_get_query_string(): array {
 
@@ -115,7 +118,10 @@ trait implementations {
      * Merges additional query string parameters into the current request.
      * Returns TRUE on success, or an error object if validation fails.
      *
-     * @param array<string, array<string, mixed>> $h_query_strings Query string parameters to merge
+     * @param array{
+     *     get?: array<string, mixed>,
+     *     post?: array<string, mixed>
+     * } $h_query_strings Query string parameters to merge
      * @return bool|errors TRUE on success or error object on failure
      */
     public function HTTP_merge_query_string(
@@ -176,7 +182,10 @@ trait implementations {
      * Sets the query string parameters for the current HTTP request.
      * Returns TRUE on success or an error object if setting fails.
      *
-     * @param array<string, array<string, mixed>> $h_query_strings Query string parameters to set
+     * @param array{
+     *     get: array<string, mixed>,
+     *     post: array<string, mixed>
+     * } $h_query_strings Query string parameters to set
      * @return bool|errors TRUE on success or error object on failure
      */
     public function HTTP_set_query_string(
@@ -271,12 +280,12 @@ trait implementations {
 
     /**
      * Set HTTP headers
-     * 
-     * Sets the headers for the HTTP response.
+     *
+     * Sets multiple HTTP headers for the response.
      * Returns TRUE on success or an error object if setting fails.
      *
-     * @param string $a_headers Headers to set in response
-     * @return errors|bool TRUE on success or error object on failure
+     * @param array<int, string> $a_headers Array of HTTP headers to set
+     * @return bool|errors TRUE on success or error object on failure
      */
     protected function _HTTP_set_header(
         string $a_headers,
@@ -306,19 +315,18 @@ trait implementations {
     }
 
     /**
-     * Validate query string parameters
-     * 
-     * Validates query string parameters against specified rules.
-     * Can check if parameters are required, of a specific type, and within size constraints.
-     * Returns TRUE if validation passes, or an array of error messages if validation fails.
+     * Validate query string parameter
+     *
+     * Validates a query string parameter based on type, size, and required status.
+     * Returns the validated value or an error object if validation fails.
      *
      * @param string $method HTTP method ('get' or 'post')
-     * @param string $query_string Name of the query string parameter to validate
+     * @param string $query_string Query string parameter to validate
      * @param bool $required Whether the parameter is required
-     * @param string|null $type Expected type of the parameter ('string', 'number', 'array')
-     * @param int|null $size_min Minimum size constraint for the parameter
-     * @param int|null $size_max Maximum size constraint for the parameter
-     * @return bool|array<int, array<string, string>> TRUE if validation passes, or array of error messages
+     * @param string|null $type Expected type of the parameter
+     * @param int|null $size_min Minimum size/length of the parameter
+     * @param int|null $size_max Maximum size/length of the parameter
+     * @return mixed|errors Validated value or error object
      */
     protected function _HTTP_validate_query_string(
         string $method,
@@ -374,17 +382,16 @@ trait implementations {
 
     /**
      * Validate query string parameter size
-     * 
-     * Validates the size of a query string parameter against minimum and maximum constraints.
-     * Different validation logic is applied based on the parameter type (string, number, array).
-     * Returns TRUE if validation passes, or an array of error messages if validation fails.
      *
-     * @param string $query_string Name of the query string parameter to validate
+     * Validates the size/length of a query string parameter.
+     * Returns TRUE if validation passes, or an error object if it fails.
+     *
+     * @param string $query_string Query string parameter to validate
      * @param string $method HTTP method ('get' or 'post')
-     * @param string $type Type of the parameter ('string', 'number', 'array')
-     * @param int|null $size_min Minimum size constraint for the parameter
-     * @param int|null $size_max Maximum size constraint for the parameter
-     * @return bool|array<int, array<string, string>> TRUE if validation passes, or array of error messages
+     * @param string $type Type of the parameter
+     * @param int|null $size_min Minimum size/length
+     * @param int|null $size_max Maximum size/length
+     * @return bool|errors TRUE if validation passes, error object if it fails
      */
     protected function _HTTP_validate_query_string_size(
         string $query_string,
@@ -461,15 +468,14 @@ trait implementations {
 
     /**
      * Validate query string parameter type
-     * 
-     * Validates the type of a query string parameter against the specified type.
-     * Supported types include string, number, array, and date.
-     * Returns TRUE if validation passes, or an array of error messages if validation fails.
+     *
+     * Validates the type of a query string parameter.
+     * Returns TRUE if validation passes, or an error object if it fails.
      *
      * @param string $method HTTP method ('get' or 'post')
-     * @param string $query_string Name of the query string parameter to validate
-     * @param string $type Expected type of the parameter ('string', 'number', 'array', 'date')
-     * @return bool|array<int, array<string, string>>|crit TRUE if validation passes, array of error messages, or critical error
+     * @param string $query_string Query string parameter to validate
+     * @param string $type Expected type of the parameter
+     * @return bool|errors TRUE if validation passes, error object if it fails
      */
     protected function _HTTP_validate_query_string_type(
         string $method,
