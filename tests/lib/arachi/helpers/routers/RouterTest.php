@@ -52,7 +52,7 @@ class RouterTest extends TestCase
     /**
      * Test that the router can be instantiated
      */
-    public function testRouterCanBeInstantiated(): void
+    public function test_router_can_be_instantiated(): void
     {
         $this->assertInstanceOf(router::class, $this->o_router);
     }
@@ -62,7 +62,7 @@ class RouterTest extends TestCase
      *
      * @dataProvider sourcePathProvider
      */
-    public function testGetSourcePath(string $source, ?string $expected_path): void
+    public function test_get_source_path(string $source, ?string $expected_path): void
     {
         // Create a new router instance without mocking _get_source_path
         $o_router = $this->getMockBuilder(router::class)
@@ -100,7 +100,7 @@ class RouterTest extends TestCase
     /**
      * Test the _is_target_match_path method with matching and non-matching paths
      */
-    public function testIsTargetMatchPath(): void
+    public function test_is_target_match_path(): void
     {
         // Use reflection to access the protected method
         $o_reflection = new \ReflectionClass($this->o_router);
@@ -119,7 +119,7 @@ class RouterTest extends TestCase
     /**
      * Test the route method with a matching route
      */
-    public function testRouteWithMatchingRoute(): void
+    public function test_route_with_matching_route(): void
     {
         // Mock the _get_source_path method to return a specific path
         $this->o_router->expects($this->once())
@@ -153,7 +153,7 @@ class RouterTest extends TestCase
     /**
      * Test the route method with a non-object target
      */
-    public function testRouteWithNonObjectTarget(): void
+    public function test_route_with_non_object_target(): void
     {
         // Mock the _get_source_path method to return a specific path
         $this->o_router->expects($this->once())
@@ -181,7 +181,7 @@ class RouterTest extends TestCase
     /**
      * Test the route method with no matching route
      */
-    public function testRouteWithNoMatchingRoute(): void
+    public function test_route_with_no_matching_route(): void
     {
         // Mock the _get_source_path method to return a specific path
         $this->o_router->expects($this->exactly(2))
@@ -216,7 +216,7 @@ class RouterTest extends TestCase
     /**
      * Test the route method with invalid route configurations
      */
-    public function testRouteWithInvalidRouteConfiguration(): void
+    public function test_route_with_invalid_route_configuration(): void
     {
         // Create test routes with missing required parameters
         $hh_routes = [
@@ -245,7 +245,7 @@ class RouterTest extends TestCase
     /**
      * Test the route method with empty source path
      */
-    public function testRouteWithErrorHandling(): void
+    public function test_route_with_error_handling(): void
     {
         // Mock the _get_source_path method to return null
         $this->o_router->expects($this->once())

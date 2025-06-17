@@ -23,7 +23,7 @@ class DebugTest extends TestCase
      * @covers \arachi\system\errors\debug::get_message
      * @return void
      */
-    public function testDebugCanBeInstantiated(): void
+    public function test_debug_can_be_instantiated(): void
     {
         $message = 'Test debug message';
         $debug = new debug($message);
@@ -41,7 +41,7 @@ class DebugTest extends TestCase
      * @covers \arachi\system\errors\debug::__construct
      * @return void
      */
-    public function testDebugCanBeInstantiatedWithCode(): void
+    public function test_debug_can_be_instantiated_with_code(): void
     {
         $message = 'Test debug message';
         $code = 'DEBUG_CODE';
@@ -58,7 +58,7 @@ class DebugTest extends TestCase
      * @covers \arachi\system\errors\debug::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'Debug message';
         $debug = new debug($message);

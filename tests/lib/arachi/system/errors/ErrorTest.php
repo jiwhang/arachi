@@ -23,7 +23,7 @@ class ErrorTest extends TestCase
      * @covers \arachi\system\errors\error::get_message
      * @return void
      */
-    public function testErrorCanBeInstantiated(): void
+    public function test_error_can_be_instantiated(): void
     {
         $message = 'Test error message';
         $error = new error($message);
@@ -41,7 +41,7 @@ class ErrorTest extends TestCase
      * @covers \arachi\system\errors\error::__construct
      * @return void
      */
-    public function testErrorCanBeInstantiatedWithCode(): void
+    public function test_error_can_be_instantiated_with_code(): void
     {
         $message = 'Test error message';
         $code = 'TEST_CODE';
@@ -58,7 +58,7 @@ class ErrorTest extends TestCase
      * @covers \arachi\system\errors\error::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'Test message';
         $error = new error($message);

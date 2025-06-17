@@ -59,7 +59,7 @@ class ErrorsTest extends TestCase
      * This test verifies that the _system_handle_error method calls the
      * appropriate controller method if one is available for the error level.
      */
-    public function testSystemHandleErrorCallsControllerMethod(): void
+    public function test_system_handle_error_calls_controller_method(): void
     {
         // Create a proper controller class with the required method
         $o_controller = new class {
@@ -101,7 +101,7 @@ class ErrorsTest extends TestCase
      * This test verifies that the _system_handle_error method calls the
      * registered handler for the error level and code if one is available.
      */
-    public function testSystemHandleErrorCallsRegisteredHandler(): void
+    public function test_system_handle_error_calls_registered_handler(): void
     {
         // Create a handler function
         $handler = function() {
@@ -142,7 +142,7 @@ class ErrorsTest extends TestCase
      * __ERROR_HANDLER_NOT_FOUND__ when no controller method or registered handler
      * is available for the error level and code.
      */
-    public function testSystemHandleErrorReturnsNotFoundWhenNoHandlerExists(): void
+    public function test_system_handle_error_returns_not_found_when_no_handler_exists(): void
     {
         // Create a test error object with lowercase level
         $o_error = new class('Test error', 'error') extends errors {
@@ -171,7 +171,7 @@ class ErrorsTest extends TestCase
      * This test verifies that the constructor correctly initializes the error message,
      * level, and code properties.
      */
-    public function testConstructorInitializesPropertiesCorrectly(): void
+    public function test_constructor_initializes_properties_correctly(): void
     {
         // Create a test error object with lowercase level
         $o_error = new class('Test error', 'error', 'TEST_CODE') extends errors {
@@ -193,7 +193,7 @@ class ErrorsTest extends TestCase
      *
      * This test verifies that the get_message method returns the correct error message.
      */
-    public function testGetMessageReturnsErrorMessage(): void
+    public function test_get_message_returns_error_message(): void
     {
         // Create a test error object
         $o_error = new class('Test error', 'TEST') extends errors {
@@ -213,7 +213,7 @@ class ErrorsTest extends TestCase
      * This test verifies that the _system_get_stack method returns an array of stack trace
      * information with the expected structure.
      */
-    public function testSystemGetStackReturnsStackTraceInformation(): void
+    public function test_system_get_stack_returns_stack_trace_information(): void
     {
         // Create a test error object with a public method to access _system_get_stack
         $o_error = new class('Test error', 'TEST') extends errors {

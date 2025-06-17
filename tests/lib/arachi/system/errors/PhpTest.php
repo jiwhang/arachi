@@ -23,7 +23,7 @@ class PhpTest extends TestCase
      * @covers \arachi\system\errors\php::get_message
      * @return void
      */
-    public function testPhpErrorCanBeInstantiated(): void
+    public function test_php_error_can_be_instantiated(): void
     {
         $message = 'Test PHP error message';
         $phpError = new PhpError($message);
@@ -42,7 +42,7 @@ class PhpTest extends TestCase
      * @covers \arachi\system\errors\php::__construct
      * @return void
      */
-    public function testPhpErrorCanBeInstantiatedWithCode(): void
+    public function test_php_error_can_be_instantiated_with_code(): void
     {
         $message = 'Test PHP error message';
         $code = 'PHP_ERROR_CODE';
@@ -60,7 +60,7 @@ class PhpTest extends TestCase
      * @covers \arachi\system\errors\php::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'PHP error occurred';
         $phpError = new PhpError($message);

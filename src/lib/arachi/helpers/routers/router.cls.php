@@ -21,12 +21,12 @@ namespace arachi\helpers\routers;
  */
 
 use arachi\apps;
-use arachi\helpers\routers as BaseRouters;
+use arachi\helpers\routers;
 use arachi\system\errors;
 use arachi\system\errors\error;
 use arachi\tasks;
 
-    class router extends BaseRouters {
+    class router extends routers {
 
     /**
      * Extract path information from HTTP request based on source type

@@ -23,7 +23,7 @@ class InfoTest extends TestCase
      * @covers \arachi\system\errors\info::get_message
      * @return void
      */
-    public function testInfoCanBeInstantiated(): void
+    public function test_info_can_be_instantiated(): void
     {
         $message = 'Test info message';
         $info = new info($message);
@@ -41,7 +41,7 @@ class InfoTest extends TestCase
      * @covers \arachi\system\errors\info::__construct
      * @return void
      */
-    public function testInfoCanBeInstantiatedWithCode(): void
+    public function test_info_can_be_instantiated_with_code(): void
     {
         $message = 'Test info message';
         $code = 'INFO_CODE';
@@ -58,7 +58,7 @@ class InfoTest extends TestCase
      * @covers \arachi\system\errors\info::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'Information message';
         $info = new info($message);

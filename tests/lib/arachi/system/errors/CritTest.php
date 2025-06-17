@@ -45,7 +45,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors::__construct
      * @return void
      */
-    public function testCritCanBeInstantiated(): void
+    public function test_crit_can_be_instantiated(): void
     {
         // Arrange
         $message = 'Test critical error';
@@ -107,7 +107,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors::__construct
      * @return void
      */
-    public function testCritCanBeInstantiatedWithCode(): void
+    public function test_crit_can_be_instantiated_with_code(): void
     {
         // Arrange
         $message = 'Test critical error with code';
@@ -167,7 +167,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors\crit::__construct
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         // Arrange
         $message = 'Test message';
@@ -195,7 +195,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors\crit::_system_handle_error
      * @return void
      */
-    public function testSystemHandleErrorMethodIsNeverReturnType(): void
+    public function test_system_handle_error_method_is_never_return_type(): void
     {
         // Arrange
         $reflection = new ReflectionClass(crit::class);
@@ -227,7 +227,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors\crit::__construct
      * @return void
      */
-    public function testConstructorCallsSystemHandleError(): void
+    public function test_constructor_calls_system_handle_error(): void
     {
         // Create a reflection of the crit class
         $reflection = new ReflectionClass(crit::class);
@@ -257,7 +257,7 @@ class CritTest extends TestCase
      * @covers \arachi\system\errors\crit::__construct
      * @return void
      */
-    public function testConstructorThrowsTypeErrorForInvalidMessage(): void
+    public function test_constructor_throws_type_error_for_invalid_message(): void
     {
         $this->expectException(TypeError::class);
         $this->expectExceptionMessage('must be of type string');

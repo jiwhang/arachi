@@ -23,7 +23,7 @@ class WarnTest extends TestCase
      * @covers \arachi\system\errors\warn::get_message
      * @return void
      */
-    public function testWarnCanBeInstantiated(): void
+    public function test_warn_can_be_instantiated(): void
     {
         $message = 'Test warning message';
         $warn = new warn($message);
@@ -41,7 +41,7 @@ class WarnTest extends TestCase
      * @covers \arachi\system\errors\warn::__construct
      * @return void
      */
-    public function testWarnCanBeInstantiatedWithCode(): void
+    public function test_warn_can_be_instantiated_with_code(): void
     {
         $message = 'Test warning message';
         $code = 'WARN_CODE';
@@ -58,7 +58,7 @@ class WarnTest extends TestCase
      * @covers \arachi\system\errors\warn::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'Warning message';
         $warn = new warn($message);

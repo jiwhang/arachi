@@ -24,7 +24,7 @@ class NoticeTest extends TestCase
      * @covers \arachi\system\errors\notice::get_message
      * @return void
      */
-    public function testNoticeCanBeInstantiated(): void
+    public function test_notice_can_be_instantiated(): void
     {
         $message = 'Test notice message';
         $notice = new notice($message);
@@ -42,7 +42,7 @@ class NoticeTest extends TestCase
      * @covers \arachi\system\errors\notice::__construct
      * @return void
      */
-    public function testNoticeCanBeInstantiatedWithCode(): void
+    public function test_notice_can_be_instantiated_with_code(): void
     {
         $message = 'Test notice message';
         $code = 'NOTICE_CODE';
@@ -59,7 +59,7 @@ class NoticeTest extends TestCase
      * @covers \arachi\system\errors\notice::get_message
      * @return void
      */
-    public function testGetMessageReturnsCorrectMessage(): void
+    public function test_get_message_returns_correct_message(): void
     {
         $message = 'Notice message';
         $notice = new notice($message);
