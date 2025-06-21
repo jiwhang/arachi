@@ -53,17 +53,17 @@ trait implementations {
             $set_method = "set_$property";
             $get_method = "get_$property";
             
-            // Check if the target object has the setter method
+            //Check if the target object has the setter method
             if(!method_exists($o_obj, $set_method) || !is_callable([$o_obj, $set_method])) {
                 return new crit(message: get_class($o_obj) . "->$set_method() is not callable.");
             }
             
-            // Check if the current object has the getter method
+            //Check if the current object has the getter method
             if(!method_exists($this, $get_method) || !is_callable([$this, $get_method])) {
                 return new crit(message: get_class($this) . "->$get_method() is not callable.");
             }
             
-            // Call the setter with the value from the getter
+            //Call the setter with the value from the getter
             $o_obj->$set_method($this->$get_method());
         }
 

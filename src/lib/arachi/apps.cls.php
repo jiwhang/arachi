@@ -46,32 +46,32 @@ use const local\config\path\DIR;
  * array{
  *   // Route definitions for mapping requests to tasks
  *   h_routes?: array<string, array{
- *     pattern: string,       // URL pattern to match
- *     task: string,          // Task class to instantiate
- *     method?: string,       // HTTP method requirement (GET, POST, etc.)
- *     content_type?: string, // Required Content-Type header
- *     conditions?: array     // Additional matching conditions
+ *     pattern: string,       //URL pattern to match
+ *     task: string,          //Task class to instantiate
+ *     method?: string,       //HTTP method requirement (GET, POST, etc.)
+ *     content_type?: string, //Required Content-Type header
+ *     conditions?: array     //Additional matching conditions
  *   }>,
  *   
- *   // Environment-specific configuration
+ *   //Environment-specific configuration
  *   h_environments?: array{
- *     // Environment routing rules
+ *     //Environment routing rules
  *     h_routes?: array<string, array{
- *       pattern?: string,     // Pattern to match environment
- *       controller?: string,  // Environment identifier
- *       conditions?: array    // Additional conditions
+ *       pattern?: string,     //Pattern to match environment
+ *       controller?: string,  //Environment identifier
+ *       conditions?: array    //Additional matching conditions
  *     }>,
  *     
- *     // Environment-specific overrides
- *     development?: array,    // Development environment settings
- *     testing?: array,        // Testing environment settings
- *     production?: array      // Production environment settings
+ *     //Environment-specific overrides
+ *     development?: array,    //Development environment settings
+ *     testing?: array,        //Testing environment settings
+ *     production?: array      //Production environment settings
  *   },
  *   
- *   // Resource definitions
+ *   //Resource definitions
  *   h_resources?: array,
  *   
- *   // Input processing configuration
+ *   //Input processing configuration
  *   h_inputs?: array
  * }
  * ```
@@ -143,7 +143,7 @@ abstract class apps
         WWW $o_task,
     ): errors|bool {
 
-        // Execute the task through its execution lifecycle
+        //Execute the task through its execution lifecycle
         if($o_task->execute() !== TRUE) {
             return new error(message: 'A task failed to execute.');
         }
@@ -194,10 +194,10 @@ abstract class apps
      */
     protected function _get_config(): errors|array {
 
-        // Construct the full path to the application's configuration file
+        //Construct the full path to the application's configuration file
         $config_file = DIR . '/' . $this->get_path() . '.cfg.php';
 
-        // Attempt to load the configuration file
+        //Attempt to load the configuration file
         if(!($h_configs = include_once($config_file))) {
             return new crit(message: "Cannot include config file: '$config_file'");
         }
@@ -242,21 +242,21 @@ abstract class apps
         array $h_configs = [],
     ): string|errors {
 
-        // Verify that at least one environment is defined
+        //Verify that at least one environment is defined
         if(empty($h_configs['h_environments'])) {
             return new crit(message: 'No environments are defined.');
         }
 
-        // Check that environment routing rules exist
+        //Check that environment routing rules exist
         if(empty($h_configs['h_environments']['h_routes'])) {
             return new crit(message: 'No environment routes are available');
         }
 
-        // Instantiate the router component
+        //Instantiate the router component
         $o_router = $this->get_object(cls: '\arachi\helpers\routers\router'); 
-        // Legacy approach: $this->get_resource_object(['type' => 'helpers/routers']);
+        //Legacy approach: $this->get_resource_object(['type' => 'helpers/routers']);
 
-        // Use the router to determine the environment based on routing rules
+        //Use the router to determine the environment based on routing rules
         if(system::is_error(
             $environment = $o_router->route(h_routes: $h_configs['h_environments']['h_routes']))
         ) {
@@ -346,20 +346,20 @@ abstract class apps
         array $h_configs = [],
     ): errors|tasks {
 
-        // Verify that task routing rules exist in the configuration
+        //Verify that task routing rules exist in the configuration
         if(empty($h_configs['h_routes'])) {
             return new error(message: 'No task routes are defined.');
         }
 
-        // Obtain a router object from the resource system
+        //Obtain a router object from the resource system
         $o_router = $this->get_resource_object(type: 'helpers/routers');
 
-        // Use the router to match the current request against task routes
+        //Use the router to match the current request against task routes
         if(system::is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
             return new error(message: 'Cannot map a route to a task.');
         }
 
-        // Return the instantiated task object that will handle the request
+        //Return the instantiated task object that will handle the request
         return $o_task;
     }
 
@@ -414,12 +414,12 @@ abstract class apps
         $h_merged_config = array_replace_recursive($h_merged_app_config, $h_params['h_app_config']['h_environments'][$h_params['environment']] ?? []);
         */
 
-        // Merge the base application configuration with environment-specific overrides
-        // Environment settings take precedence over application defaults
+        //Merge the base application configuration with environment-specific overrides
+        //Environment settings take precedence over application defaults
         $h_merged_config = array_replace_recursive($h_app_config, $h_app_config['h_environments'][$environment] ?? []);
 
-        // Optionally remove the environments section from the merged config to avoid confusion
-        // This is commented out as it may be needed in some contexts
+        //Optionally remove the environments section from the merged config to avoid confusion
+        //This is commented out as it may be needed in some contexts
         //unset($h_merged_config['h_environments']);
 
         return $h_merged_config;

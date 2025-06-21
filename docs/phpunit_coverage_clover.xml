@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1750137967">
-  <project timestamp="1750137967">
+<coverage generated="1750140271">
+  <project timestamp="1750140271">
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/etc/local.cfg.php">
       <line num="21" type="stmt" count="0"/>
       <line num="22" type="stmt" count="0"/>
@@ -137,34 +137,34 @@
       <metrics loc="224" ncloc="87" classes="1" methods="5" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="18" coveredstatements="7" elements="23" coveredelements="8"/>
     </file>
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi.lib.php">
-      <line num="19" type="stmt" count="3"/>
-      <line num="21" type="stmt" count="3"/>
-      <line num="22" type="stmt" count="3"/>
-      <line num="23" type="stmt" count="3"/>
-      <line num="24" type="stmt" count="3"/>
-      <line num="26" type="stmt" count="3"/>
+      <line num="19" type="stmt" count="4"/>
+      <line num="21" type="stmt" count="4"/>
+      <line num="22" type="stmt" count="4"/>
+      <line num="23" type="stmt" count="4"/>
+      <line num="24" type="stmt" count="4"/>
+      <line num="26" type="stmt" count="4"/>
       <line num="27" type="stmt" count="0"/>
-      <line num="29" type="stmt" count="3"/>
-      <line num="32" type="stmt" count="3"/>
-      <line num="34" type="stmt" count="3"/>
+      <line num="29" type="stmt" count="4"/>
+      <line num="32" type="stmt" count="4"/>
+      <line num="34" type="stmt" count="4"/>
       <line num="42" type="stmt" count="0"/>
       <line num="44" type="stmt" count="0"/>
       <line num="47" type="stmt" count="0"/>
-      <line num="56" type="stmt" count="3"/>
-      <line num="57" type="stmt" count="3"/>
+      <line num="56" type="stmt" count="4"/>
+      <line num="57" type="stmt" count="4"/>
       <line num="59" type="stmt" count="2"/>
       <line num="60" type="stmt" count="2"/>
-      <line num="61" type="stmt" count="3"/>
+      <line num="61" type="stmt" count="4"/>
       <line num="63" type="stmt" count="2"/>
       <line num="64" type="stmt" count="2"/>
-      <line num="67" type="stmt" count="3"/>
-      <line num="71" type="stmt" count="3"/>
-      <line num="74" type="stmt" count="3"/>
-      <line num="75" type="stmt" count="3"/>
+      <line num="67" type="stmt" count="4"/>
+      <line num="71" type="stmt" count="4"/>
+      <line num="74" type="stmt" count="4"/>
+      <line num="75" type="stmt" count="4"/>
       <line num="76" type="stmt" count="0"/>
       <line num="77" type="stmt" count="0"/>
-      <line num="79" type="stmt" count="3"/>
-      <line num="81" type="stmt" count="3"/>
+      <line num="79" type="stmt" count="4"/>
+      <line num="81" type="stmt" count="4"/>
       <line num="89" type="stmt" count="0"/>
       <line num="90" type="stmt" count="0"/>
       <line num="93" type="stmt" count="0"/>
@@ -1701,11 +1701,11 @@
     </file>
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/system.cls.php">
       <class name="arachi\system" namespace="global">
-        <metrics complexity="22" methods="14" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="34" coveredstatements="6" elements="48" coveredelements="8"/>
+        <metrics complexity="22" methods="14" coveredmethods="4" conditionals="0" coveredconditionals="0" statements="34" coveredstatements="9" elements="48" coveredelements="13"/>
       </class>
-      <line num="41" type="method" name="__construct" visibility="public" complexity="1" crap="2" count="0"/>
-      <line num="46" type="stmt" count="0"/>
-      <line num="47" type="stmt" count="0"/>
+      <line num="41" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="1"/>
+      <line num="46" type="stmt" count="1"/>
+      <line num="47" type="stmt" count="1"/>
       <line num="58" type="method" name="_get_type" visibility="protected" complexity="2" crap="6" count="0"/>
       <line num="60" type="stmt" count="0"/>
       <line num="61" type="stmt" count="0"/>
@@ -1745,13 +1745,13 @@
       <line num="191" type="stmt" count="0"/>
       <line num="192" type="stmt" count="0"/>
       <line num="201" type="stmt" count="0"/>
-      <line num="207" type="method" name="get_summary" visibility="public" complexity="1" crap="2" count="0"/>
-      <line num="209" type="stmt" count="0"/>
+      <line num="207" type="method" name="get_summary" visibility="public" complexity="1" crap="1" count="1"/>
+      <line num="209" type="stmt" count="1"/>
       <line num="215" type="method" name="get_error" visibility="public" complexity="1" crap="2" count="0"/>
       <line num="217" type="stmt" count="0"/>
       <line num="223" type="method" name="get_exception" visibility="public" complexity="1" crap="2" count="0"/>
       <line num="225" type="stmt" count="0"/>
-      <metrics loc="228" ncloc="141" classes="1" methods="14" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="34" coveredstatements="6" elements="48" coveredelements="8"/>
+      <metrics loc="228" ncloc="141" classes="1" methods="14" coveredmethods="4" conditionals="0" coveredconditionals="0" statements="34" coveredstatements="9" elements="48" coveredelements="13"/>
     </file>
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/system/errors.cls.php">
       <class name="arachi\system\errors" namespace="global">
@@ -2089,14 +2089,15 @@
     </file>
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/system/summaries/summary.cls.php">
       <class name="arachi\system\summaries\summary" namespace="global">
-        <metrics complexity="2" methods="1" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="4" coveredstatements="0" elements="5" coveredelements="0"/>
+        <metrics complexity="2" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="5" coveredstatements="5" elements="6" coveredelements="6"/>
       </class>
-      <line num="38" type="method" name="__construct" visibility="public" complexity="2" crap="6" count="0"/>
-      <line num="43" type="stmt" count="0"/>
-      <line num="44" type="stmt" count="0"/>
-      <line num="45" type="stmt" count="0"/>
-      <line num="46" type="stmt" count="0"/>
-      <metrics loc="49" ncloc="23" classes="1" methods="1" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="4" coveredstatements="0" elements="5" coveredelements="0"/>
+      <line num="38" type="method" name="__construct" visibility="public" complexity="2" crap="2" count="5"/>
+      <line num="43" type="stmt" count="5"/>
+      <line num="45" type="stmt" count="5"/>
+      <line num="46" type="stmt" count="5"/>
+      <line num="47" type="stmt" count="5"/>
+      <line num="48" type="stmt" count="5"/>
+      <metrics loc="52" ncloc="25" classes="1" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="5" coveredstatements="5" elements="6" coveredelements="6"/>
     </file>
     <file name="/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/tasks.cls.php">
       <class name="arachi\tasks" namespace="global">
@@ -2121,6 +2122,6 @@
       <line num="66" type="stmt" count="0"/>
       <metrics loc="68" ncloc="39" classes="1" methods="1" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="10" coveredstatements="0" elements="11" coveredelements="0"/>
     </file>
-    <metrics files="80" loc="10224" ncloc="4803" classes="44" methods="194" coveredmethods="16" conditionals="0" coveredconditionals="0" statements="1524" coveredstatements="110" elements="1718" coveredelements="126"/>
+    <metrics files="80" loc="10227" ncloc="4805" classes="44" methods="194" coveredmethods="19" conditionals="0" coveredconditionals="0" statements="1525" coveredstatements="118" elements="1719" coveredelements="137"/>
   </project>
 </coverage>

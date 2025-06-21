@@ -1,12 +1,23 @@
 <?php
 namespace arachi\system\errors;
 
-/*
- *
- */
-
 use arachi\system\errors;
 
+/**
+ * PHP Error Handler Class
+ * 
+ * Handles PHP errors in the Arachi framework. This class extends the base errors
+ * class to provide specialized handling for PHP-generated errors including
+ * warnings, notices, fatal errors, and user-defined errors. It maps PHP error
+ * type codes to human-readable error type names and processes them through
+ * the framework's error handling system.
+ * 
+ * @package arachi
+ * @subpackage system\errors
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @see arachi\system\errors
+ */
 class php
     extends errors {
 
@@ -32,8 +43,14 @@ class php
     ];
 
     /**
-     * @param string $message
-     * @param string|null $code
+     * Constructor for PHP Error Handler
+     * 
+     * Initializes a new PHP error handler instance with the specified error
+     * message and optional error code. If a numeric error code is provided,
+     * it will be converted to its corresponding string representation.
+     * 
+     * @param string $message The error message
+     * @param string|null $code The error code (can be numeric or string)
      */
     public function __construct(
         string $message,
@@ -50,7 +67,13 @@ class php
     }
 
     /**
-     * @return mixed
+     * System Error Handler Method
+     * 
+     * Delegates error handling to the parent class's system error handler.
+     * This method is called automatically during construction to process
+     * the PHP error through the framework's error handling system.
+     * 
+     * @return mixed The result of the parent's error handling process
      */
     protected function _system_handle_error(): mixed {
 

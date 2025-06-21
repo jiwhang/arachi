@@ -39,6 +39,8 @@ class summary
         object $o_obj,
         string $message,
     ) {
+        // Call parent constructor with default values
+        parent::__construct(TRUE, TRUE);
 
         if(self::$b_keep_summaries) {
             $hash = spl_object_hash($o_obj);

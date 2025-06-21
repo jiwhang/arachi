@@ -5,6 +5,21 @@ use arachi\system\errors;
 use arachi\system\errors\crit;
 use ReflectionClass;
 
+/**
+ * Properties Implementation Trait
+ * 
+ * Provides comprehensive property management functionality for the Arachi framework.
+ * This trait implements methods for creating, reading, updating, and deleting object
+ * properties, including support for both instance and static properties. It offers
+ * flexible property operations such as appending, replacing, and updating values
+ * with extensive validation and error handling capabilities.
+ * 
+ * @package arachi
+ * @subpackage core\properties
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @see arachi\system\errors
+ */
 trait implementations {
 
     /**
@@ -144,19 +159,19 @@ trait implementations {
 
         $argc = func_num_args();
 
-        //Return all properties.
+        //Return all properties when no arguments are provided
         if($argc == 0) {
             return $this->_get_property();
         }
 
-        //Return a single property with a key.
+        //Return a single property with a specific key
         if(!empty($property) and !empty($key)) {
             $h_properties = $this->_get_property(
                 h_properties: [$property => [$key]],
                 b_static: empty($b_static) ? FALSE : $b_static,
                 on_fail: $on_fail ?? NULL,
             );
-            //if the property and the key has been set
+            //Check if the property and the key have been set successfully
             if(
                 !empty($h_properties[$property]) and
                 is_array($h_properties[$property]) and
@@ -165,11 +180,11 @@ trait implementations {
                 return $h_properties[$property][$key];
             }
 
-            //The requested key has been not set, return NULL.
+            //The requested key has not been set, return NULL
             return NULL;
         }
 
-        //Return a single property with multiple keys.
+        //Return a single property with multiple keys
         if(!empty($property) and !empty($a_keys)) {
             $h_properties = $this->_get_property(
                 h_properties: [$property => [array_fill_keys($a_keys, TRUE)]],
@@ -180,7 +195,7 @@ trait implementations {
             return $h_properties[$property];
         }
 
-        //Return multiple properties
+        //Return multiple properties by property names array
         if(!empty($a_properties)) {
             return $this->_get_property(
                 h_properties: array_fill_keys($a_properties, TRUE),
@@ -189,7 +204,7 @@ trait implementations {
             );
         }
 
-        //Return multiple properties with multiple keys.
+        //Return multiple properties with multiple keys using associative array
         if(!empty($h_properties)) {
             return $this->_get_property(
                 h_properties: $h_properties,
@@ -198,7 +213,7 @@ trait implementations {
             );
         }
 
-        //Return a single property
+        //Return a single property without any keys
         if(!empty($property)) {
             $h_properties = $this->_get_property(
                 h_properties: [$property => TRUE],
@@ -213,13 +228,18 @@ trait implementations {
     }
 
     /**
-     * @param string|null $property
-     * @param string|null $key
-     * @param array $a_keys
-     * @param array $h_properties
-     * @param bool $b_static
-     * @param string|null $on_fail
-     * @return mixed
+     * Get static property values
+     * 
+     * Retrieves static property values from the class. This method delegates to
+     * get_property with static property handling enabled by default.
+     * 
+     * @param string|null $property The name of the static property to retrieve
+     * @param string|null $key A specific key to retrieve from the static property (for array properties)
+     * @param array<int, string> $a_keys List of keys to retrieve from the static property
+     * @param array<string, mixed> $h_properties Associative array mapping static property names to keys or TRUE
+     * @param bool $b_static Whether to get static properties (default: TRUE)
+     * @param string|null $on_fail Value to return if the static property doesn't exist
+     * @return mixed The requested static property value(s) or error object on failure
      */
     public function get_static_property(
         ?string $property = NULL,
@@ -329,7 +349,7 @@ trait implementations {
 
         $argc = count(func_get_args());
 
-        //Setting a single property with value.
+        //Setting a single property with a value (4 arguments: b_static, operation, property, value)
         if($argc == 4 and !empty($property)/* and array_key_exists('value', $h_params)*/) {
             return $this->_set_property(
                 h_properties: [$property => $value],
@@ -338,7 +358,7 @@ trait implementations {
             );
         }
 
-        //Updating a single property with a single key and value.
+        //Updating a single property with a single key and value (5 arguments: b_static, operation, property, key, value)
         if($argc == 5 and !empty($property) and !empty($key)/* and array_key_exists('value', $h_params)*/) {
             //$a_ = array($property => array($key => $value));
             return $this->_set_property(
@@ -349,7 +369,7 @@ trait implementations {
             );
         }
 
-        //Updating a single property with a single key with multiple values.
+        //Updating a single property with a single key with multiple values (6 arguments: b_static, operation, property, key, h_values)
         if($argc == 6 and !empty($property) and !empty($key) /* and !empty($h_values)*/) {
             return $this->_set_property(
                 h_properties: [$property => [$key => $h_values]],
@@ -359,7 +379,7 @@ trait implementations {
             );
         }
 
-        //Updating a single property with multiple keys and values.
+        //Updating a single property with multiple keys and values (6 arguments: b_static, operation, property, h_values)
         if($argc == 6 and !empty($property) and empty($key) /*and array_key_exists('h_values', $h_params)*/) {
             return $this->_set_property(
                 h_properties: [$property => $h_values],
@@ -369,7 +389,7 @@ trait implementations {
             );
         }
 
-        //Overriding multiple properties with a single value.
+        //Overriding multiple properties with a single value (7 arguments: b_static, operation, property, value, a_properties)
         if($argc == 7 and !empty($a_properties)/* and array_key_exists('value', $h_params)*/) {
             $h_properties = [];
             foreach($a_properties as $property) {
@@ -383,7 +403,7 @@ trait implementations {
             );
         }
 
-        //Overriding multiple properties with multiple values.
+        //Overriding multiple properties with multiple values (8 arguments: b_static, operation, property, value, key, h_values, a_properties, h_properties)
         if($argc == 8 and !empty($h_properties)) {
             return $this->_set_property(
                 h_properties: $h_properties,
@@ -396,14 +416,19 @@ trait implementations {
     }
 
     /**
-     * @param string|null $property
-     * @param string|null $key
-     * @param mixed|null $value
-     * @param array $h_values
-     * @param array $a_properties
-     * @param array $h_properties
-     * @param bool $b_static
-     * @return bool|errors
+     * Set static property values
+     * 
+     * Sets values for one or more static properties. This method delegates to
+     * set_property with static property handling enabled by default.
+     * 
+     * @param string|null $property The name of the static property to set
+     * @param string|null $key The key to use when setting (for associative arrays)
+     * @param mixed|null $value The value to set
+     * @param array<string, mixed> $h_values Values to set for multiple static properties
+     * @param array<int, string> $a_properties List of static properties to set
+     * @param array<string, mixed> $h_properties Associative array mapping static property names to values
+     * @param bool $b_static Whether to set static properties (default: TRUE)
+     * @return bool|errors TRUE on success, error object on failure
      */
     public function set_static_property(
         ?string $property = NULL,
@@ -429,9 +454,14 @@ trait implementations {
     }
 
     /**
-     * @param string|null $property
-     * @param array $a_properties
-     * @return array|bool
+     * Check if static properties exist
+     * 
+     * Checks if one or more static properties exist in the class.
+     * Returns TRUE if all specified static properties exist, or an array of properties that don't exist.
+     * 
+     * @param string|null $property A single static property name to check for existence
+     * @param array<int, string> $a_properties List of static property names to check for existence
+     * @return array|bool TRUE if all static properties exist, or array of non-existent static properties
      */
     public function static_property_exists(
         ?string $property = NULL,
@@ -461,7 +491,9 @@ trait implementations {
         array $h_properties = [],
     ): bool|errors {
 
+        //Check if properties don't exist (property_exists returns TRUE if they exist, array if they don't)
         if($this->property_exists(a_properties: array_keys($h_properties))) {
+            //Create each property with its specified value
             foreach($h_properties as $property => $value) {
                 $this->$property = $value;
             }
@@ -473,8 +505,13 @@ trait implementations {
     }
 
     /**
-     * @param array $a_properties
-     * @return errors|array
+     * Get parent class properties
+     * 
+     * Retrieves properties from the parent class. This method uses reflection to
+     * access class variables from the parent class.
+     * 
+     * @param array<int, string> $a_properties List of parent property names to retrieve
+     * @return errors|array Parent class properties or error object on failure
      */
     protected function _get_parent_property(
         array $a_properties = [],
@@ -511,6 +548,7 @@ trait implementations {
         ?string $on_fail = NULL,
     ): errors|string|array {
 
+        //Get all properties based on whether static or instance properties are requested
         if(!empty($b_static)) {
             $o_reflection = new ReflectionClass($this);
             $h_all_properties = $o_reflection->getStaticProperties();
@@ -518,14 +556,14 @@ trait implementations {
             $h_all_properties = get_object_vars($this);
         }
 
-        //Caller wants all properties.
+        //Caller wants all properties when no specific properties are requested
         if(empty($h_properties)) {
             return $h_all_properties;
         }
 
-        //Caller wants only requested properties.
+        //Check if all requested properties exist
         if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
-            //Make sure all the requested properties actually exists.
+            //Make sure all the requested properties actually exist
             if($on_fail === NULL) {
                 return new crit(message: "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found));
             }
@@ -533,30 +571,30 @@ trait implementations {
             return $on_fail;
         }
 
-        //Get the properties.
+        //Get the requested properties
         $h_return_properties = [];
         foreach($h_properties as $property => $m_value) {
-            //For each requested property.
+            //For each requested property
             if(is_array($m_value)) {
-                //Get only specified keys
+                //Get only specified keys from the property
                 foreach($m_value as $key) {
                     if(is_array($key)) {
-                        //'a_keys' specified
+                        //'a_keys' specified - handle array of keys with values
                         foreach($key as $k => $v) {
                             if(array_key_exists($k, $h_all_properties[$property])) {
                                 $h_return_properties[$property][$k] = $h_all_properties[$property][$k];
                             }
                         }
                     } else {
-                        //'key' specified.
+                        //'key' specified - handle single key
                         if(array_key_exists($key, $h_all_properties[$property])) {
-                            //Make sure the key actually exiss.
+                            //Make sure the key actually exists
                             $h_return_properties[$property][$key] = $h_all_properties[$property][$key];
                         }
                     }
                 }
             } else {
-                //Get specified property.
+                //Get the entire specified property
                 $h_return_properties[$property] = $h_all_properties[$property];
             }
         }
@@ -565,8 +603,14 @@ trait implementations {
     }
 
     /**
-     * @param array $a_properties
-     * @return bool|errors
+     * Merge parent and child properties
+     * 
+     * Merges properties from the parent class with properties from the current object.
+     * This method uses array_replace_recursive to merge the properties, with child
+     * properties taking precedence over parent properties.
+     * 
+     * @param array<int, string> $a_properties List of property names to merge
+     * @return bool|errors TRUE on success, error object on failure
      */
     protected function _merge_parent_property(
         array $a_properties = [],
@@ -591,8 +635,13 @@ trait implementations {
     }
 
     /**
-     * @param array $a_properties
-     * @return bool|array
+     * Check if parent properties exist
+     * 
+     * Checks if the specified properties exist in the parent class.
+     * Returns TRUE if all properties exist, or an array of properties that don't exist.
+     * 
+     * @param array<int, string> $a_properties List of parent property names to check
+     * @return bool|array TRUE if all parent properties exist, or array of non-existent parent properties
      */
     protected function _parent_property_exists(
         array $a_properties = [],
@@ -606,9 +655,14 @@ trait implementations {
     }
 
     /**
-     * @param array $a_properties
-     * @param bool $b_static
-     * @return bool|array
+     * Check if properties exist
+     * 
+     * Checks if the specified properties exist in the object or class.
+     * Returns TRUE if all properties exist, or an array of properties that don't exist.
+     * 
+     * @param array<int, string> $a_properties List of property names to check
+     * @param bool $b_static Whether to check static properties instead of instance properties
+     * @return bool|array TRUE if all properties exist, or array of non-existent properties
      */
     protected function _property_exists(
         array $a_properties = [],
@@ -629,8 +683,13 @@ trait implementations {
     }
 
     /**
-     * @param array $h_properties
-     * @return bool
+     * Replace property values
+     * 
+     * Directly replaces property values without validation or operations.
+     * This method simply assigns new values to existing properties.
+     * 
+     * @param array<string, mixed> $h_properties Associative array of property names and values to replace
+     * @return bool TRUE on success
      */
     protected function _replace_property(
         array $h_properties = [],
@@ -662,7 +721,7 @@ trait implementations {
         bool    $b_update = FALSE,
     ): bool|errors {
 
-        //Makes sure the properties exist.
+        //Validate that all properties exist before attempting to set them
         if(
             is_array($m_return = $this->_property_exists(
                 a_properties: array_keys($h_properties),
@@ -673,26 +732,30 @@ trait implementations {
             return new crit(message: "Failed to set a property for '" . get_called_class() . '. The propery does not exists: ' . implode(', ', $m_return));
         }
 
+        //Process each property
         foreach($h_properties as $property => $m_value) {
+            //Get reference to the property (static or instance)
             if(!empty($b_static)) {
-                //Point to static property.
+                //Point to static property
                 $ref =& static::${$property};
             } else {
                 $ref =& $this->$property;
             }
+            
             if(!empty($b_update) and is_array($m_value)) {
-                //Update the keys of the property one by one.
+                //Update the keys of the property one by one
                 if(!is_array($ref)) {
-                    //Property must be an array.
+                    //Property must be an array for key-based updates
                     return new crit(message: "Cannot set array value to non-array property: $property.");
                 }
+                
                 foreach($m_value as $key => $value) {
                     if($operation == 'append') {
-                        //Append operation
+                        //Append operation - add value to array
                         if(!is_array($ref)) {
                             return new crit(message: "Cannot perform $operation on non-array property: $property.");
                         }
-                        //Create key if it does not exist yet.
+                        //Create key if it does not exist yet
                         if(!array_key_exists($key, $ref)) {
                             $ref[$key] = [];
                         }
@@ -701,22 +764,22 @@ trait implementations {
                         }
                         $ref[$key][] = $value;
                     } else {
-                        //Set operation
+                        //Set operation - replace value at key
                         $ref[$key] = $value;
                     }
                 }
             } elseif(empty($operation)) {
-                //Override the property by setting.
+                //Override the property by setting it directly
                 $ref = $m_value;
             } elseif($operation == 'append') {
-                //Override the property by appending.
+                //Override the property by appending to it
                 if(!is_array($ref)) {
-                    //Property must be an array.
+                    //Property must be an array for append operations
                     return new crit(message: "Cannot perform $operation on non-array property: $property.");
                 }
                 $ref[] = $m_value;
             } else {
-                //Unknow operation specified.
+                //Unknown operation specified
                 return new crit(message: "Unknown operation '$operation' for " . get_called_class() . '::' . __METHOD__ . '()');
             }
             unset($ref);
