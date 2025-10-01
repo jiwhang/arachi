@@ -48,7 +48,7 @@ interface contracts {
      * @return bool|array TRUE if all properties exist, or array of non-existent properties
      */
     public function property_exists(
-        string $property = NULL,
+        ?string $property = NULL,
         array  $a_properties = [],
     ): bool|array;
 

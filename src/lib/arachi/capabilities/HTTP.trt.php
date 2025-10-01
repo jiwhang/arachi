@@ -148,7 +148,7 @@ trait implementations {
      */
     public function HTTP_query_string_exists(
         string $query_string,
-        string $method = NULL,
+        ?string $method = NULL,
     ): bool|string|errors {
 
         $h_HTTP_query_strings = $this->HTTP_get_query_string();

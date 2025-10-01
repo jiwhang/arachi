@@ -29,6 +29,7 @@ trait implementations {
      */
     public function get_cls(): string {
 
+        //Return the fully qualified class name with a leading backslash
         return '\\' . get_called_class();
     }
 
@@ -42,8 +43,10 @@ trait implementations {
      */
     public function get_name(): string {
 
+        //Split the FQCN by backslashes
         $a_names = explode('\\', get_called_class());
 
+        //Return the last element, which is the short name
         return array_pop($a_names);
     }
 
@@ -54,11 +57,15 @@ trait implementations {
       */
     protected function _is_local(): bool|string {
 
+        //Get the class name parts
        $a_path = explode('\\', get_class($this));
+        //Check if the top-level namespace is 'arachi'
        if($a_path[0] != 'arachi') {
+            //If not, it's a local class; return the top-level namespace
            return $a_path[0];
        }
 
+        //If it's an 'arachi' class, it's not local
        return FALSE;
     }
 
@@ -143,8 +150,10 @@ trait implementations {
      */
     public function get_path(): string {
 
+        //Split the FQCN into namespace parts
         $a_namespaces = explode('\\', get_called_class());
 
+        //Join the parts with a directory separator
         return implode('/', $a_namespaces);
     }
 
@@ -165,15 +174,21 @@ trait implementations {
         string $capability,
     ): bool {
 
+        //Get the class of the current object
         $cls = get_class($this);
+        //Get all traits used by this class
         $a_traits = class_uses($cls);
+        //Iterate through parent classes
         while($cls = get_parent_class($cls)) {
+            //Merge parent traits with the current list
             $a_traits = array_merge(class_uses($cls), $a_traits);
         }
+        //Check if any trait matches the capability pattern
         if(!empty(preg_grep("/capabilities\\\\$capability$/", $a_traits))) {
             return TRUE;
         }
 
+        //Return false if no matching capability trait is found
         return FALSE;
     }
 
@@ -228,12 +243,17 @@ trait implementations {
         bool $b_summary = FALSE,
     ): mixed {
 
+        //Determine the target object for the callback
         $o_resource = empty($resource) ? $this : $this->get_resource_object(type: $resource);
+        //Check if the method exists and is callable on the target object
         if(method_exists($o_resource, $callback) and is_callable([$o_resource, $callback])) {
+            //If summary mode is enabled, create a summary log
             if($b_summary) {
                 new summary(o_obj: $this, message: "Calling callback: $callback");
             }
+            //Call the callback method with the provided parameters
             $return = $o_resource->{$callback}($h_params);
+            //Format the return value based on the 'return_as' parameter
             if($return_as == 'array') {
                 return [$return];
             } elseif($return_as) {
@@ -243,10 +263,12 @@ trait implementations {
             }
         }
 
+        //If in passive mode, return the default value or TRUE
         if($b_passive) {
             return $m_return ?? TRUE;
         }
 
+        //If not passive and callback failed, return a critical error
         return new crit(message: "Cannot call callback '$callback'.");
     }
 }

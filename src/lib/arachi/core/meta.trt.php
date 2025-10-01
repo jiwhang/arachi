@@ -44,6 +44,7 @@ trait implementations {
         mixed $value = NULL,
     ): bool|errors {
 
+        //Use the append_property method to add the value to the meta data array
         return $this->append_property(property: 'h_arachi_meta', key: 'meta', value: $value);
     }
 
@@ -65,20 +66,25 @@ trait implementations {
         array $h_meta = [],
     ): mixed {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
 
+        //If no arguments, return all meta data
         if($argc == 0) {
           return $this->get_property(property: 'h_arachi_meta');
         }
 
+        //If one argument, return the specified meta data item
         if($argc == 1 and $meta) {
             return $this->get_property(property:  'h_arachi_meta', key: $meta);
         }
 
+        //If two arguments (and a_meta is not empty), return the specified set of meta data
         if($argc == 2 and !empty($a_meta)) {
             return $this->get_property(property: 'h_arachi_meta', a_keys:  $a_meta);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse $h_params.');
     }
 
@@ -99,15 +105,19 @@ trait implementations {
         array $h_meta = [],
     ): bool|errors {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
+        //If meta name and value are provided, set a single meta data item
         if($argc == 2 and $meta) {
             return $this->set_property(property: 'h_arachi_meta', value: $value, key: $meta);
         }
 
+        //If a hash of meta data is provided, set multiple items
         if($argc == 3 and $h_meta) {
             return $this->set_property(property: 'h_arachi_meta', h_values: $h_meta);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

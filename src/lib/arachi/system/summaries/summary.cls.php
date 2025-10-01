@@ -19,14 +19,6 @@ class summary
     extends system{
 
     /**
-     * @var array<string, array{
-     *     name: string,
-     *     a_messages: array<int, string>
-     * }> Array mapping object hashes to their class names and associated messages
-     */
-    protected static array $ah_summaries = [];
-
-    /**
      * Create summary instance
      *
      * Creates a new summary instance associated with an object and message.

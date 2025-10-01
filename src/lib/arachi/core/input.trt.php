@@ -48,27 +48,33 @@ trait implementations {
         array $a_inputs = [],
     ): mixed {
 
+        //Determine the provider for the input
         if($provider == 'self') {
-        //Set $this as the provider.
+            //Use the current object as the provider
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
-        //Can we find the specfied input provider?
+            //Attempt to get the provider from the process manager
             return new crit(message: "Cannot find provider '$provider.");
         }
+        //Determine action based on the number of arguments provided
         $argc = func_num_args();
 
+        //If only provider is specified, return all inputs
         if($argc == 1) {
             return $o_provider->get_property(property: 'h_arachi_input');
         }
 
+        //If a single input is requested, return its value
         if($argc == 2 and $input) {
             return $o_provider->get_property(property: 'h_arachi_input', key: $input);
         }
 
+        //If an array of inputs is requested, return their values
         if($argc == 3 and !empty($a_inputs)) {
             return $o_provider->get_property(property: 'h_arachi_input', a_keys: $a_inputs);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params.');
     }
 
@@ -89,12 +95,15 @@ trait implementations {
         array $h_inputs = [],
     ): bool|errors {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
 
+        //If only a value is provided, replace all inputs with it
         if($argc == 1) {
             return $this->set_property(property:  'h_arachi_input', value: $value);
         }
 
+        //If an input name and value are provided, set that specific input
         if($argc == 2 and $input) {
             return $this->set_property(
                 property: 'h_arachi_input',
@@ -103,10 +112,12 @@ trait implementations {
             );
         }
 
+        //If a hash of inputs is provided, set them
         if($argc == 3 and !$h_inputs) {
             return $this->set_property(property: 'h_arachi_input', h_values: $h_inputs);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
@@ -126,20 +137,20 @@ trait implementations {
         array $value = [],
     ): bool|errors {
 
-        //Get specified input
+        //Retrieve the specified input from the current object
         $h_input = $this->get_input(provider: 'self', input: $input);
 
-        //If the input is NULL, initialize it as an array.
+        //Initialize input as an empty array if it doesn't exist
         if($h_input === NULL) {
             $h_input = [];
         }
 
-        //Only arrays can be merged.
+        //Ensure the existing input is an array before merging
         if(!is_array($h_input)) {
             return new crit(message: 'Only array input values can be merged');
         }
 
-        //Merge the property
+        //Perform a recursive merge and set the updated input
         $this->set_property(
             property: 'h_arachi_input',
             value: array_replace_recursive($h_input, $value),

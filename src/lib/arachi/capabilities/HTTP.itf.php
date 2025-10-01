@@ -68,7 +68,7 @@ interface contracts {
      */
     public function HTTP_query_string_exists(
         string $query_string,
-        string $method = NULL,
+        ?string $method = NULL,
     ): bool|string|errors;
 
     /**

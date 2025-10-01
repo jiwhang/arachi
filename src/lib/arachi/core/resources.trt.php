@@ -56,19 +56,20 @@ trait implementations {
         //?string $message = NULL,
     ): bool {
 
-        //Get h_resources
+        //Retrieve all resources from properties
         $h_resources = $this->get_property(property: 'h_arachi_resources');
 
-        //Resource exists?
+        //Check for the existence of the resource type and name
         if(!isset($h_resources[$type][$name])) {
             return FALSE;
         }
 
-        //Resource key exists?
+        //If a key is provided, check for its existence as well
         if(!empty($key) and !isset($h_resources[$type][$name][$key])) {
             return FALSE;
         }
 
+        //If all checks pass, the resource exists
         return TRUE;
     }
 
@@ -93,23 +94,33 @@ trait implementations {
         ?string $key = NULL,
         ?string $message = NULL
     ) {
+        //Get all resources of a given type
         $h_resource = $this->get_property(property: 'h_arachi_resources', key: $type);
 
+        //Check if the specific resource name exists within the type
         if(empty($h_resource = $h_resource[$name])) {
+            //Return a critical error if the resource is not defined
             return new crit(message: "Resource type / name: $type / $name is not defined by the class: " . get_class($this));
         }
 
+        //If a key is provided, return the specific value
         if(!empty($key)) {
+            //Check if the key exists in the resource
             if(!array_key_exists($key, $h_resource)) {
+                //Return a critical error if the key is not defined
                return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($this));
             }
+            //Return the value for the given key
             return $h_resource[$key];
         }
 
+        //Check if the resource has a class definition
         if(empty($h_resource['cls'])) {
+            //Return a critical error if 'cls' is not defined
             return new crit(message: 'Resource cls is not defined by the class: ' . get_class($this));
         }
 
+        //Instantiate and return the resource object
         return $this->get_object(
             cls:  $h_resource['cls'],
             a_inherited_properties: $h_resource['a_inherited_properties'] ?? [],
@@ -145,31 +156,42 @@ trait implementations {
     ): object {
 
         $o_provider = NULL;
+        //Determine the resource provider
         if($provider == 'self') {
-        //Set $this as the provider.
+            //Use the current object as the provider
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
-        //Can we find the specfied input provider?
+            //Attempt to get the provider from the process manager
             return new crit(message: "Cannot find provider '$provider'.");
         }
 
+        //Get resources of the specified type from the provider
         $h_resource = $o_provider->get_property(property: 'h_arachi_resources', key: $type);
+        //Check if the resource name exists
         if(empty($h_resource[$name])) {
+            //Return a critical error if the resource name is not defined
             return new crit(message: "Resource type / name: $type /  $name is not defined by the class: " . get_class($o_provider));
         }
         $h_resource = $h_resource[$name];
 
+        //If a key is provided, return the specific value for that key
         if(!empty($key)) {
+            //Check if the key exists within the resource
             if(!array_key_exists($key, $h_resource)) {
+                //Return a critical error if the key is not defined
                return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($o_provider));
             }
+            //Return the value associated with the key
             return $h_resource[$key];
         }
 
+        //Ensure the resource has a class ('cls') defined for instantiation
         if(empty($h_resource['cls'])) {
+            //Return a critical error if 'cls' is not defined
             return new crit(message: 'Resource cls is not defined by the class: ' . get_class($o_provider));
         }
 
+        //Instantiate and return the resource object with parameters and properties
         return $this->get_object(
             cls:  $h_resource['cls'],
             h_params: $h_params ?? [],
@@ -247,7 +269,9 @@ trait implementations {
         array $h_resources = [],
     ): bool|errors {
 
+        //Determine how to set the resource based on the number of arguments
         $argc = func_num_args();
+        //Handle setting a single resource by key
         if($argc == 2 and $resource) {
             return $this->set_property(
                 property: 'h_arachi_resources',
@@ -256,14 +280,17 @@ trait implementations {
             );
         }
 
+        //Handle setting multiple resources from an array
         if($argc == 3 and $h_resources) {
             return $this->set_property(property: 'h_arachi_resources', h_values: $h_resources);
         }
 
+        //Handle replacing all resources with a new value
         if($argc == 1) {
             return $this->set_property(property: 'h_arachi_resources', value: $value);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse \'params\' for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

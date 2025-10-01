@@ -47,20 +47,25 @@ trait implementations {
         array $a_outputs = [],
     ): mixed {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
 
+        //If no arguments, return all output data
         if($argc == 0) {
             return $this->get_property(property: 'h_arachi_output');
         }
 
+        //If one argument, return the specified output item
         if($argc == 1 and $output) {
             return $this->get_property(property: 'h_arachi_output', key: $output);
         }
 
+        //If two arguments (and a_outputs is not empty), return the specified set of outputs
         if($argc == 2 and $a_outputs) {
             return $this->get_property(property: 'h_arachi_output', a_keys: $a_outputs);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
@@ -81,16 +86,20 @@ trait implementations {
         array $h_output = [],
     ): bool|errors {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
 
+        //If output name and value are provided, set a single output item
         if($argc == 2 and $output) {
             return $this->set_property(property: 'h_arachi_output', value: $value, key: $output);
         }
 
+        //If a hash of outputs is provided, set multiple items
         if($argc == 3 and $h_output) {
             return $this->set_property(property: 'h_arachi_output', h_values: $h_output);
         }
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
@@ -112,8 +121,10 @@ trait implementations {
         array $h_output = [],
     ): bool|errors {
 
+        //Determine action based on the number of arguments
         $argc = func_num_args();
 
+        //If output name and value are provided, append the value
         if($argc == 2 and $output) {
             return $this->append_property(property: 'h_arachi_output', key: $output, value: $value);
         }
@@ -123,6 +134,7 @@ trait implementations {
         }
         */
 
+        //Return a critical error if parameters are invalid
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
@@ -143,23 +155,24 @@ trait implementations {
         mixed $value = NULL,
     ): bool|errors {
 
-        //Only arrays can be merged.
+        //Ensure the value to be merged is an array
         if(!is_array($value)) {
             return new crit(message: 'Only array output values can be merged');
         }
 
-        //Get specified output
+        //Retrieve the current value of the output
         $h_output = $this->get_output(output: $output);
 
-        //If the output is NULL, initialize it as an array.
+        //Initialize output as an empty array if it doesn't exist
         if($h_output === NULL) {
             $h_output = [];
         }
-        //Only arrays can be merged.
+        //Ensure the existing output value is an array
         if(!is_array($h_output)) {
             return new crit(message: 'Only array output values can be merged');
         }
 
+        //Perform a recursive merge and set the updated output value
         return $this->set_property(
             property: 'h_arachi_output',
             value: array_replace_recursive($h_output, $value),
