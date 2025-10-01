@@ -19,7 +19,7 @@ class summary
     extends system{
 
     /**
-     * Create summary instance
+     * Write a summary message.
      *
      * Creates a new summary instance associated with an object and message.
      * Stores the summary if summaries are enabled.
@@ -27,13 +27,10 @@ class summary
      * @param object $o_obj Object to associate with the summary
      * @param string $message Summary message
      */
-    public function __construct(
+    public static function write(
         object $o_obj,
         string $message,
-    ) {
-        // Call parent constructor with default values
-        parent::__construct(TRUE, TRUE);
-
+    ): void {
         if(self::$b_keep_summaries) {
             $hash = spl_object_hash($o_obj);
             self::$ah_summaries[$hash]['name'] = get_class($o_obj);

@@ -130,20 +130,20 @@ trait implementations {
         $this->_end_execution_time();
 
         $h_meta = $this->get_meta(a_meta: ['execution_started_at', 'execution_ended_at', 'execution_time']);
-        new summary(o_obj: $this, message: "Execution Started at: {$h_meta['execution_started_at']}");
-        new summary(o_obj: $this, message: "Execution Ended at: {$h_meta['execution_ended_at']}");
-        new summary(o_obj: $this, message: "Execution Duration: {$h_meta['execution_time']}");
+        summary::write(o_obj: $this, message: "Execution Started at: {$h_meta['execution_started_at']}");
+        summary::write(o_obj: $this, message: "Execution Ended at: {$h_meta['execution_ended_at']}");
+        summary::write(o_obj: $this, message: "Execution Duration: {$h_meta['execution_time']}");
 
         //Phase run failed.
         if($b_result !== TRUE) {
             $this->set_meta(meta: 'execution_status', value: 'FAILED');
-            new summary(o_obj: $this, message: 'Execution Status: FAILED');
+            summary::write(o_obj: $this, message: 'Execution Status: FAILED');
 
             return new crit(message: 'Failed to execute: ' . get_class($this));
         }
 
         $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
-        new summary(o_obj: $this, message: 'Execution Status: SUCCESS');
+        summary::write(o_obj: $this, message: 'Execution Status: SUCCESS');
 
         return TRUE;
     }
@@ -420,17 +420,17 @@ trait implementations {
                 return new crit(message: "Failed to run the phase: $current_phase. The callback: {$h_phase['callback']} is not callable.");
             }
 
-            new summary(o_obj: $this, message: "Phase started: '$current_phase'");
+            summary::write(o_obj: $this, message: "Phase started: '$current_phase'");
 
             //Call the callback for the phase.
             $m_return = $this->call_callback(callback: $h_phase['callback'], h_params: $h_params);
             //$m_return = $this->{$h_phase['callback']}();
 
-            new summary(o_obj: $this, message: "Phase ended: '$current_phase'");
+            summary::write(o_obj: $this, message: "Phase ended: '$current_phase'");
 
             //This phase failed to run, return.
             if(system::is_error($m_return) or $m_return === FALSE) {
-                new summary(o_obj: $this, message: "Phase status: 'FAILED'");
+                summary::write(o_obj: $this, message: "Phase status: 'FAILED'");
 
                 return $m_return;
             }
@@ -445,7 +445,7 @@ trait implementations {
 
             //The callback returned a phase, goto the phase.
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
-                new summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
+                summary::write(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
 
                 return $this->_run(phase: $m_return);
             }
@@ -458,7 +458,7 @@ trait implementations {
 
                 $h_params = $m_return['h_params'] ?? [];
 
-                new summary(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
+                summary::write(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
 
                 return $this->_run(phase: $m_return['phase'], h_params: $h_params);
             }
@@ -469,9 +469,7 @@ trait implementations {
 
             //Successfully ran the phase, move on to the next phase.
             if($m_return === TRUE) {
-                $h_params = [];
-                new summary(o_obj: $this, message: "Phase status: 'SUCCESS'");
-                continue;
+                summary::write(o_obj: $this, message: "Phase status: 'SUCCESS'");                continue;
             }
 
             //Successfully ran the phase with h_params, move on to the next phase.
@@ -483,7 +481,7 @@ trait implementations {
                 if(isset($m_return['h_params'])) {
                     $h_params = $m_return['h_params'];
                 }
-                new summary(o_obj: $this, message: "Phase status: 'SUCCESS'");
+                summary::write(o_obj: $this, message: "Phase status: 'SUCCESS'");
                 continue;
             }
 

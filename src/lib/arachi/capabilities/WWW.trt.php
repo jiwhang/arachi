@@ -249,7 +249,7 @@ trait implementations {
             return $ah_messages;
         }
 
-        new summary(o_obj: $this, message: "Getting 'op' <=  '$op'");
+        summary::write(o_obj: $this, message: "Getting 'op' <=  '$op'");
         return $op;
     }
 
@@ -268,7 +268,7 @@ trait implementations {
     public function WWW_set_operation(
         string $op
     ) {
-        new summary(o_obj: $this, message: "Setting 'op' =>  '$op'");
+        summary::write(o_obj: $this, message: "Setting 'op' =>  '$op'");
         $this->HTTP_merge_query_string(h_query_strings: ['get' => ['op' => $op]]);
 
         return TRUE;
@@ -318,7 +318,7 @@ trait implementations {
             return $ah_messages;
         }
 
-        new summary(o_obj: $this, message: "Getting 'activity' <=  '$activity'");
+        summary::write(o_obj: $this, message: "Getting 'activity' <=  '$activity'");
 
         return $activity;
     }
@@ -338,7 +338,7 @@ trait implementations {
     public function WWW_set_activity(
         string $activity
     ) {
-        new summary(o_obj: $this, message: "Setting 'activity' => '$activity'");
+        summary::write(o_obj: $this, message: "Setting 'activity' => '$activity'");
         $this->HTTP_merge_query_string(h_query_strings: ['get' => ['activity' => $activity]]);
 
         return TRUE;

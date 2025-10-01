@@ -205,7 +205,7 @@ trait implementations {
         }
 
         foreach($a_included_tpl_files as $tpl_file) {
-            new summary(o_obj: $this, message: "Included TPL file: $tpl_file");
+            summary::write(o_obj: $this, message: "Included TPL file: $tpl_file");
         }
 
         return $content;

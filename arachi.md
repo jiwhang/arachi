@@ -59,7 +59,7 @@ This trait provides a structured way for an object to manage its input data. **I
 
 The counterpart to the `input` trait, this provides a structured way to store the results of an object's operations. **It is also built on the `properties` trait**, managing a dedicated `$h_arachi_output` array.
 *   **`set_output()`**: Stores a piece of data in the output array via `set_property()`.
-*   **`get_output()`**: Retrieves data from the output array via `get_property()`.
+*   **`get_output()`**: Retrieves data from the output array via `set_property()`.
 *   This is the primary mechanism for a `Task` to communicate its results (e.g., a database record, a calculated value) back to the `App` that executed it.
 
 ### `resources`
@@ -218,7 +218,7 @@ Here is an example of a `h_routes` array that defines routes for a simple API:
 'h_routes' => [
     'get_user' => [
         'source' => 'HTTP_path',
-        'rule' => '/^\\/users\\/(\d+)$/',
+        'rule' => '/^\\/users\\/(\\d+)$/',
         'target' => 'tasks\\users\\View',
         // In a real app, you would also add conditions for the HTTP method (GET)
     ],
@@ -271,18 +271,23 @@ Arachi provides two parallel systems for handling issues: `errors` and `exceptio
 
 *   **`arachi\system\exceptions`**: This system mirrors the `errors` system but all its classes extend PHP's native `Exception` class, making them throwable and catchable.
 
-*   **`arachi\system\handlers`**: This service allows you to register custom callback functions to handle specific errors or exceptions. When an error/exception is created, it checks if a handler has been registered for its specific `level` and `code`. If so, it executes the callback. This is used in the framework's entry point (`index.php`) to register a global handler for critical errors, ensuring that even fatal issues result in a graceful error page.
+### Handlers
+
+The `arachi\system\handlers` service provides a powerful mechanism for intercepting errors and exceptions, allowing you to implement custom logic for logging, reporting, or displaying user-friendly error pages. It acts as a centralized registry for callback functions that are triggered when a specific type of error or exception occurs.
+
+When an `error` or `exception` object is instantiated, it automatically checks if a handler has been registered that matches its specific `level` (e.g., `crit`, `error`, `warn`) and `code`. If a matching handler is found, the framework executes the registered callback, passing the error/exception object to it.
+
+This is most powerfully used in the framework's entry point (`htdocs/index.php`), where a global handler is registered for critical errors. This registration ensures that even fatal issues, which would normally terminate the script and result in a blank page, are gracefully caught. The handler can then display a user-friendly "503 Service Unavailable" page, providing a much better user experience than a generic server error.
 
 ### Process Manager
 
 The process manager (`arachi\system\processes\process`) is a simple service locator that acts as a global registry for key objects during a request.
 
 When the `Dispatcher` finds and creates the main `App` object for a request, it registers this single object with the process manager under three different roles:
-*   `controller`: The primary object handling the request.
+*   `controller`: The primary object responsible for handling the request's business logic.
 *   `resource_provider`: The designated source for shared resources like database connections.
 *   `input_provider`: The designated source for request data.
-
-Later, other components deep within the framework can easily access the main `App` object by querying the process manager (e.g., `arachi\system::get_process('resource_provider')`) without needing to have it passed down through multiple layers of method calls.
+This registration makes the `App` a central, globally accessible component for the duration of the request.
 
 ### Summaries (Logging)
 
@@ -290,3 +295,50 @@ The `arachi\system\summaries` system provides a simple but effective way to log 
 *   Any object can create a `new arachi\system\summaries\summary($this, 'My log message')`.
 *   The framework collects all these summary messages throughout the request.
 *   At the very end of the script, the `shutdown()` function in `arachi.lib.php` can be configured to display all collected summaries. This creates a detailed execution profile, showing the messages logged by each object, which is invaluable for debugging.
+
+## Configuration Loading
+
+The Arachi framework bootstrap process loads a series of configuration files in a specific order. It's designed to be project-agnostic, allowing a project to override the framework's default settings.
+
+Here is a visual representation of the inclusion hierarchy:
+
+```
+htdocs/index.php (Project Entry Point)
+    |
+    `-- includes ==> vendor/arachi/arachi/src/htdocs/index.php (Framework Entry Point)
+                       |
+                       `-- includes ==> vendor/arachi/arachi/src/etc/local.cfg.php
+                                          |
+                                          |-- includes (optional) ==> etc/env.cfg.php (Project Env)
+                                          |
+                                          |-- includes (optional) ==> etc/paths.cfg.php (Project Paths)
+                                          |
+                                          `-- includes ==> vendor/arachi/arachi/src/lib/arachi.cfg.php (Core Config)
+                                                             |
+                                                             |-- includes ==> vendor/arachi/arachi/src/etc/paths.cfg.php (Framework Paths)
+                                                             |  (skipped if project's paths.cfg.php was loaded)
+                                                             |
+                                                             `-- includes ==> vendor/arachi/arachi/src/lib/arachi.lib.php (Core Library)
+```
+
+The inclusion chain is as follows:
+
+1.  **/htdocs/index.php** (Project's public entry point)
+    -   This is the project's public entry point.
+    -   It includes the framework's entry point to start the bootstrap.
+
+2.  **/vendor/arachi/arachi/src/htdocs/index.php** (Framework's main entry point)
+    -   This is the framework's main entry point.
+    -   It defines a global error handler for fatal errors.
+    -   It includes the local configuration file.
+
+3.  **/vendor/arachi/arachi/src/etc/local.cfg.php**
+    -   This file acts as a loader for project-specific and framework-specific configurations. It checks for project-level files first and falls back to the framework's defaults if they don't exist.
+    -   Includes Project's Environment Config (if it exists): `=> /etc/env.cfg.php`
+    -   Includes Project's Path Definitions (if it exists): `=> /etc/paths.cfg.php`
+    -   Includes the Core Framework Configuration: `=> /vendor/arachi/arachi/src/lib/arachi.cfg.php`
+
+4.  **/vendor/arachi/arachi/src/lib/arachi.cfg.php** (Core bootstrap file)
+    -   This is the core bootstrap file for the framework itself.
+    -   Includes the Framework's Path Definitions: `=> /vendor/arachi/arachi/src/etc/paths.cfg.php` (Note: This is skipped if a project-specific `paths.cfg.php` was already loaded by `local.cfg.php`)
+    -   Includes the Core Library: `=> /vendor/arachi/arachi/src/lib/arachi.lib.php` (This file contains the autoloader, error handlers, and other essential functions.)

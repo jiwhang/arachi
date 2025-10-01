@@ -55,8 +55,8 @@ abstract class WWW
         $this->_HTTP_dispatch_content();
 
         //Write summary
-        new summary(o_obj: $this, message: 'HTTP code: ' . http_response_code());
-        new summary(o_obj: $this, message: 'HTTP headers: ' . implode(', ', headers_list()));
+        summary::write(o_obj: $this, message: 'HTTP code: ' . http_response_code());
+        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', headers_list()));
 
         return TRUE;
     }
@@ -114,7 +114,7 @@ abstract class WWW
         $environment = $this->_get_environment(h_configs: $h_app_config);
 
         //$this->set_output(['output' => 'environment', 'value' => $environment]);
-        new summary(o_obj: $this, message: "Environment: $environment");
+        summary::write(o_obj: $this, message: "Environment: $environment");
 
         //merge configs
         $h_config = $this->_merge_config(
@@ -174,7 +174,7 @@ abstract class WWW
         if(system::is_error($o_task)) {
             return new crit(message: 'Cannot get a task object.');
         }
-        new summary(o_obj: $this, message: 'Task: ' . get_class($o_task));
+        summary::write(o_obj: $this, message: 'Task: ' . get_class($o_task));
 
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }

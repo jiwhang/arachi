@@ -1,136 +1,141 @@
 # Arachi Project Guidelines
 
 ## Naming Conventions
-* Use snake_case for file names, class names, variable names, and method names
-* Use UPPERCASE for constants (NULL, TRUE, FALSE)
-* Prefix private and protected methods with underscore (_)
-* Use descriptive and meaningful names that indicate purpose
-* Keep abbreviations to a minimum unless widely understood
-* Use Hungarian prefix notations
-  * a_: simple array
-  * h_: simple hash
-  * aa_: complex array
-  * hh_: complex hash
-  * ah_: array of hash
-  * ha_: hash of array
-  * o_: object
-  * b_: boolean
-  * No prefix for scalar variables
+
+*   Use `snake_case` for all file names, class names, variable names, and method names.
+*   Use `UPPERCASE` for constants (e.g., `NULL`, `TRUE`, `FALSE`).
+*   Prefix `private` and `protected` methods with an underscore (`_`).
+*   Use descriptive and meaningful names that clearly indicate the element's purpose.
+*   Minimize abbreviations unless they are widely understood.
+*   Employ Hungarian notation prefixes for variables:
+    *   `a_`: Simple array
+    *   `h_`: Simple hash (associative array)
+    *   `aa_`: Array of arrays
+    *   `hh_`: Hash of hashes
+    *   `ah_`: Array of hashes
+    *   `ha_`: Hash of arrays
+    *   `o_`: Object
+    *   `b_`: Boolean
+    *   No prefix is required for scalar variables (e.g., integers, strings).
 
 ## Code Style
-* No space between comment slashes and text: //Like this
-* Use consistent indentation (4 spaces always)
-* Keep line length under 120 characters (soft limit)
-* Always use type hints for parameters and return types when possible
-* Document all methods with PHPDoc comments
-* Use braces for all control structures
-* No single line blocks
-* Place opening brace on the same line for functions and control structures
-* No space after control structure keywords (if(condition) { rather than if (condition) {)
-* Use single quotes for strings unless double quotes are necessary
-* Always use strict comparison operators (=== and !==) when possible
-* Group related code blocks with a single blank line between them
-* Avoid unnecessary comments that just restate what the code does
-* Format SQL keywords in UPPERCASE
-* In SQL, always back quote for tables, fields, referces
-* In SQL, always try to use references.
-* Use trailing commas in multi-line arrays
-* Separate logical sections of code with comment headers
+
+*   Write inline comments without a space after the slashes (e.g., `//Like this`).
+*   Use a consistent indentation of 4 spaces.
+*   Keep line length under a soft limit of 120 characters.
+*   Always use type hints for method parameters and return types where possible.
+*   Document all methods with PHPDoc comments.
+*   Use braces for all control structures (e.g., `if`, `for`, `while`).
+*   Avoid single-line blocks; always use multi-line blocks.
+*   Place the opening brace on the same line as the function or control structure declaration.
+*   Do not add a space after control structure keywords (e.g., `if(condition)` instead of `if (condition)`).
+*   Use single quotes for strings unless double quotes are necessary for variable interpolation.
+*   Always use strict comparison operators (`===` and `!==`) where possible.
+*   Group related code blocks with a single blank line.
+*   Avoid comments that merely restate what the code does.
+*   Format SQL keywords in `UPPERCASE`.
+*   In SQL, always use backticks for table and field names.
+*   In SQL, use references (foreign keys) whenever possible.
+*   Use trailing commas in multi-line arrays.
+*   Separate logical sections of code with comment headers.
 
 ## Error Handling
-* Return error objects rather than throwing exceptions
-* Document all possible error returns in method documentation
-* Check return values from methods that may return errors
-* Provide meaningful error messages that aid debugging
+
+*   Return error objects instead of throwing exceptions.
+*   Document all possible error return types in the method's PHPDoc.
+*   Always check the return values from methods that may return errors.
+*   Provide meaningful and descriptive error messages to aid in debugging.
 
 ## Performance Considerations
-* Use early return pattern
-* Avoid nested loops when possible
-* Consider memory usage for large data structures
-* Cache frequently accessed values when appropriate
-* Use database indexes for frequently queried fields
-* Optimize queries to fetch only needed columns
-* Batch operations when processing large datasets
+
+*   Use the early return pattern to avoid unnecessary code execution.
+*   Avoid nested loops when possible; consider alternative data structures or algorithms.
+*   Be mindful of memory usage, especially with large data structures.
+*   Cache frequently accessed values when appropriate.
+*   Use database indexes for frequently queried columns.
+*   Optimize database queries to fetch only the necessary columns.
+*   Use batch operations for processing large datasets.
 
 ## Database Guidelines
-* Use consistent naming conventions for database objects
-  * Tables: Singular noun
-  * Columns: singular, descriptive (user_id, created_at)
-* Include created_at, created_by, updated_at, updated_by in all tables
-* Use foreign keys to maintain referential integrity
-* Create indexes for columns used in WHERE clauses and JOINs
-* Document table structure and relationships
-* Use migrations for all database changes
-* Include appropriate data validation at the database level
+
+*   Use consistent naming conventions for database objects:
+    *   Tables: Singular noun (e.g., `user`, `product`).
+    *   Columns: Singular, descriptive names (e.g., `user_id`, `created_at`).
+*   Include `created_at`, `created_by`, `updated_at`, and `updated_by` columns in all tables.
+*   Use foreign keys to maintain referential integrity.
+*   Create indexes for columns used in `WHERE` clauses and `JOIN` operations.
+*   Document the database schema and table relationships.
+*   Use a migration system for all database schema changes.
+*   Implement appropriate data validation at the database level.
 
 ## Testing
-* Test files should be placed under /srv/www/arachi.truecoder.org/vendor/arachi/arachi/tests
-* Maintain the same directory structure as src/ directory
-* Use php8.4 /srv/www/arachi.truecoder.org/vendor/arachi/arachi/bin/run_tests.php to run tests
-* /srv/www/arachi.truecoder.org/vendor/arachi/arachi/bin/run_tests.php is using /srv/www/arachi.truecoder.org/vendor/arachi/arachi/bin/phpunit.phar.
-* No reason to install PhpUnit using composure
-* Phpunit config files is at /srv/www/arachi.truecoder.org/vendor/arachi/arachi/etc/phpunit.xml
-* Each test class should focus on testing a single class
-* Use PHPUnit assertions appropriately
-* Include tests for both normal and error conditions
-* Mock external dependencies when testing individual units
-* Aim for high test coverage, especially for critical components
-* For test scripts use camel case for class name nas snake case for method name.
+
+*   Place all test files under the `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/tests` directory.
+*   Mirror the `src/` directory structure within the `tests/` directory.
+*   Run tests using the command: `php8.4 /srv/www/arachi.truecoder.org/vendor/arachi/arachi/bin/run_tests.php`.
+*   The test runner script uses a local `phpunit.phar` located at `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/bin/phpunit.phar`, so there is no need to install PHPUnit via Composer.
+*   The PHPUnit configuration file is located at `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/etc/phpunit.xml`.
+*   Each test class should focus on testing a single class.
+*   Use PHPUnit assertions correctly and effectively.
+*   Include tests for both expected behavior and error conditions.
+*   Mock external dependencies when writing unit tests.
+*   Aim for high test coverage, especially for critical components.
+*   For test scripts, use `camelCase` for class names and `snake_case` for method names.
 
 ## Documentation
 
 ### General Principles
-* Update documentation when changing code functionality
-* Use clear, concise language
-* Include examples for complex functionality
-* Ensure documentation stays synchronized with code
-* For inline comments, No space between // and the comments
 
+*   Update documentation whenever code functionality is changed.
+*   Use clear and concise language.
+*   Include code examples for complex functionality.
+*   Ensure documentation remains synchronized with the code.
+*   For inline comments, do not include a space between `//` and the comment text.
 
 ### File/Package/Class Level Documentation
-* File/Package level: Place at the beginning of each file
-* Class level: Place right above the class defintion
-* Only class level phpdoc is needed if it's a class file.
-* Include:
-  * Summary: Brief description of file purpose
-  * Description: More detailed explanation of the file's role
-  * @package: Main package name
-  * @subpackage: Subpackage name if applicable
-  * @author: Jiwhang Kim <jiwhang.kim@truecoder.org>
-  * @copyright: Jiwhang Kim <jiwhang.kim@truecoder.org>
-  * @see: References to related classes/files if applicable
+
+*   **File/Package level:** Place at the beginning of each file.
+*   **Class level:** Place directly above the class definition.
+*   If a file contains a class, only a class-level PHPDoc is needed.
+*   The class-level PHPDoc should include the following tags:
+    *   `@package`: The main package name.
+    *   `@subpackage`: The subpackage name, if applicable.
+    *   `@author`: Jiwhang Kim <jiwhang.kim@truecoder.org>
+    *   `@copyright`: Jiwhang Kim <jiwhang.kim@truecoder.org>
+    *   `@see`: References to related classes or files, if applicable.
 
 ### Method Level Documentation
-* Place immediately before each method
-* Include:
-  * Summary: Brief one-line description of method purpose
-  * Description: More detailed explanation when needed
-  * @param: Include type, name, and description
-    * For arrays and hashes, specify structure using array shapes
-    * Example: `@param array{id: int, name: string} $user User information`
-  * @return: Include type and description
-    * For complex returns, document structure fully
-    * Example: `@return array{status: bool, message: string}|errors`
-  * @throws: Document only if exceptions are used (currently errors are returned not thrown)
-  * @access: Specify access level (public, protected, private)
-  * @author: Jiwhang Kim <jiwhang.kim@truecoder.org>
-  * @example: Include code examples for complex methods
+
+*   Place a PHPDoc block immediately before each method.
+*   Include the following tags:
+    *   `@summary`: A brief, one-line description of the method's purpose.
+    *   `@description`: A more detailed explanation, if necessary.
+    *   `@param`: Include the type, name, and a description for each parameter.
+        *   For arrays and hashes, specify the structure using array shapes (e.g., `@param array{id: int, name: string} $user User information`).
+    *   `@return`: Include the type and a description of the return value.
+        *   For complex return types, document the structure fully (e.g., `@return array{status: bool, message: string}|errors`).
+    *   `@throws`: Document only if exceptions are used (currently, errors are returned, not thrown).
+    *   `@access`: Specify the access level (`public`, `protected`, or `private`).
+    *   `@author`: Jiwhang Kim <jiwhang.kim@truecoder.org>
+    *   `@example`: Include code examples for complex methods.
 
 ## Security Best Practices
-* Sanitize all user inputs before processing
-* Use prepared statements for database queries
-* Implement proper authentication and authorization checks
-* Avoid storing sensitive information in plain text
-* Apply the principle of least privilege
-* Validate file uploads for type, size, and content
-* Set appropriate HTTP security headers
-* Implement CSRF protection for forms
-* Log security-relevant events
+
+*   Sanitize all user inputs before processing.
+*   Use prepared statements for all database queries to prevent SQL injection.
+*   Implement proper authentication and authorization checks.
+*   Avoid storing sensitive information in plain text; use strong hashing algorithms.
+*   Apply the principle of least privilege.
+*   Validate file uploads for type, size, and content.
+*   Set appropriate HTTP security headers.
+*   Implement CSRF (Cross-Site Request Forgery) protection for forms.
+*   Log all security-relevant events.
 
 ## Version Control
-* Write meaningful commit messages
-* Keep commits focused on single changes
-* Pull latest changes before pushing your work
-* Include ticket/issue numbers in commit messages when applicable
-* Follow the commit message format: `[TYPE]: Brief description`
-  * Types: FIX, FEAT, DOCS, REFACTOR, TEST, CHORE
+
+*   Write meaningful and descriptive commit messages.
+*   Keep commits focused on a single logical change.
+*   Pull the latest changes from the remote repository before pushing your work.
+*   Include ticket or issue numbers in commit messages when applicable.
+*   Follow this commit message format: `[TYPE]: Brief description`
+    *   **Types:** `FIX`, `FEAT`, `DOCS`, `REFACTOR`, `TEST`, `CHORE`.

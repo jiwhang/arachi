@@ -60,8 +60,8 @@ abstract class WWW
         $this->_HTTP_set_content(content: $HTTP_content);
 
         //Write summary
-        new summary(o_obj: $this, message: "HTTP code: $HTTP_response_code");
-        new summary(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_HTTP_headers));
+        summary::write(o_obj: $this, message: "HTTP code: $HTTP_response_code");
+        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_HTTP_headers));
     
         return TRUE;
     }
