@@ -29,12 +29,12 @@ class translator
      * Removes the first argument (typically the script name) and processes the remaining
      * arguments by extracting key-value pairs.
      *
-     * @param array $a_args Array of command-line arguments
-     * @return array Associative array of parsed command-line arguments
+     * @param array<int, string> $a_args Array of command-line arguments
+     * @return array<string, string> Associative array of parsed command-line arguments
      */
     protected function _translate_from_argv_to_params(
         array $a_args
-    ) {
+    ): array {
         array_shift($a_args);
         $h_args = [];
         foreach($a_args as $arg) {
@@ -54,8 +54,7 @@ class translator
      * into a multi-line string with each value on a separate line. Optionally sorts
      * the lines using natural case-insensitive sorting.
      *
-     * @param array $ao_objs Array of objects to extract fields from
-     * @param string $field Field name to extract from each object
+     * @param array<int, object> $ao_objs Array of objects to extract fields from
      * @param bool $b_sort Whether to sort the resulting lines
      * @return string Multi-line string with each field value on a separate line
      */
@@ -146,13 +145,13 @@ class translator
      * @param string $string The input string to split
      * @param string $seperator The separator pattern to split on
      * @param bool $b_sort Whether to sort the resulting array
-     * @return array Array of unique, non-empty elements from the split string
+     * @return array<int, string> Array of unique, non-empty elements from the split string
      */
     protected function _translate_from_string_to_array(
         string $string,
         string $seperator,
         bool $b_sort = FALSE
-    ) {
+    ): array {
         $a_lines = preg_split($seperator, $string);
         $a_lines_cleaned = [];
         foreach($a_lines as $line) {
@@ -217,14 +216,14 @@ class translator
      * Retrieves a specified field value from each object in an array of objects
      * using each object's get_field method and returns the values as an array.
      *
-     * @param array $ao_objs Array of objects to extract fields from
+     * @param array<int, object> $ao_objs Array of objects to extract fields from
      * @param string $field The name of the field to extract from each object
-     * @return array Array of field values extracted from the objects
+     * @return array<int, mixed> Array of field values extracted from the objects
      */
     protected function _translate_from_objects_to_array(
         array $ao_objs,
         string $field
-    ) {
+    ): array {
         $a_array = [];
 
         //Loop through each objects
@@ -247,13 +246,13 @@ class translator
      * @param string $resource The resource type to fetch data from
      * @param string $key The field to use as the array keys
      * @param string $value The field to use as the array values
-     * @return array|crit Associative array of key-value pairs or error if fetch fails
+     * @return array<string, mixed>|crit Associative array of key-value pairs or error if fetch fails
      */
     protected function _translate_from_resource_to_list(
         string $resource,
         string $key,
         string $value
-    ) {
+    ): array|crit {
         $h_list = [];
 
         $o_resource = $this->get_resource_object(type: $resource);
@@ -457,7 +456,7 @@ class translator
      *
      * @param string $from Source format/type for translation
      * @param string $to Target format/type for translation
-     * @param array $h_params Parameters to pass to the specific translator method
+     * @param array<string, mixed> $h_params Parameters to pass to the specific translator method
      * @return mixed Result of the specific translator method that was called
      */
     public function translate(

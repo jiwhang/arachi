@@ -14,8 +14,6 @@ namespace arachi\tasks;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\capabilities\HTTP\contracts;
-use arachi\capabilities\HTTP\implementations;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
@@ -23,9 +21,9 @@ use arachi\tasks;
 
 abstract class WWW
     extends tasks
-    implements contracts {
+    implements \arachi\capabilities\HTTP\contracts {
 
-    use implementations;
+    use \arachi\capabilities\HTTP\implementations;
 
     /**
      * Complete task execution

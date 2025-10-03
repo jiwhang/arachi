@@ -2,8 +2,6 @@
 namespace arachi;
 
 use arachi;
-use arachi\capabilities\executable\contracts;
-use arachi\capabilities\executable\implementations;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
@@ -100,9 +98,9 @@ use const local\config\path\DIR;
  */
 abstract class apps
     extends arachi
-    implements contracts {
+    implements capabilities\executable\contracts {
 
-    use implementations;
+    use capabilities\executable\implementations;
 
     /*
         protected function _get_domain_config(
@@ -377,7 +375,7 @@ abstract class apps
      * 2. Base application configuration (the root level of h_app_config)
      *
      * MERGING BEHAVIOR:
-     * ===============
+     * ================
      * - Array values are merged recursively using array_replace_recursive()
      * - This allows environment configuration to selectively override specific
      *   nested properties while inheriting others from the base configuration

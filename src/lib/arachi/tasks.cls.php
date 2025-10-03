@@ -15,14 +15,12 @@ namespace arachi;
  */
 
 use arachi;
-use arachi\capabilities\executable\contracts;
-use arachi\capabilities\executable\implementations;
 
 abstract class tasks
     extends arachi
-    implements contracts {
+    implements capabilities\executable\contracts {
 
-    use implementations;
+    use capabilities\executable\implementations;
 
 /*
     public function __construct(array $h_params = []) {

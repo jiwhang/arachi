@@ -2,8 +2,6 @@
 namespace arachi\apps;
 
 use arachi\apps;
-use arachi\capabilities\HTTP\contracts;
-use arachi\capabilities\HTTP\implementations;
 use arachi\system;
 use arachi\system\errors;
 use arachi\system\errors\crit;
@@ -11,9 +9,9 @@ use arachi\system\summaries\summary;
 
 abstract class WWW
     extends apps
-    implements contracts {
+    implements \arachi\capabilities\HTTP\contracts {
 
-    use implementations;
+    use \arachi\capabilities\HTTP\implementations;
 
     /**
      * Complete HTTP Response

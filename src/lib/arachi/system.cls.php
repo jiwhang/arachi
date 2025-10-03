@@ -202,7 +202,7 @@ class system {
     }
 
     /**
-     * @return array
+     * @return array<string, array{name: string, a_messages: array<string>}>
      */
     public function get_summary() : array {
 
@@ -210,7 +210,16 @@ class system {
     }
 
     /**
-     * @return array
+     * @return array<string, array<int, array{
+     *     message: string,
+     *     code: string|null,
+     *     ah_stack: array<int, array{
+     *         file: string|null,
+     *         class: string|null,
+     *         line: int|null,
+     *         function: string|null
+     *     }>
+     * }>>
      */
     public function get_error() : array {
 
@@ -218,7 +227,16 @@ class system {
     }
 
     /**
-     * @return array
+     * @return array<string, array<int, array{
+     *     message: string,
+     *     code: string|null,
+     *     ah_stack: array<int, array{
+     *         file: string|null,
+     *         class: string|null,
+     *         line: int|null,
+     *         function: string|null
+     *     }>
+     * }>>
      */
     public function get_exception() : array {
 
