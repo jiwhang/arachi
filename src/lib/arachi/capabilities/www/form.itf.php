@@ -8,7 +8,7 @@ namespace arachi\capabilities\www\form;
  * Implementing classes must provide methods for handling web form operations.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Form
+ * @subpackage capabilities.www.form
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */

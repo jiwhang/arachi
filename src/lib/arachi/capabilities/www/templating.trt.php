@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\templating;
+namespace arachi\capabilities\www\templating;
 
 /**
- * WWW Templating capabilities trait for Arachi framework
+ * www Templating capabilities trait for Arachi framework
  *
  * Provides functionality for template management in web applications.
  * Includes methods for template validation, translation, and content retrieval.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Templating
+ * @subpackage capabilities.www.templating
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -26,7 +26,7 @@ trait implementations {
      *
      * @return bool|crit TRUE if validation passes, error object if validation fails
      */
-    public function WWW_validate_tpl() {
+    public function www_validate_tpl() {
         $h_tpl = $this->get_input(input: 'h_tpl');
         if(empty($h_tpl['TPL_theme'])) {
             return new crit(message: "'TPL_theme' is not defined in 'input'.");
@@ -47,7 +47,7 @@ trait implementations {
      *
      * @return bool TRUE on successful translation
      */
-    public function WWW_translate_tpl() {
+    public function www_translate_tpl() {
         $h_tpl = $this->get_input(input: 'h_tpl');
 
         $this->merge_output(
@@ -73,7 +73,7 @@ trait implementations {
      * @param string|null $op Optional operation name
      * @return array<int, string> Array of found template file paths
      */
-    public function WWW_get_tpl_files(
+    public function www_get_tpl_files(
         string $type,
         ?string $name = NULL,
         ?string $op = NULL
@@ -170,7 +170,7 @@ trait implementations {
      * }> $ah_validations Validation messages to make available to templates
      * @return string Generated template content
      */
-    public function WWW_get_tpl_content(
+    public function www_get_tpl_content(
         string $op,
         string $activity,
         array $a_tpl_files,
@@ -185,7 +185,7 @@ trait implementations {
     ) {
         $content = NULL;
 
-        //$h_query_strings = $this->WWW_get_query_string();//(['output' => 'h_query_strings']);
+        //$h_query_strings = $this->www_get_query_string();//(['output' => 'h_query_strings']);
         $a_included_tpl_files = [];
         foreach($a_tpl_files as $tpl_file) {
             ob_start();

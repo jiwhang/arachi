@@ -349,7 +349,11 @@ trait implementations {
 
         $argc = count(func_get_args());
 
-        //Setting a single property with a value (4 arguments: b_static, operation, property, value)
+        /**
+         * Case 1: Setting a single property to a new value.
+         * Example: $this->set_property(false, null, 'my_prop', 'new_value');
+         * Result:  $this->my_prop becomes 'new_value'.
+         */
         if($argc == 4 and !empty($property)/* and array_key_exists('value', $h_params)*/) {
             return $this->_set_property(
                 h_properties: [$property => $value],
@@ -358,7 +362,11 @@ trait implementations {
             );
         }
 
-        //Updating a single property with a single key and value (5 arguments: b_static, operation, property, key, value)
+        /**
+         * Case 2: Updating a single key within an array property.
+         * Example: $this->set_property(false, null, 'my_array', 'new_val', 'key1');
+         * Result:  $this->my_array['key1'] becomes 'new_val'.
+         */
         if($argc == 5 and !empty($property) and !empty($key)/* and array_key_exists('value', $h_params)*/) {
             //$a_ = array($property => array($key => $value));
             return $this->_set_property(
@@ -369,7 +377,11 @@ trait implementations {
             );
         }
 
-        //Updating a single property with a single key with multiple values (6 arguments: b_static, operation, property, key, h_values)
+        /**
+         * Case 3: Setting a key in an array property to a new array.
+         * Example: $this->set_property(false, null, 'my_array', null, 'key1', ['sub_key' => 'sub_val']);
+         * Result:  $this->my_array['key1'] becomes ['sub_key' => 'sub_val'].
+         */
         if($argc == 6 and !empty($property) and !empty($key) /* and !empty($h_values)*/) {
             return $this->_set_property(
                 h_properties: [$property => [$key => $h_values]],
@@ -379,7 +391,11 @@ trait implementations {
             );
         }
 
-        //Updating a single property with multiple keys and values (6 arguments: b_static, operation, property, h_values)
+        /**
+         * Case 4: Updating an array property with multiple new keys and values (shallow merge).
+         * Example: $this->set_property(false, null, 'my_array', null, null, ['key1' => 'val1', 'key2' => 'val2']);
+         * Result:  $this->my_array is updated with the new key/value pairs. Existing keys are overwritten.
+         */
         if($argc == 6 and !empty($property) and empty($key) /*and array_key_exists('h_values', $h_params)*/) {
             return $this->_set_property(
                 h_properties: [$property => $h_values],
@@ -389,7 +405,11 @@ trait implementations {
             );
         }
 
-        //Overriding multiple properties with a single value (7 arguments: b_static, operation, property, value, a_properties)
+        /**
+         * Case 5: Setting multiple properties to the same single value.
+         * Example: $this->set_property(false, null, null, 'common_value', null, [], ['prop1', 'prop2']);
+         * Result:  $this->prop1 and $this->prop2 both become 'common_value'.
+         */
         if($argc == 7 and !empty($a_properties)/* and array_key_exists('value', $h_params)*/) {
             $h_properties = [];
             foreach($a_properties as $property) {
@@ -403,7 +423,11 @@ trait implementations {
             );
         }
 
-        //Overriding multiple properties with multiple values (8 arguments: b_static, operation, property, value, key, h_values, a_properties, h_properties)
+        /**
+         * Case 6: Setting multiple properties with different values.
+         * Example: $this->set_property(false, null, null, null, null, [], [], ['prop1' => 'val1', 'prop2' => 'val2']);
+         * Result:  $this->prop1 becomes 'val1' and $this->prop2 becomes 'val2'.
+         */
         if($argc == 8 and !empty($h_properties)) {
             return $this->_set_property(
                 h_properties: $h_properties,

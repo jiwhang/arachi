@@ -1,52 +1,52 @@
 <?php
-namespace arachi\capabilities\HTTP;
+namespace arachi\capabilities\http;
 
 use arachi\system\errors;
 use arachi\system\errors\crit;
 
 /**
- * HTTP capabilities trait for Arachi framework
+ * http capabilities trait for Arachi framework
  *
- * Provides HTTP-related functionality including content handling,
+ * Provides http-related functionality including content handling,
  * header management, and query string operations.
  *
  * @package Arachi
- * @subpackage Capabilities.HTTP
+ * @subpackage capabilities.http
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
 trait implementations {
 
     /**
-     * Get HTTP content
+     * Get http content
      *
-     * Retrieves the content of the current HTTP request/response.
+     * Retrieves the content of the current http request/response.
      * Returns either the content string or an error object if retrieval fails.
      *
-     * @return string|errors HTTP content or error object
+     * @return string|errors http content or error object
      */
-    public function HTTP_get_content(): errors|string {
+    public function http_get_content(): errors|string {
 
-        return $this->get_output(output: 'HTTP_content');
+        return $this->get_output(output: 'http_content');
     }
 
     /**
-     * Get HTTP headers
+     * Get http headers
      *
-     * Retrieves all HTTP headers from the current request/response.
+     * Retrieves all http headers from the current request/response.
      * Returns an array of headers or an error object if retrieval fails.
      *
-     * @return array<int, string>|errors Array of HTTP headers or error object
+     * @return array<int, string>|errors Array of http headers or error object
      */
-    public function HTTP_get_header(): errors|array {
+    public function http_get_header(): errors|array {
 
-        return $this->get_output(output: 'a_HTTP_headers') ?? [];
+        return $this->get_output(output: 'a_http_headers') ?? [];
     }
 
     /**
-     * Get HTTP query string
+     * Get http query string
      *
-     * Retrieves the query string parameters from the current HTTP request.
+     * Retrieves the query string parameters from the current http request.
      * Returns an array of query string parameters.
      *
      * @return array{
@@ -54,33 +54,33 @@ trait implementations {
      *     post: array<string, mixed>
      * } Query string parameters
      */
-    public function HTTP_get_query_string(): array {
+    public function http_get_query_string(): array {
 
-        return $this->get_output(output: 'h_HTTP_query_strings') ?? [];
+        return $this->get_output(output: 'h_http_query_strings') ?? [];
     }
 
     /**
-     * Get HTTP response code
+     * Get http response code
      *
-     * Retrieves the current HTTP response code.
-     * Returns an integer representing the HTTP status code.
+     * Retrieves the current http response code.
+     * Returns an integer representing the http status code.
      *
-     * @return int HTTP response code
+     * @return int http response code
      */
-    public function HTTP_get_response_code(): int {
+    public function http_get_response_code(): int {
 
-        return $this->get_output(output: 'HTTP_response_code');
+        return $this->get_output(output: 'http_response_code');
     }
 
     /**
-     * Get HTTP scheme
+     * Get http scheme
      *
-     * Retrieves the scheme of the current HTTP request (http or https).
+     * Retrieves the scheme of the current http request (http or https).
      * Automatically detects based on server configuration.
      *
-     * @return string HTTP scheme ('http' or 'https')
+     * @return string http scheme ('http' or 'https')
      */
-    public function HTTP_get_scheme(): string {
+    public function http_get_scheme(): string {
 
         if(
             (!empty($_SERVER['HTTPS']) and strtolower($_SERVER['HTTPS']) != 'off') or
@@ -95,19 +95,19 @@ trait implementations {
     /**
      * Load query string parameters
      *
-     * Loads query string parameters from the current HTTP request.
+     * Loads query string parameters from the current http request.
      * Returns TRUE on success or an error object if loading fails.
      *
      * @return bool|errors TRUE on success or error object on failure
      */
-    public function HTTP_load_query_string(): errors|bool {
+    public function http_load_query_string(): errors|bool {
 
-        $h_HTTP_query_strings = [
+        $h_http_query_strings = [
             'get' => $_GET,
             'post' => $_POST,
         ];
 
-        $this->HTTP_set_query_string(h_query_strings: $h_HTTP_query_strings);
+        $this->http_set_query_string(h_query_strings: $h_http_query_strings);
 
         return TRUE;
     }
@@ -124,12 +124,12 @@ trait implementations {
      * } $h_query_strings Query string parameters to merge
      * @return bool|errors TRUE on success or error object on failure
      */
-    public function HTTP_merge_query_string(
+    public function http_merge_query_string(
         array $h_query_strings,
     ): errors|bool {
 
         $this->merge_output(
-            output: 'h_HTTP_query_strings',
+            output: 'h_http_query_strings',
             value: $h_query_strings,
         );
 
@@ -139,26 +139,26 @@ trait implementations {
     /**
      * Check if query string parameter exists
      *
-     * Checks if a specific query string parameter exists in the current HTTP request.
+     * Checks if a specific query string parameter exists in the current http request.
      * Returns the value of the query string parameter if it exists, or FALSE if it does not.
      *
      * @param string $query_string Query string parameter to check
-     * @param string $method HTTP method to check (optional)
+     * @param string $method http method to check (optional)
      * @return bool|string|errors Query string parameter value or FALSE if it does not exist
      */
-    public function HTTP_query_string_exists(
+    public function http_query_string_exists(
         string $query_string,
         ?string $method = NULL,
     ): bool|string|errors {
 
-        $h_HTTP_query_strings = $this->HTTP_get_query_string();
+        $h_http_query_strings = $this->http_get_query_string();
         if(empty($method)) {
-            foreach($h_HTTP_query_strings as $method => $h_HTTP_query_string) {
+            foreach($h_http_query_strings as $method => $h_http_query_string) {
                 if(
-                    isset($h_HTTP_query_string[$query_string]) and
-                    $h_HTTP_query_string[$query_string] !== ''
+                    isset($h_http_query_string[$query_string]) and
+                    $h_http_query_string[$query_string] !== ''
                 ) {
-                    return $h_HTTP_query_string[$query_string];
+                    return $h_http_query_string[$query_string];
                 }
             }
 
@@ -167,10 +167,10 @@ trait implementations {
 
         //'' is considered as not existing.
         if(
-            isset($h_HTTP_query_strings[$method][$query_string]) and
-            $h_HTTP_query_strings[$method][$query_string] !== ''
+            isset($h_http_query_strings[$method][$query_string]) and
+            $h_http_query_strings[$method][$query_string] !== ''
         ) {
-            return $h_HTTP_query_strings[$method][$query_string];
+            return $h_http_query_strings[$method][$query_string];
         }
 
         return FALSE;
@@ -179,7 +179,7 @@ trait implementations {
     /**
      * Set query string parameters
      *
-     * Sets the query string parameters for the current HTTP request.
+     * Sets the query string parameters for the current http request.
      * Returns TRUE on success or an error object if setting fails.
      *
      * @param array{
@@ -188,12 +188,12 @@ trait implementations {
      * } $h_query_strings Query string parameters to set
      * @return bool|errors TRUE on success or error object on failure
      */
-    public function HTTP_set_query_string(
+    public function http_set_query_string(
         array $h_query_strings,
     ): bool|errors {
 
         $this->set_output(
-            output: 'h_HTTP_query_strings',
+            output: 'h_http_query_strings',
             value: $h_query_strings,
         );
 
@@ -201,61 +201,61 @@ trait implementations {
     }
 
     /**
-     * Append HTTP header
+     * Append http header
      *
-     * Adds a new header to the HTTP response.
+     * Adds a new header to the http response.
      * Returns TRUE on success or an error object if appending fails.
      *
      * @param string $header Header to append
      * @return bool|errors TRUE on success or error object on failure
      */
-    protected function _HTTP_append_header(
+    protected function _http_append_header(
         string $header,
     ): errors|bool {
 
-        $this->append_output(output: 'a_HTTP_headers', value: $header);
+        $this->append_output(output: 'a_http_headers', value: $header);
 
         return TRUE;
     }
 
     /**
-     * Dispatch HTTP content
+     * Dispatch http content
      *
-     * Dispatches the HTTP content to the client.
+     * Dispatches the http content to the client.
      * Returns TRUE on success or an error object if dispatching fails.
      *
      * @return bool|errors TRUE on success or error object on failure
      */
-    protected function _HTTP_dispatch_content(): errors|bool {
+    protected function _http_dispatch_content(): errors|bool {
 
-        $HTTP_content = $this->HTTP_get_content();
+        $http_content = $this->http_get_content();
 
-        echo $HTTP_content;
+        echo $http_content;
 
         return TRUE;
     }
 
     /**
-     * Dispatch HTTP headers
+     * Dispatch http headers
      *
-     * Dispatches the HTTP headers to the client.
+     * Dispatches the http headers to the client.
      * Returns TRUE on success or an error object if dispatching fails.
      *
      * @return bool|errors TRUE on success or error object on failure
      */
-    protected function _HTTP_dispatch_header(): errors|bool {
+    protected function _http_dispatch_header(): errors|bool {
 
         //Get response code
-        if(empty($HTTP_response_code = $this->HTTP_get_response_code())) {
-            return new crit(message: 'Cannot dispatch HTTP header: response code is not set.');
+        if(empty($http_response_code = $this->http_get_response_code())) {
+            return new crit(message: 'Cannot dispatch http header: response code is not set.');
         }
-        http_response_code($HTTP_response_code);
+        http_response_code($http_response_code);
 
         //Get other headers.
-        $a_HTTP_headers = $this->HTTP_get_header();
+        $a_http_headers = $this->http_get_header();
 
         //Set all the other headers.
-        foreach($a_HTTP_headers as $http_header) {
+        foreach($a_http_headers as $http_header) {
             header($http_header);
         }
 
@@ -263,53 +263,53 @@ trait implementations {
     }
 
     /**
-     * Set HTTP content
+     * Set http content
      *
-     * Sets the content for the HTTP response.
+     * Sets the content for the http response.
      * Returns TRUE on success or an error object if setting fails.
      *
      * @param string $content Content to set in response
      * @return bool|errors TRUE on success or error object on failure
      */
-    protected function _HTTP_set_content(
+    protected function _http_set_content(
         string $content,
     ): errors|bool {
 
-        return $this->set_output(output: 'HTTP_content', value: $content);
+        return $this->set_output(output: 'http_content', value: $content);
     }
 
     /**
-     * Set HTTP headers
+     * Set http headers
      *
-     * Sets multiple HTTP headers for the response.
+     * Sets multiple http headers for the response.
      * Returns TRUE on success or an error object if setting fails.
      *
-     * @param array<int, string> $a_headers Array of HTTP headers to set
+     * @param array<int, string> $a_headers Array of http headers to set
      * @return bool|errors TRUE on success or error object on failure
      */
-    protected function _HTTP_set_header(
+    protected function _http_set_header(
         string $a_headers,
     ): errors|bool {
 
-        $this->set_output(output: 'a_HTTP_headers', value: $a_headers);
+        $this->set_output(output: 'a_http_headers', value: $a_headers);
 
         return TRUE;
     }
 
     /**
-     * Set HTTP response code
+     * Set http response code
      * 
-     * Sets the response code for the HTTP response.
+     * Sets the response code for the http response.
      * Returns TRUE on success or an error object if setting fails.
      *
-     * @param int $code HTTP response code to set
+     * @param int $code http response code to set
      * @return errors|bool TRUE on success or error object on failure
      */
-    protected function _HTTP_set_response_code(
+    protected function _http_set_response_code(
         int $code,
     ): errors|bool {
 
-        $this->set_output(output: 'HTTP_response_code', value: $code);
+        $this->set_output(output: 'http_response_code', value: $code);
 
         return TRUE;
     }
@@ -320,7 +320,7 @@ trait implementations {
      * Validates a query string parameter based on type, size, and required status.
      * Returns the validated value or an error object if validation fails.
      *
-     * @param string $method HTTP method ('get' or 'post')
+     * @param string $method http method ('get' or 'post')
      * @param string $query_string Query string parameter to validate
      * @param bool $required Whether the parameter is required
      * @param string|null $type Expected type of the parameter
@@ -328,7 +328,7 @@ trait implementations {
      * @param int|null $size_max Maximum size/length of the parameter
      * @return mixed|errors Validated value or error object
      */
-    protected function _HTTP_validate_query_string(
+    protected function _http_validate_query_string(
         string $method,
         string $query_string,
         bool $required = FALSE,
@@ -336,13 +336,13 @@ trait implementations {
         ?int $size_min = NULL,
         ?int $size_max = NULL
     ) {
-        $h_HTTP_query_strings = $this->HTTP_get_query_string();
+        $h_http_query_strings = $this->http_get_query_string();
         $ah_messages = [];
 
         //Required?
         if($required) {
             //The query string does not exist.
-            if(!$this->HTTP_query_string_exists(
+            if(!$this->http_query_string_exists(
                 query_string: $query_string,
                 method: $method,
             )) {
@@ -356,7 +356,7 @@ trait implementations {
         }
 
         if($type !== NULL) {
-            if(!(TRUE === ($m_return = $this->_HTTP_validate_query_string_type(
+            if(!(TRUE === ($m_return = $this->_http_validate_query_string_type(
                     method: $method,
                     query_string: $query_string,
                     type: $type
@@ -366,7 +366,7 @@ trait implementations {
         }
 
         if($size_min !== NULL || $size_max !== NULL) {
-            if(!(TRUE === ($m_return = $this->_HTTP_validate_query_string_size(
+            if(!(TRUE === ($m_return = $this->_http_validate_query_string_size(
                     method: $method,
                     query_string: $query_string,
                     type: $type ?? 'string',
@@ -387,13 +387,13 @@ trait implementations {
      * Returns TRUE if validation passes, or an error object if it fails.
      *
      * @param string $query_string Query string parameter to validate
-     * @param string $method HTTP method ('get' or 'post')
+     * @param string $method http method ('get' or 'post')
      * @param string $type Type of the parameter
      * @param int|null $size_min Minimum size/length
      * @param int|null $size_max Maximum size/length
      * @return bool|errors TRUE if validation passes, error object if it fails
      */
-    protected function _HTTP_validate_query_string_size(
+    protected function _http_validate_query_string_size(
         string $query_string,
         string $method,
         string $type,
@@ -405,17 +405,17 @@ trait implementations {
             return TRUE;
         }
 
-        $h_HTTP_query_strings = $this->HTTP_get_query_string();
+        $h_http_query_strings = $this->http_get_query_string();
 
         //The query string does not exist.
-        if(!$this->HTTP_query_string_exists(
+        if(!$this->http_query_string_exists(
             query_string: $query_string,
             method: $method,
         )) {
             return TRUE;
         }
 
-        $query_string_value = $h_HTTP_query_strings[$method][$query_string];
+        $query_string_value = $h_http_query_strings[$method][$query_string];
 
         $ah_messages = [];
         switch($type) {
@@ -472,20 +472,20 @@ trait implementations {
      * Validates the type of a query string parameter.
      * Returns TRUE if validation passes, or an error object if it fails.
      *
-     * @param string $method HTTP method ('get' or 'post')
+     * @param string $method http method ('get' or 'post')
      * @param string $query_string Query string parameter to validate
      * @param string $type Expected type of the parameter
      * @return bool|errors TRUE if validation passes, error object if it fails
      */
-    protected function _HTTP_validate_query_string_type(
+    protected function _http_validate_query_string_type(
         string $method,
         string $query_string,
         string $type
     ) {
-        $h_HTTP_query_strings = $this->HTTP_get_query_string();
+        $h_http_query_strings = $this->http_get_query_string();
 
         //The query string does not exist.
-        if(!$this->HTTP_query_string_exists(
+        if(!$this->http_query_string_exists(
             query_string: $query_string,
             method: $method,
         )) {
@@ -493,15 +493,15 @@ trait implementations {
         }
 
         return match($type) {
-            'string' => (is_string($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a string.", 'query_string' => $query_string]],
-            'number' => (is_numeric($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a number.", 'query_string' => $query_string]],
-            'array' => (is_array($h_HTTP_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be an array.", 'query_string' => $query_string]],
+            'string' => (is_string($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a string.", 'query_string' => $query_string]],
+            'number' => (is_numeric($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a number.", 'query_string' => $query_string]],
+            'array' => (is_array($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be an array.", 'query_string' => $query_string]],
             default => new crit(message: "Cannot validate type of the query string '{$query_string}', type '{$type}' is unknown."),
         };
 
     }
     /*
-    protected function _arachi_upload_HTTP_file(
+    protected function _arachi_upload_http_file(
         array $h_params = [],
         array $h_args = [
             'h_file' => [

@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\stage;
+namespace arachi\capabilities\www\stage;
 
 /**
- * WWW Stage capabilities trait for Arachi framework
+ * www Stage capabilities trait for Arachi framework
  *
  * Provides functionality for managing stages in web applications.
  * Includes methods for navigating between different stages and handling stage transitions.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Stage
+ * @subpackage capabilities.www.stage
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -40,7 +40,7 @@ trait implementations {
      * @param string $result Result code that determines which stage to navigate to
      * @return string|crit Phase name to execute or error object
      */
-    public function WWW_goto_stage(
+    public function www_goto_stage(
         ?string $op = NULL,
         ?string $activity = NULL,
         array $ah_messages = [],
@@ -137,10 +137,10 @@ trait implementations {
         }
 
         //Set 'operation'
-        $this->WWW_set_operation(op: $op_target);
+        $this->www_set_operation(op: $op_target);
 
         //Set 'activity'
-        $this->WWW_set_activity(activity: $activity_target);
+        $this->www_set_activity(activity: $activity_target);
 
         return $phase;
     }

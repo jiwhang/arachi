@@ -42,11 +42,11 @@ use arachi\tasks;
         string $source,
     ): ?string {
 
-        $path = match($source) {
-            'HTTP_host' => $_SERVER['HTTP_HOST'], //Host name (e.g., 'example.com')
-            'HTTP_path' => parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), //Path portion ('/users/profile')
-            'HTTP_query' => $_SERVER['QUERY_STRING'], //Query string ('id=123&action=view')
-            'HTTP_url' => "{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}", //Full URL
+        $path = match(strtolower($source)) {
+            'http_host' => $_SERVER['HTTP_HOST'], //Host name (e.g., 'example.com')
+            'http_path' => parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), //Path portion ('/users/profile')
+            'http_query' => $_SERVER['QUERY_STRING'], //Query string ('id=123&action=view')
+            'http_url' => "{$_SERVER['HTTP_HOST']}/{$_SERVER['REQUEST_URI']}", //Full URL
             default => NULL,
         };
 

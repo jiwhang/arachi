@@ -5,7 +5,7 @@ use arachi;
 use arachi\system\errors;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
-use arachi\tasks\WWW;
+use arachi\tasks\www;
 use const local\config\path\DIR;
 
 /**
@@ -124,7 +124,7 @@ abstract class apps
     /**
      * Execute a web task
      *
-     * Runs a WWW task object through its execution lifecycle and handles any errors.
+     * Runs a www task object through its execution lifecycle and handles any errors.
      * This method is responsible for the task execution phase of the application
      * lifecycle, where the actual request processing occurs.
      *
@@ -133,12 +133,12 @@ abstract class apps
      * 2. Check the execution result to determine success or failure
      * 3. Return a success indicator or error object based on the result
      *
-     * @param WWW $o_task The web task object to execute
+     * @param www $o_task The web task object to execute
      * @return errors|bool TRUE on successful execution, or an error object on failure
-     * @see \arachi\tasks\WWW::execute() For the task execution implementation
+     * @see \arachi\tasks\www::execute() For the task execution implementation
      */
     protected function _execute_task(
-        WWW $o_task,
+        www $o_task,
     ): errors|bool {
 
         //Execute the task through its execution lifecycle

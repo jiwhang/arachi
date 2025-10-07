@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\query_string;
+namespace arachi\capabilities\www\query_string;
 
 /**
- * WWW Query String capabilities trait for Arachi framework
+ * www Query String capabilities trait for Arachi framework
  *
  * Provides functionality for managing URL query parameters in web applications.
  * Includes methods for getting, setting, merging, and validating query strings.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.QueryString
+ * @subpackage capabilities.www.query_string
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -18,9 +18,9 @@ use arachi\system\errors\crit;
 trait implementations {
 
     /**
-     * Get WWW query string parameters
+     * Get www query string parameters
      *
-     * Retrieves the query string parameters specific to the WWW capability.
+     * Retrieves the query string parameters specific to the www capability.
      * Returns an array of query string parameters.
      *
      * @return array<string, array{
@@ -34,15 +34,15 @@ trait implementations {
      *     on_empty?: 'continue'|'stop'
      * }> Query string parameters
      */
-    public function WWW_get_query_string() {
+    public function www_get_query_string() {
 
-        return $this->get_output(output: 'h_WWW_query_strings');
+        return $this->get_output(output: 'h_www_query_strings');
     }
 
     /**
-     * Set WWW query string parameters
+     * Set www query string parameters
      *
-     * Sets the query string parameters for the WWW capability.
+     * Sets the query string parameters for the www capability.
      * Returns TRUE on success.
      *
      * @param array<string, array{
@@ -57,11 +57,11 @@ trait implementations {
      * }> $h_query_strings Query string parameters to set
      * @return bool TRUE on success
      */
-    public function WWW_set_query_string(
+    public function www_set_query_string(
         array $h_query_strings
     ) {
         $this->set_output(
-            output: 'h_WWW_query_strings',
+            output: 'h_www_query_strings',
             value: $h_query_strings
         );
 
@@ -69,9 +69,9 @@ trait implementations {
     }
 
     /**
-     * Merge WWW query string parameters
+     * Merge www query string parameters
      *
-     * Merges additional query string parameters into the current WWW query strings.
+     * Merges additional query string parameters into the current www query strings.
      * Returns TRUE on success.
      *
      * @param array<string, array{
@@ -86,11 +86,11 @@ trait implementations {
      * }> $h_query_strings Query string parameters to merge
      * @return bool TRUE on success
      */
-    public function WWW_merge_query_string(
+    public function www_merge_query_string(
         array $h_query_strings
     ) {
         $this->merge_output(
-            output: 'h_WWW_query_strings',
+            output: 'h_www_query_strings',
             value: $h_query_strings
         );
 
@@ -98,7 +98,7 @@ trait implementations {
     }
 
     /**
-     * Validate WWW query string parameters
+     * Validate www query string parameters
      *
      * Validates query string parameters for a specific operation and activity.
      * Checks if required parameters exist and meet type and size constraints.
@@ -112,7 +112,7 @@ trait implementations {
      *     message: string
      * }> TRUE if validation passes, or array of error messages
      */
-    public function WWW_validate_query_string(
+    public function www_validate_query_string(
         string $op,
         string $activity
     ) {
@@ -143,17 +143,17 @@ trait implementations {
     }
 
     /**
-     * Load WWW query string parameters
+     * Load www query string parameters
      *
      * Loads query string parameters from HTTP request for a specific operation and activity.
-     * Populates the WWW query strings with values from the HTTP query strings.
+     * Populates the www query strings with values from the HTTP query strings.
      * Returns TRUE on success.
      *
      * @param string $op Operation name to load query strings for
      * @param string $activity Activity name to load query strings for
      * @return bool TRUE on success
      */
-    public function WWW_load_query_string(
+    public function www_load_query_string(
         string $op,
         string $activity
     ) {
@@ -161,25 +161,25 @@ trait implementations {
 
         //No query strings for this op and activity.
         if(empty($h_meta['h_operations'][$op]['h_activities'][$activity]['h_query_strings'])) {
-            //$this->WWW_set_query_string(h_query_strings: []);
+            //$this->www_set_query_string(h_query_strings: []);
             return TRUE;
         }
 
         $h_HTTP_query_strings = $this->HTTP_get_query_string();
-        $h_WWW_query_strings = [];
+        $h_www_query_strings = [];
 
         //What about query string from the previous op? submit -> view 
         foreach($h_meta['h_operations'][$op]['h_activities'][$activity]['h_query_strings'] as $method => $h_query_strings) {
             foreach($h_query_strings as $query_string => $h_query_string) {
-                $h_WWW_query_strings[$query_string] = $h_query_string;
+                $h_www_query_strings[$query_string] = $h_query_string;
                 //the query string does not have value.
                 if(!isset($h_HTTP_query_strings[$method][$query_string])) {
                     continue;
                 }
-                $h_WWW_query_strings[$query_string]['value'] = $h_HTTP_query_strings[$method][$query_string];
+                $h_www_query_strings[$query_string]['value'] = $h_HTTP_query_strings[$method][$query_string];
             }
         }
-        $this->WWW_merge_query_string(h_query_strings: $h_WWW_query_strings);
+        $this->www_merge_query_string(h_query_strings: $h_www_query_strings);
 
         return TRUE;
     }
@@ -197,7 +197,7 @@ trait implementations {
      * } $h_query_string Query string configuration array
      * @return bool TRUE if the query string should be ignored, FALSE otherwise
      */
-    protected function _WWW_query_string_should_be_ignored(
+    protected function _www_query_string_should_be_ignored(
         array $h_query_string
     ) {
         if(
@@ -238,7 +238,7 @@ trait implementations {
      *     on_empty?: 'continue'|'stop'
      * }> Processed query string objects
      */
-    protected function _WWW_translate_query_strings(
+    protected function _www_translate_query_strings(
         array $h_query_strings
     ) {
         $h_processed_query_strings = [];
@@ -250,12 +250,12 @@ trait implementations {
                 $h_query_strings[$query_string] = $h_query_string;
             }
 
-            if($this->_WWW_stop_processing_item(h_item: $h_query_string)) {
+            if($this->_www_stop_processing_item(h_item: $h_query_string)) {
                 continue;
             }
 
             //Apply callbacks.
-            $h_query_string = $this->_WWW_apply_callback(
+            $h_query_string = $this->_www_apply_callback(
                 item_key: $query_string,
                 h_items: $h_query_strings
             );
@@ -289,7 +289,7 @@ trait implementations {
      * }> $h_query_strings Query string parameters to process
      * @return array<string, mixed>|crit Array of field values or critical error
      */
-    protected function _WWW_construct_fields_from_query_strings(
+    protected function _www_construct_fields_from_query_strings(
         array $h_fields_meta,
         array $h_query_strings
     ) {
@@ -316,19 +316,19 @@ trait implementations {
                 $h_query_strings[$query_string] = $h_query_string;
             }
 
-            if($this->_WWW_stop_processing_item(h_item: $h_query_string)) {
+            if($this->_www_stop_processing_item(h_item: $h_query_string)) {
                 continue;
             }
 
             //Apply callbacks.
-            $h_query_string = $this->_WWW_apply_callback(
+            $h_query_string = $this->_www_apply_callback(
                 item_key: $query_string,
                 h_items: $h_query_strings
             );
 
             //Set field.
             if(
-                $this->_WWW_empty(h_item: $h_query_string) and
+                $this->_www_empty(h_item: $h_query_string) and
                 array_key_exists('value', $h_fields_meta[$field])
             ) {
                 //Set to the field's default value.

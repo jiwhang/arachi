@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\query_string;
+namespace arachi\capabilities\www\query_string;
 
 /**
- * WWW Query String interface for Arachi framework
+ * www Query String interface for Arachi framework
  *
  * Defines the contract for handling query strings in web applications.
  * Implementing classes must provide methods for managing URL query parameters.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.QueryString
+ * @subpackage capabilities.www.query_string
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -30,7 +30,7 @@ interface contracts {
      * }> $h_args Query string arguments
      * @return array<string, array{value: mixed}> Current query string parameters
      */
-    public function WWW_get_query_string(
+    public function www_get_query_string(
         array $h_params = [],
         array $h_args = []   
     );
@@ -52,7 +52,7 @@ interface contracts {
      * }> $h_args Query string arguments with validation rules
      * @return bool|crit Result of setting the query string or error object
      */
-    public function WWW_set_query_string(
+    public function www_set_query_string(
         array $h_params = [],
         array $h_args = [
             'h_query_strings' => [
@@ -78,7 +78,7 @@ interface contracts {
      * }> $h_args Query string arguments with validation rules
      * @return bool|crit Result of merging the query string or error object
      */
-    public  function WWW_merge_query_string(
+    public  function www_merge_query_string(
         array $h_params = [],
         array $h_args = [
             'h_query_strings' => [
@@ -104,7 +104,7 @@ interface contracts {
      * }> $h_args Validation arguments with required parameters
      * @return bool|crit Validation result or error object
      */
-    public function WWW_validate_query_string(
+    public function www_validate_query_string(
         array $h_params = [],
         array $h_args = [
             'op' => [
@@ -133,7 +133,7 @@ interface contracts {
      * }> $h_args Loading arguments with required parameters
      * @return array<string, array{value: mixed}>|crit Loaded query string parameters or error object
      */
-    public function WWW_load_query_string(
+    public function www_load_query_string(
         array $h_params = [],
         array $h_args = [
             'op' => [

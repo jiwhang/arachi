@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\templating;
+namespace arachi\capabilities\www\templating;
 
 /**
- * WWW Templating interface for Arachi framework
+ * www Templating interface for Arachi framework
  *
  * Defines the contract for template management in web applications.
  * Implementing classes must provide methods for template validation, translation, and content retrieval.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Templating
+ * @subpackage capabilities.www.templating
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -22,7 +22,7 @@ interface contracts {
      *
      * @return mixed Validation result
      */
-    public function WWW_validate_tpl();
+    public function www_validate_tpl();
 
     /**
      * Translate template
@@ -31,7 +31,7 @@ interface contracts {
      *
      * @return mixed Translated template content
      */
-    public function WWW_translate_tpl();
+    public function www_translate_tpl();
 
     /**
      * Get template files
@@ -45,7 +45,7 @@ interface contracts {
      * @param string|null $op Optional operation name
      * @return array<int, string> Array of found template file paths
      */
-    public function WWW_get_tpl_files(
+    public function www_get_tpl_files(
         string $type,
         ?string $name = NULL,
         ?string $op = NULL
@@ -75,7 +75,7 @@ interface contracts {
      * }> $ah_validations Validation messages to make available to templates
      * @return string Generated template content
      */
-    public function WWW_get_tpl_content(
+    public function www_get_tpl_content(
         string $op,
         string $activity,
         array $a_tpl_files,

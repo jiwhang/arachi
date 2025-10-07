@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW;
+namespace arachi\capabilities\www;
 
 /**
- * WWW interface for Arachi framework
+ * www interface for Arachi framework
  *
  * Defines the contract for web application capabilities in the Arachi framework.
  * Implementing classes must provide methods for handling web operations and activities.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW
+ * @subpackage capabilities.www
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -30,7 +30,7 @@ interface contracts {
      *     message: string
      * }>|crit The operation name, error messages array, or critical error
      */
-    public function WWW_get_operation();
+    public function www_get_operation();
 
     /**
      * Set the current operation
@@ -39,7 +39,7 @@ interface contracts {
      * high-level actions that can be performed by the web application.
      * 
      * This method updates the query string with the new operation value,
-     * which affects subsequent calls to WWW_get_operation().
+     * which affects subsequent calls to www_get_operation().
      *
      * @param array{
      *     op?: string
@@ -49,7 +49,7 @@ interface contracts {
      * }> $h_args Argument validation rules
      * @return bool TRUE on success
      */
-    public function WWW_set_operation(
+    public function www_set_operation(
         array $h_params = [],
         array $h_args = [
             'op' => [
@@ -80,7 +80,7 @@ interface contracts {
      *     message: string
      * }>|crit The activity name, error messages array, or critical error
      */
-    public function WWW_get_activity(
+    public function www_get_activity(
         array $h_params = [],
         array $h_args = [
             'op' => [
@@ -96,7 +96,7 @@ interface contracts {
      * specific actions within an operation in the web application.
      * 
      * This method updates the query string with the new activity value,
-     * which affects subsequent calls to WWW_get_activity().
+     * which affects subsequent calls to www_get_activity().
      *
      * @param array{
      *     activity?: string
@@ -106,7 +106,7 @@ interface contracts {
      * }> $h_args Argument validation rules
      * @return bool TRUE on success
      */
-    public function WWW_set_activity(
+    public function www_set_activity(
         array $h_params = [],
         array $h_args = [
             'activity' => [

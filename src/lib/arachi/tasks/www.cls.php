@@ -19,12 +19,16 @@ use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
 use arachi\tasks;
 
-abstract class WWW
+abstract class www
     extends tasks
-    implements \arachi\capabilities\HTTP\contracts {
+    implements
+        \arachi\capabilities\HTTP\contracts,
+        \arachi\capabilities\www\templating\contracts {
 
     use \arachi\capabilities\HTTP\implementations;
+    use \arachi\capabilities\www\templating\implementations;
 
+    
     /**
      * Complete task execution
      *
@@ -43,23 +47,23 @@ abstract class WWW
     ): bool | errors {
         
         //Set HTTP response code.
-        if(empty($HTTP_response_code = $this->get_output(output: 'HTTP_response_code'))) {
+        if(empty($http_response_code = $this->get_output(output: 'http_response_code'))) {
             return new crit(message: 'HTTP response code is not set.');
         }
-        $this->_HTTP_set_response_code(code: $HTTP_response_code);
+        $this->_http_set_response_code(code: $http_response_code);
 
         //Set HTTP headers.
-        if(!empty($a_HTTP_headers = $this->get_output(output: 'a_HTTP_headers') ?? [])) {
-            $this->_HTTP_set_header(a_headers: $a_HTTP_headers);
+        if(!empty($a_http_headers = $this->get_output(output: 'a_http_headers') ?? [])) {
+            $this->_http_set_header(a_headers: $a_http_headers);
         }
 
         //Set HTTP content
-        $HTTP_content = $this->get_output(output: 'HTTP_content');
-        $this->_HTTP_set_content(content: $HTTP_content);
+        $http_content = $this->get_output(output: 'http_content');
+        $this->_http_set_content(content: $http_content);
 
         //Write summary
-        summary::write(o_obj: $this, message: "HTTP code: $HTTP_response_code");
-        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_HTTP_headers));
+        summary::write(o_obj: $this, message: "HTTP code: $http_response_code");
+        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_http_headers));
     
         return TRUE;
     }

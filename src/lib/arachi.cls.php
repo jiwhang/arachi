@@ -43,7 +43,7 @@ use arachi\system\errors\crit;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  * @see \arachi\capabilities\HTTP\contracts For HTTP request/response handling
- * @see \arachi\capabilities\WWW\contracts For web application functionality
+ * @see \arachi\capabilities\www\contracts For web application functionality
  * @see \arachi\capabilities\executable\contracts For phased execution model
  */
 abstract class arachi

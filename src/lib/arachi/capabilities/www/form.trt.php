@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\form;
+namespace arachi\capabilities\www\form;
 
 /**
- * WWW Form capabilities trait for Arachi framework
+ * www Form capabilities trait for Arachi framework
  *
  * Provides web form handling functionality including form construction
  * and field management.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Form
+ * @subpackage capabilities.www.form
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -46,7 +46,7 @@ trait implementations {
      * }> $ah_validations Validation rules for form elements
      * @return array<string, mixed>|crit Constructed form array or critical error
      */
-    protected function WWW_construct_form(
+    protected function www_construct_form(
         array $h_form,
         array $h_fields_meta = [],
         array $h_query_strings = [],
@@ -87,12 +87,12 @@ trait implementations {
                 }
             }
 
-            if($this->_WWW_stop_processing_item(h_item: $h_form['h_elements'][$element])) {
+            if($this->_www_stop_processing_item(h_item: $h_form['h_elements'][$element])) {
                 continue;
             }
 
             //Apply callbacks.
-            $h_form['h_elements'][$element] = $this->_WWW_apply_callback(
+            $h_form['h_elements'][$element] = $this->_www_apply_callback(
                 item_key: $element,
                 h_items: $h_form['h_elements']
             );

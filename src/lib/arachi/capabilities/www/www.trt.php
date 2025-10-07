@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW;
+namespace arachi\capabilities\www;
 
 /**
- * WWW capabilities trait for Arachi framework
+ * www capabilities trait for Arachi framework
  *
  * Provides web application functionality including operation handling,
  * activity management, and item processing.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW
+ * @subpackage capabilities.www
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -30,13 +30,13 @@ trait implementations {
      * } $h_item Item configuration array with optional 'on_empty' setting
      * @return bool TRUE if processing should stop, FALSE otherwise
      */
-    protected function _WWW_stop_processing_item(
+    protected function _www_stop_processing_item(
         array $h_item
     ) {
         if(
             !empty($h_item['on_empty']) and
             $h_item['on_empty'] == 'ignore' and
-            $this->_WWW_empty(h_item: $h_item)
+            $this->_www_empty(h_item: $h_item)
         ) {
             return TRUE;
         }
@@ -56,7 +56,7 @@ trait implementations {
      * } $h_item Item configuration array to check
      * @return bool TRUE if the item is empty, FALSE otherwise
      */
-    protected function _WWW_empty(
+    protected function _www_empty(
         array $h_item
     ) {
         if(
@@ -92,7 +92,7 @@ trait implementations {
      * @param array<string, mixed> $h_params Parameters to process, may contain placeholders
      * @return array<string, mixed>|crit Processed parameters array or error if reference resolution fails
      */
-    protected function _WWW_create_callback_params(
+    protected function _www_create_callback_params(
         string $item_key,
         array $h_items,
         array $h_params = []
@@ -101,7 +101,7 @@ trait implementations {
         foreach($h_params as $param => $value) {
             if(is_array($value)) {
             //Make a recursive call
-                $h_callback_params[$param] = $this->_WWW_create_callback_params(
+                $h_callback_params[$param] = $this->_www_create_callback_params(
                     item_key: $item_key,
                     h_items: $h_items,
                     h_params: $value
@@ -157,7 +157,7 @@ trait implementations {
      *     }>
      * }|crit Processed item or error if callback application fails
      */
-    protected function _WWW_apply_callback(
+    protected function _www_apply_callback(
         string $item_key,
         array $h_items
     ) {
@@ -177,7 +177,7 @@ trait implementations {
             //Ignore this callback on empty value?
             if(
                 !empty($h_callback['on_empty']) and
-                $this->_WWW_empty(h_item: $h_item)
+                $this->_www_empty(h_item: $h_item)
             ) {
                 continue;
             }
@@ -188,7 +188,7 @@ trait implementations {
             }
 
             //Create callback params
-            $h_callback_params = $this->_WWW_create_callback_params(
+            $h_callback_params = $this->_www_create_callback_params(
                 item_key: $item_key,
                 h_items: $h_items,
                 h_params: $h_callback['h_params'] ?? []
@@ -222,14 +222,14 @@ trait implementations {
      *     message: string
      * }>|crit The operation name, error messages array, or critical error
      */
-    public function WWW_get_operation() {
+    public function www_get_operation() {
         $h_meta = $this->get_meta();
 
         $ah_messages = [];
         $op = NULL;
 
         //IF 'op' query string not exists, use 'default op'.
-        if(FALSE === ($op = $this->HTTP_query_string_exists(query_string: 'op'))) {
+        if(FALSE === ($op = $this->http_query_string_exists(query_string: 'op'))) {
             //'default_operation' not defined? Throw crit.
             if(empty($h_meta['default_operation'])) {
                 return new crit(message: "Cannot get operation, 'default_operation' not defined.");
@@ -245,7 +245,7 @@ trait implementations {
                 return new crit(message: "Default operation '$op' is not supported.");
             }
             $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "Operation '$op' is not supported."];
-            $this->WWW_set_operation(op: $h_meta['default_operation']);
+            $this->www_set_operation(op: $h_meta['default_operation']);
             return $ah_messages;
         }
 
@@ -260,16 +260,16 @@ trait implementations {
      * high-level actions that can be performed by the web application.
      * 
      * This method updates the query string with the new operation value,
-     * which affects subsequent calls to WWW_get_operation().
+     * which affects subsequent calls to www_get_operation().
      *
      * @param string $op Operation name to set
      * @return bool TRUE on success
      */
-    public function WWW_set_operation(
+    public function www_set_operation(
         string $op
     ) {
         summary::write(o_obj: $this, message: "Setting 'op' =>  '$op'");
-        $this->HTTP_merge_query_string(h_query_strings: ['get' => ['op' => $op]]);
+        $this->http_merge_query_string(h_query_strings: ['get' => ['op' => $op]]);
 
         return TRUE;
     }
@@ -291,15 +291,14 @@ trait implementations {
      *     message: string
      * }>|crit The activity name, error messages array, or critical error
      */
-    public function WWW_get_activity(
+    public function www_get_activity(
         string $op
     ) {
         $h_meta = $this->get_meta();
         $ah_messages = [];
         $activity = NULL;
 
-        if(FALSE === ($activity = $this->HTTP_query_string_exists(query_string: 'activity'))) {
-            if(empty($h_meta['h_operations'][$op]['default_activity'])) {
+                    if(FALSE === ($activity = $this->http_query_string_exists(query_string: 'activity'))) {            if(empty($h_meta['h_operations'][$op]['default_activity'])) {
                 return new crit(message: "Cannot get 'activity', 'default_activity' not defined or op '$op'.");
             }
             $activity = $h_meta['h_operations'][$op]['default_activity'];
@@ -311,8 +310,8 @@ trait implementations {
             if($op == $h_meta['default_operation'] and $activity == $h_meta['default_operation']) {
                 return new crit(message: "Default activity '$activity' is not supported for default operation '$op'.");
             }
-            $this->WWW_set_operation(op: $h_meta['default_operation']);
-            $this->WWW_set_activity(activity: $h_meta['default_activity']);
+            $this->www_set_operation(op: $h_meta['default_operation']);
+            $this->www_set_activity(activity: $h_meta['default_activity']);
             $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "Activity '$activity' is not supported for operation '$op'."];
 
             return $ah_messages;
@@ -330,16 +329,16 @@ trait implementations {
      * specific actions within an operation in the web application.
      * 
      * This method updates the query string with the new activity value,
-     * which affects subsequent calls to WWW_get_activity().
+     * which affects subsequent calls to www_get_activity().
      *
      * @param string $activity Activity name to set
      * @return bool TRUE on success
      */
-    public function WWW_set_activity(
+    public function www_set_activity(
         string $activity
     ) {
         summary::write(o_obj: $this, message: "Setting 'activity' => '$activity'");
-        $this->HTTP_merge_query_string(h_query_strings: ['get' => ['activity' => $activity]]);
+        $this->http_merge_query_string(h_query_strings: ['get' => ['activity' => $activity]]);
 
         return TRUE;
     }
@@ -347,7 +346,7 @@ trait implementations {
     /**
      * Get the associated business object
      * 
-     * Retrieves the business object associated with this WWW object based on
+     * Retrieves the business object associated with this www object based on
      * the business_type and business_name defined in the meta data.
      * 
      * This method is used to connect web functionality with business logic
@@ -355,7 +354,7 @@ trait implementations {
      *
      * @return object|bool The associated business object or FALSE if not defined
      */
-    protected function _WWW_get_associated_object() {
+    protected function _www_get_associated_object() {
         $h_meta = $this->get_meta();
 
         if(empty($h_meta['business_type'])) {

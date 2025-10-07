@@ -1,14 +1,14 @@
 <?php
-namespace arachi\capabilities\WWW\stage;
+namespace arachi\capabilities\www\stage;
 
 /**
- * WWW Stage interface for Arachi framework
+ * www Stage interface for Arachi framework
  *
  * Defines the contract for managing stages in web applications.
  * Implementing classes must provide methods for navigating between different stages.
  *
  * @package Arachi
- * @subpackage Capabilities.WWW.Stage
+ * @subpackage capabilities.www.stage
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -32,7 +32,7 @@ interface contracts {
      * }> $h_args Stage navigation arguments with required parameters
      * @return string|crit Result of stage navigation or error object
      */
-    public function WWW_goto_stage(
+    public function www_goto_stage(
         array $h_params = [],
         array $h_args = [
             'activity' => [],
