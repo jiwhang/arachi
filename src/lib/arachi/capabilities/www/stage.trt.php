@@ -119,19 +119,19 @@ trait implementations {
                 return new crit(message: "A stage not properly defined for '$op'/'$activity'/'$result'.");
             }
 
-            //Set HTTP_response_code
-            if(!empty($h_stages[$result]['HTTP_code'])) {
+            //Set http_response_code
+            if(!empty($h_stages[$result]['http_code'])) {
                 $this->set_output(
-                    output: 'HTTP_response_code',
-                    value: $h_stages[$result]['HTTP_code']
+                    output: 'http_response_code',
+                    value: $h_stages[$result]['http_code']
                 );
             }
 
-            //Set HTTP_headers?
-            if(!empty($h_stages[$result]['a_HTTP_headers'])) {
+            //Set http_headers?
+            if(!empty($h_stages[$result]['a_http_headers'])) {
                 $this->set_output(
-                    output: 'a_HTTP_headers',
-                    value: $h_stages[$result]['a_HTTP_headers']
+                    output: 'a_http_headers',
+                    value: $h_stages[$result]['a_http_headers']
                 );
             }
         }

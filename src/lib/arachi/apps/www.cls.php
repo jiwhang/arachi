@@ -158,30 +158,30 @@ abstract class www
 
         $o_task = $h_params['o_task'];
 
-        //Set HTTP response code
+        //Set http response code
         if(empty($http_response_code = $o_task->http_get_response_code())) {
-            return new crit(message: 'HTTP response code is not set by a task.');
+            return new crit(message: 'http response code is not set by a task.');
         }
         $this->_http_set_response_code(code: $http_response_code);
 
-        //Set HTTP headers
+        //Set http headers
         if(!empty($a_http_headers = $o_task->http_get_header())) {
             $this->_http_set_header(a_headers: $a_http_headers);
         }
 
-        //Set HTTP content
+        //Set http content
         $content = $o_task->http_get_content();
         $this->_http_set_content($content);
 
-        //Dispatch HTTP headers
+        //Dispatch http headers
         $this->_http_dispatch_header();
 
         //Dispatch content.
         $this->_http_dispatch_content();
 
         //Write summary
-        summary::write(o_obj: $this, message: 'HTTP code: ' . http_response_code());
-        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', headers_list()));
+        summary::write(o_obj: $this, message: 'http code: ' . http_response_code());
+        summary::write(o_obj: $this, message: 'http headers: ' . implode(', ', headers_list()));
 
         return TRUE;
     }

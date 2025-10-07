@@ -34,15 +34,15 @@ use arachi\system\errors\crit;
  * This design enables high modularity and extensibility while maintaining type safety.
  *
  * Common capabilities that extend this base class include:
- * - HTTP: Web request/response handling with header and content management
- * - WWW: Web application functionality with operation and activity management
+ * - http: Web request/response handling with header and content management
+ * - www: Web application functionality with operation and activity management
  * - Executable: Phased execution model with structured processing flow
  *
  * @package Arachi
  * @subpackage Core
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
- * @see \arachi\capabilities\HTTP\contracts For HTTP request/response handling
+ * @see \arachi\capabilities\http\contracts For http request/response handling
  * @see \arachi\capabilities\www\contracts For web application functionality
  * @see \arachi\capabilities\executable\contracts For phased execution model
  */

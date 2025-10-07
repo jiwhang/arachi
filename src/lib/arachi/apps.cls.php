@@ -55,15 +55,15 @@ use const local\config\path\DIR;
  *   h_environments?: array{
  *     //Environment routing rules
  *     h_routes?: array<string, array{
- *       pattern?: string,     //Pattern to match environment
- *       controller?: string,  //Environment identifier
- *       conditions?: array    //Additional matching conditions
+ *       pattern?: string,
+ *       controller?: string,
+ *       conditions?: array
  *     }>,
  *     
  *     //Environment-specific overrides
- *     development?: array,    //Development environment settings
- *     testing?: array,        //Testing environment settings
- *     production?: array      //Production environment settings
+ *     development?: array,
+ *     testing?: array,
+ *     production?: array
  *   },
  *   
  *   //Resource definitions
@@ -93,7 +93,7 @@ use const local\config\path\DIR;
  * @subpackage Applications
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
- * @see \arachi\tasks\WWW Tasks that applications can execute
+ * @see \arachi\tasks\www Tasks that applications can execute
  * @see \arachi\capabilities\executable\contracts For the execution lifecycle interface
  */
 abstract class apps

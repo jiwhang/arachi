@@ -2,14 +2,14 @@
 namespace arachi\tasks; 
 
 /**
- * WWW Task class for Arachi framework
+ * www Task class for Arachi framework
  *
  * Abstract base class for web tasks in the Arachi framework.
- * Extends the tasks class and implements HTTP capabilities.
- * Provides web-specific functionality including HTTP response handling.
+ * Extends the tasks class and implements http capabilities.
+ * Provides web-specific functionality including http response handling.
  *
  * @package Arachi
- * @subpackage Tasks.WWW
+ * @subpackage Tasks.www
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -22,10 +22,10 @@ use arachi\tasks;
 abstract class www
     extends tasks
     implements
-        \arachi\capabilities\HTTP\contracts,
+        \arachi\capabilities\http\contracts,
         \arachi\capabilities\www\templating\contracts {
 
-    use \arachi\capabilities\HTTP\implementations;
+    use \arachi\capabilities\http\implementations;
     use \arachi\capabilities\www\templating\implementations;
 
     
