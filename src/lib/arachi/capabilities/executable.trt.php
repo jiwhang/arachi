@@ -392,7 +392,7 @@ trait implementations {
         array $h_params = []
     ) {
         $hh_phases = $this->get_property(property: 'h_phases');
-        $this->get_property();
+        //$this->get_property();
         if(empty($hh_phases)) {
             return new crit(message: 'Phases not defined.');
         }
@@ -446,7 +446,6 @@ trait implementations {
             //The callback returned a phase, goto the phase.
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
                 summary::write(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
-
                 return $this->_run(phase: $m_return);
             }
 
@@ -457,15 +456,15 @@ trait implementations {
             ) {
 
                 $h_params = $m_return['h_params'] ?? [];
-
                 summary::write(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
-
                 return $this->_run(phase: $m_return['phase'], h_params: $h_params);
             }
 
+            /*
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
                 return $this->_run(phase: $m_return);
             }
+            */
 
             //Successfully ran the phase, move on to the next phase.
             if($m_return === TRUE) {

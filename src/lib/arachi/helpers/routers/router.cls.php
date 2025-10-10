@@ -23,7 +23,7 @@ namespace arachi\helpers\routers;
 use arachi\apps;
 use arachi\helpers\routers;
 use arachi\system\errors;
-use arachi\system\errors\error;
+//use arachi\system\errors\error;
 use arachi\tasks;
 
     class router extends routers {
@@ -132,6 +132,6 @@ use arachi\tasks;
         }
 
         //No matching route found
-        return new error(message: "Failed to route, could not map '$path' to a target.");
+        return new errors\error(message: "Failed to route, could not map '$path' to a target.");
     }
 }
