@@ -17,6 +17,6 @@ use arachi\system;
 
 abstract class summaries
     extends system
-    implements summaries\contracts {
+    implements system\summaries\contracts {
 
 }
