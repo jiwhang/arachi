@@ -13,7 +13,7 @@ namespace arachi\capabilities\www\stage;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 
 trait implementations {
 
@@ -66,7 +66,7 @@ trait implementations {
                 empty($h_meta['default_operation']) or
                 empty($h_meta['default_activity'])
             ) {
-                return new crit(message: "Default operation/activity not properly defined.'.");
+                return errors\crit::create(message: "Default operation/activity not properly defined.'.");
             }
 
             $op_target = $h_meta['default_operation'];
@@ -79,19 +79,19 @@ trait implementations {
                 empty($h_meta['h_stages'][$result]['activity']) or
                 empty($h_meta['h_stages'][$result]['phase'])
             ) {
-                return new crit(message: "Default stage not properly defined for '$result'.");
+                return errors\crit::create(message: "Default stage not properly defined for '$result'.");
             }
             $phase = $h_meta['h_stages'][$result]['phase'];
         } else {
 
             //stage defined?
             if(empty($h_meta['h_operations'][$op]['h_activities'][$activity]['h_stages'])) {
-                return new crit(message: "A stage not defined for '$op'/'$activity'/'$result'.");
+                return errors\crit::create(message: "A stage not defined for '$op'/'$activity'/'$result'.");
             }
 
             $h_stages = $h_meta['h_operations'][$op]['h_activities'][$activity]['h_stages'];
             if(!array_key_exists($result, $h_stages)) {
-                return new crit(message: "A stage not defined for '$op'/'$activity'/'$result'.");
+                return errors\crit::create(message: "A stage not defined for '$op'/'$activity'/'$result'.");
             }
 /*
             //Set messeges.
@@ -116,7 +116,7 @@ trait implementations {
                 empty($activity_target = $h_stages[$result]['activity']) or
                 empty($phase = $h_stages[$result]['phase'])
             ) {
-                return new crit(message: "A stage not properly defined for '$op'/'$activity'/'$result'.");
+                return errors\crit::create(message: "A stage not properly defined for '$op'/'$activity'/'$result'.");
             }
 
             //Set http_response_code

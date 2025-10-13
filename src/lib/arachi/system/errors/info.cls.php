@@ -37,6 +37,20 @@ class info
     }
 
     /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors A new info object.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): errors {
+        return parent::_create_error('info', $message, $code);
+    }
+
+    /**
      * Handle info message
      *
      * Handles the info message using the parent class's error handling mechanism.

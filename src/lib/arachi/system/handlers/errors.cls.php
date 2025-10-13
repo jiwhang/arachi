@@ -2,6 +2,7 @@
 namespace arachi\system\handlers;
 
 use arachi\system\handlers;
+use arachi\system\errors as arachi_errors;
 
 class errors
     extends handlers {
@@ -29,7 +30,7 @@ class errors
 
         /*
         if(empty($h_params['f_handler']) or empty($h_params['level'])) {
-            return new crit(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
+            return arachi_errors\crit::create(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
         }
         */
         $code = strtoupper($code);

@@ -38,6 +38,20 @@ class debug
     }
 
     /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors A new debug object.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): errors {
+        return parent::_create_error('debug', $message, $code);
+    }
+
+    /**
      * Handle debug message
      *
      * Handles the debug message using the parent class's error handling mechanism.

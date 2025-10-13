@@ -13,7 +13,7 @@ namespace arachi\capabilities\www\query_string;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 
 trait implementations {
 
@@ -307,7 +307,7 @@ trait implementations {
 
             //The underlying field exists?
             if(empty($h_fields_meta[$field])) {
-                return new crit(message: "Cannot get field from query string, field '$field' does not exist.");
+                return errors\crit::create(message: "Cannot get field from query string, field '$field' does not exist.");
             }
 
             //Pointing to underlying query string?

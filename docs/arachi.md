@@ -24,6 +24,36 @@ The core philosophy of Arachi revolves around a few key concepts. The framework 
 
 *   **Error Handling**: Arachi uses a non-exception-based error handling system. Methods return `error` objects on failure, promoting a clear and explicit error-checking workflow.
 
+## Naming Conventions
+
+Arachi follows a strict set of naming conventions to ensure consistency and enable the custom autoloader to function correctly.
+
+### Classes, Interfaces, and Methods
+
+Class names and methods must always use `snake_case`.
+
+The framework uses a specific pattern to link a class to its interface (contract).
+
+*   **Implementation Class:** A class named `my_class_name` must be defined in a file named `my_class_name.cls.php`.
+*   **Interface (Contract):** If `my_class_name` has an interface, it must be defined in a file named `my_class_name.itf.php`.
+*   **Interface Naming:** Inside the `my_class_name.itf.php` file, the interface itself must always be named `contracts`.
+
+**Example:**
+
+The `errors` class is defined in `errors.cls.php`. Its contract is defined in `errors.itf.php`, and the interface inside that file is declared as `interface contracts`. The `errors` class then implements this interface: `class errors implements contracts`.
+
+### Implementation Traits
+
+The framework uses a similar convention for traits that provide the implementation for an interface.
+
+*   **Trait File:** A trait providing a specific capability (e.g., `my_capability`) is defined in a file named `my_capability.trt.php`.
+*   **Trait Naming:** The trait itself should be named `my_capability`.
+*   **Namespace:** To be autoloaded correctly, the namespace for the trait must end with `\implementations`.
+
+**Example:**
+
+The `executable` trait is defined in `.../capabilities/executable.trt.php`. Its namespace is `arachi\capabilities\executable\implementations`, and the trait is declared as `trait executable`.
+
 ## Key Architectural Components
 
 *   **Apps (`arachi\apps`)**: These are the high-level controllers responsible for managing the request lifecycle. For web requests, `arachi\apps\WWW` serves as the base class.

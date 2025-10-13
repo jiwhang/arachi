@@ -16,7 +16,7 @@ namespace arachi\system\errors;
  * @see arachi\system\errors
  */
 
-use arachi\system\errors;
+use arachi\system\errors as arachi_errors;
 
 class warn
     extends errors {
@@ -39,6 +39,20 @@ class warn
 
         parent::__construct(message: $message, level: 'WARN', code: $code);
         $this->_system_handle_error();
+    }
+
+    /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors A new warn object.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): errors {
+        return parent::_create_error('warn', $message, $code);
     }
 
     /**

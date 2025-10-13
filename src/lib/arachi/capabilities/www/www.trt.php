@@ -13,7 +13,7 @@ namespace arachi\capabilities\www;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 use arachi\system\summaries\summary;
 
 trait implementations {
@@ -116,7 +116,7 @@ trait implementations {
                     } else {
                     //The referenced data and its meta doesn't exist.
                         if(empty($h_items[$a_data[0]][$a_data[1]])) {
-                            return new crit(message: "Cannot apply a callback '$item_key', the referenced data '$a_data[0]' or its meta '$a_data[1]' does not exist.");
+                            return errors\crit::create(message: "Cannot apply a callback '$item_key', the referenced data '$a_data[0]' or its meta '$a_data[1]' does not exist.");
                         }
                         $h_callback_params[$param] = $h_items[$a_data[0]][$a_data[1]];
                     }
@@ -162,7 +162,7 @@ trait implementations {
         array $h_items
     ) {
         if(!array_key_exists($item_key, $h_items)) {
-            return new crit(message: "Cannot apply callbacks, '$item_key' does not exist in h_items.");
+            return errors\crit::create(message: "Cannot apply callbacks, '$item_key' does not exist in h_items.");
         }
 
         $h_item = $h_items[$item_key];
@@ -184,7 +184,7 @@ trait implementations {
 
             //'callback' defined?
             if(empty($h_callback['callback'])) {
-                return new crit(message: "Cannot apply a callback to '$item_key', 'callback' is not defined.");
+                return errors\crit::create(message: "Cannot apply a callback to '$item_key', 'callback' is not defined.");
             }
 
             //Create callback params
@@ -232,7 +232,7 @@ trait implementations {
         if(FALSE === ($op = $this->http_query_string_exists(query_string: 'op'))) {
             //'default_operation' not defined? Throw crit.
             if(empty($h_meta['default_operation'])) {
-                return new crit(message: "Cannot get operation, 'default_operation' not defined.");
+                return errors\crit::create(message: "Cannot get operation, 'default_operation' not defined.");
             }
 
             $op = $h_meta['default_operation'];
@@ -242,7 +242,7 @@ trait implementations {
         if(empty($h_meta['h_operations'][$op])) {
             //'default operation' does not work, throw crit.
             if($op == $h_meta['default_operation']) {
-                return new crit(message: "Default operation '$op' is not supported.");
+                return errors\crit::create(message: "Default operation '$op' is not supported.");
             }
             $ah_messages[] = ['alert' => 'danger', 'level' => 'error', 'message' => "Operation '$op' is not supported."];
             $this->www_set_operation(op: $h_meta['default_operation']);
@@ -299,7 +299,7 @@ trait implementations {
         $activity = NULL;
 
                     if(FALSE === ($activity = $this->http_query_string_exists(query_string: 'activity'))) {            if(empty($h_meta['h_operations'][$op]['default_activity'])) {
-                return new crit(message: "Cannot get 'activity', 'default_activity' not defined or op '$op'.");
+                return errors\crit::create(message: "Cannot get 'activity', 'default_activity' not defined or op '$op'.");
             }
             $activity = $h_meta['h_operations'][$op]['default_activity'];
         }
@@ -308,7 +308,7 @@ trait implementations {
         if(!array_key_exists($activity, $h_meta['h_operations'][$op]['h_activities'])) {
             //'default op' / 'default activity' does not work, throw crit.
             if($op == $h_meta['default_operation'] and $activity == $h_meta['default_operation']) {
-                return new crit(message: "Default activity '$activity' is not supported for default operation '$op'.");
+                return errors\crit::create(message: "Default activity '$activity' is not supported for default operation '$op'.");
             }
             $this->www_set_operation(op: $h_meta['default_operation']);
             $this->www_set_activity(activity: $h_meta['default_activity']);

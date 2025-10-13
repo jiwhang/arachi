@@ -1,7 +1,7 @@
 <?php
 namespace arachi\system\handlers;
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 use arachi\system\handlers;
 
 /**
@@ -51,7 +51,7 @@ class handler
 
         //Validate that both handler function and error level are provided
         if(empty($h_params['f_handler']) or empty($h_params['level'])) {
-            return new crit(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
+            return errors\crit::create(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
         }
 
         //Register the handler function for the specified error level

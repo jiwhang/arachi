@@ -2,7 +2,6 @@
 namespace arachi\capabilities\http;
 
 use arachi\system\errors;
-use arachi\system\errors\crit;
 
 /**
  * http capabilities trait for Arachi framework
@@ -247,7 +246,7 @@ trait implementations {
 
         //Get response code
         if(empty($http_response_code = $this->http_get_response_code())) {
-            return new crit(message: 'Cannot dispatch http header: response code is not set.');
+            return errors\crit::create(message: 'Cannot dispatch http header: response code is not set.');
         }
         http_response_code($http_response_code);
 
@@ -496,7 +495,7 @@ trait implementations {
             'string' => (is_string($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a string.", 'query_string' => $query_string]],
             'number' => (is_numeric($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be a number.", 'query_string' => $query_string]],
             'array' => (is_array($h_http_query_strings[$method][$query_string])) ? TRUE : [['alert' => 'danger', 'level' => 'error', 'message' => "Query string '{$query_string}' must be an array.", 'query_string' => $query_string]],
-            default => new crit(message: "Cannot validate type of the query string '{$query_string}', type '{$type}' is unknown."),
+            default => errors\crit::create(message: "Cannot validate type of the query string '{$query_string}', type '{$type}' is unknown."),
         };
 
     }

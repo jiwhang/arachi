@@ -14,13 +14,8 @@ namespace arachi;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 use arachi\system\errors;
-use arachi\system\errors\debug;
-use arachi\system\errors\error;
-use arachi\system\errors\info;
-use arachi\system\errors\notice;
-use arachi\system\errors\warn;
 
-class system {
+class system implements system\contracts {
 
     static protected bool $b_keep_errors= TRUE;
     static protected bool $b_keep_summaries = TRUE;
@@ -81,10 +76,10 @@ class system {
      * @param mixed $m_arg
      * @return bool|error
      */
-    public static function is_error(mixed $m_arg) : bool|error {
+    public static function is_error(mixed $m_arg) : bool|errors\error {
 
         //Is this arachi error object?
-        if($m_arg instanceof error) {
+        if($m_arg instanceof errors\error) {
             return $m_arg;
         }
 
@@ -95,10 +90,10 @@ class system {
      * @param mixed $m_arg
      * @return bool|warn
      */
-    public static function is_warning(mixed $m_arg) : bool|warn {
+    public static function is_warning(mixed $m_arg) : bool|errors\warn {
 
         //Is this arachi error object?
-        if($m_arg instanceof warn) {
+        if($m_arg instanceof errors\warn) {
             return $m_arg;
         }
 
@@ -109,10 +104,10 @@ class system {
      * @param mixed $m_arg
      * @return bool|notice
      */
-    public static function is_notice(mixed $m_arg) : bool|notice  {
+    public static function is_notice(mixed $m_arg) : bool|errors\notice  {
 
         //Is this arachi error object?
-        if($m_arg instanceof notice) {
+        if($m_arg instanceof errors\notice) {
             return $m_arg;
         }
 
@@ -123,10 +118,20 @@ class system {
      * @param mixed $m_arg
      * @return bool|info
      */
-    public static function is_info(mixed $m_arg) : bool|info  {
+    public static function is_info(mixed $m_arg) : bool|errors\info  {
 
         //Is this arachi error object?
-        if($m_arg instanceof info) {
+        if($m_arg instanceof errors\info) {
+            return $m_arg;
+        }
+
+        return FALSE;
+    }
+
+    public static function is_debug(mixed $m_arg) : bool|errors\debug {
+
+        //Is this arachi error object?
+        if($m_arg instanceof debug) {
             return $m_arg;
         }
 
@@ -135,12 +140,12 @@ class system {
 
     /**
      * @param mixed $m_arg
-     * @return bool|debug
+     * @return bool|system\errors\crit
      */
-    public static function is_debug(mixed $m_arg) : bool|debug {
+    public static function is_crit(mixed $m_arg) : bool|errors\crit {
 
         //Is this arachi error object?
-        if($m_arg instanceof debug) {
+        if($m_arg instanceof system\errors\crit) {
             return $m_arg;
         }
 

@@ -15,7 +15,6 @@ namespace arachi\core\input;
  */
 
 use arachi\system\errors;
-use arachi\system\errors\crit;
 use arachi\system\processes\process;
 
 trait implementations {
@@ -54,7 +53,7 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
             //Attempt to get the provider from the process manager
-            return new crit(message: "Cannot find provider '$provider.");
+            return errors\crit::create(message: "Cannot find provider '$provider.");
         }
         //Determine action based on the number of arguments provided
         $argc = func_num_args();
@@ -75,7 +74,7 @@ trait implementations {
         }
 
         //Return a critical error if parameters are invalid
-        return new crit(message: 'Failed to parse params.');
+        return errors\crit::create(message: 'Failed to parse params.');
     }
 
     /**
@@ -118,7 +117,7 @@ trait implementations {
         }
 
         //Return a critical error if parameters are invalid
-        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return errors\crit::create(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -147,7 +146,7 @@ trait implementations {
 
         //Ensure the existing input is an array before merging
         if(!is_array($h_input)) {
-            return new crit(message: 'Only array input values can be merged');
+            return errors\crit::create(message: 'Only array input values can be merged');
         }
 
         //Perform a recursive merge and set the updated input

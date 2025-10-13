@@ -13,7 +13,7 @@ namespace arachi\capabilities\www\form;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 
 trait implementations {
 
@@ -72,7 +72,7 @@ trait implementations {
                     !array_key_exists($field_associated, $h_fields_meta) or
                     !array_key_exists('value', $h_fields_meta[$field_associated])
                 ) {
-                    return new crit(message: "Cannot construct form, cannot map '$element' to field, field  '$field_associated' does not exist.");
+                    return errors\crit::create(message: "Cannot construct form, cannot map '$element' to field, field  '$field_associated' does not exist.");
                 }
                 $h_form['h_elements'][$element]['value'] = $h_fields_meta[$field_associated]['value'];
             } 

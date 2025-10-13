@@ -1,8 +1,6 @@
 <?php
 namespace arachi\system\errors;
 
-use arachi\system\errors;
-
 /**
  * PHP Error Handler Class
  * 
@@ -19,7 +17,7 @@ use arachi\system\errors;
  * @see arachi\system\errors
  */
 class php
-    extends errors {
+    extends \arachi\system\errors {
 
     /**
      * @var array<int, string> Map of PHP error type codes to their string representations
@@ -64,6 +62,20 @@ class php
         parent::__construct(message: "$code:\n$message", level: 'PHP', code: $code);
 
         $this->_system_handle_error();
+    }
+
+    /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors A new php object.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): \arachi\system\errors {
+        return parent::_create_error('php', $message, $code);
     }
 
     /**

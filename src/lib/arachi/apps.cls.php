@@ -3,8 +3,6 @@ namespace arachi;
 
 use arachi;
 use arachi\system\errors;
-use arachi\system\errors\crit;
-use arachi\system\errors\error;
 use arachi\tasks\www;
 use const local\config\path\DIR;
 
@@ -143,7 +141,7 @@ abstract class apps
 
         //Execute the task through its execution lifecycle
         if($o_task->execute() !== TRUE) {
-            return new error(message: 'A task failed to execute.');
+            return errors\error::create(message: 'A task failed to execute.');
         }
 
         return TRUE;
@@ -197,7 +195,7 @@ abstract class apps
 
         //Attempt to load the configuration file
         if(!($h_configs = include_once($config_file))) {
-            return new crit(message: "Cannot include config file: '$config_file'");
+            return errors\crit::create(message: "Cannot include config file: '$config_file'");
         }
 
         return $h_configs;
@@ -242,12 +240,12 @@ abstract class apps
 
         //Verify that at least one environment is defined
         if(empty($h_configs['h_environments'])) {
-            return new crit(message: 'No environments are defined.');
+            return errors\crit::create(message: 'No environments are defined.');
         }
 
         //Check that environment routing rules exist
         if(empty($h_configs['h_environments']['h_routes'])) {
-            return new crit(message: 'No environment routes are available');
+            return errors\crit::create(message: 'No environment routes are available');
         }
 
         //Instantiate the router component
@@ -255,10 +253,10 @@ abstract class apps
         //Legacy approach: $this->get_resource_object(['type' => 'helpers/routers']);
 
         //Use the router to determine the environment based on routing rules
-        if(system::is_error(
+        if(errors::is_error(
             $environment = $o_router->route(h_routes: $h_configs['h_environments']['h_routes']))
         ) {
-            return new crit(message: 'Cannot map a route to an environment');
+            return errors\crit::create(message: 'Cannot map a route to an environment');
         }
 
         return $environment;
@@ -346,15 +344,15 @@ abstract class apps
 
         //Verify that task routing rules exist in the configuration
         if(empty($h_configs['h_routes'])) {
-            return new error(message: 'No task routes are defined.');
+            return errors\error::create(message: 'No task routes are defined.');
         }
 
         //Obtain a router object from the resource system
         $o_router = $this->get_resource_object(type: 'helpers/routers');
 
         //Use the router to match the current request against task routes
-        if(system::is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
-            return new error(message: 'Cannot map a route to a task.');
+        if(errors::is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {
+            return errors\error::create(message: 'Cannot map a route to a task.');
         }
 
         //Return the instantiated task object that will handle the request
@@ -375,7 +373,7 @@ abstract class apps
      * 2. Base application configuration (the root level of h_app_config)
      *
      * MERGING BEHAVIOR:
-     * ================
+     * = תח=
      * - Array values are merged recursively using array_replace_recursive()
      * - This allows environment configuration to selectively override specific
      *   nested properties while inheriting others from the base configuration

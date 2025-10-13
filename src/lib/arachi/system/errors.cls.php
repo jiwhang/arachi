@@ -33,10 +33,11 @@ use arachi\system;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  *
- * @extends system
+ * @extends \arachi\system
  */
 abstract class errors
-    extends system {
+    extends system
+    implements errors\contracts {
 
     /**
      * @var string|null Error message describing the error
@@ -91,6 +92,28 @@ abstract class errors
                 'ah_stack' => $this->_system_get_stack(),
             ];
         }
+    }
+
+    /**
+     * Factory method for creating error objects.
+     *
+     * @param string $level The error level (e.g., 'crit', 'error', 'warn').
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors An error object of the specified level.
+     */
+    protected static function _create_error(
+        string $level,
+        string $message,
+        ?string $code = null
+    ): errors {
+        $class_name = self::class . '\\' . strtolower($level);
+
+        if (class_exists($class_name) && is_subclass_of($class_name, self::class)) {
+            return new $class_name($message, $code);
+        }
+
+        return new errors\crit("Error level '$level' not found.");
     }
 
     /**

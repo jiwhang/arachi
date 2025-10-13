@@ -13,7 +13,7 @@ namespace arachi\capabilities\www\templating;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use arachi\system\errors;
 use arachi\system\summaries\summary;
 
 trait implementations {
@@ -29,11 +29,11 @@ trait implementations {
     public function www_validate_tpl() {
         $h_tpl = $this->get_input(input: 'h_tpl');
         if(empty($h_tpl['TPL_theme'])) {
-            return new crit(message: "'TPL_theme' is not defined in 'input'.");
+            return errors\crit::create(message: "'TPL_theme' is not defined in 'input'.");
         }
 
         if(empty($h_tpl['TPL_base_path'])) {
-            return new crit(message: "'TPL_base_path' is not defined in 'input'.");
+            return errors\crit::create(message: "'TPL_base_path' is not defined in 'input'.");
         }
 
         return TRUE;

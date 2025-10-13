@@ -16,6 +16,7 @@ namespace arachi\system;
 use arachi\system;
 
 abstract class summaries
-    extends system {
+    extends system
+    implements summaries\contracts {
 
 }

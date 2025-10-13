@@ -22,7 +22,7 @@ class notice
      * Create notice instance
      *
      * Creates a new notice instance with the specified message and optional code.
-     * Sets the error level to INFO and automatically handles the notice.
+     * Sets the error level to NOTICE and automatically handles the notice.
      *
      * @param string $message Notice message
      * @param string|null $code Optional notice code
@@ -32,8 +32,22 @@ class notice
         ?string $code = NULL,
     ) {
 
-        parent::__construct(message: $message, level: 'INFO', code: $code);
+        parent::__construct(message: $message, level: 'NOTICE', code: $code);
         $this->_system_handle_error();
+    }
+
+    /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors A new notice object.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): errors {
+        return parent::_create_error('notice', $message, $code);
     }
 
     /**

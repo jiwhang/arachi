@@ -40,6 +40,20 @@ class crit
     }
 
     /**
+     * Wrapper for the generic error factory.
+     *
+     * @param string $message The error message.
+     * @param string|null $code Optional error code.
+     * @return errors|null A new crit object, or null if creation fails.
+     */
+    public static function create(
+        string $message,
+        ?string $code = null
+    ): errors {
+        return parent::_create_error('crit', $message, $code);
+    }
+
+    /**
      * Handle critical error
      *
      * Handles the critical error using the parent class's error handling mechanism.

@@ -3,7 +3,6 @@ namespace arachi\capabilities\executable;
 
 use arachi\system;
 use arachi\system\errors;
-use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
 
 /**
@@ -139,7 +138,7 @@ trait implementations {
             $this->set_meta(meta: 'execution_status', value: 'FAILED');
             summary::write(o_obj: $this, message: 'Execution Status: FAILED');
 
-            return new crit(message: 'Failed to execute: ' . get_class($this));
+            return errors\crit::create(message: 'Failed to execute: ' . get_class($this));
         }
 
         $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
@@ -394,7 +393,7 @@ trait implementations {
         $hh_phases = $this->get_property(property: 'h_phases');
         //$this->get_property();
         if(empty($hh_phases)) {
-            return new crit(message: 'Phases not defined.');
+            return errors\crit::create(message: 'Phases not defined.');
         }
 
         $b_phase_found = FALSE;
@@ -417,7 +416,7 @@ trait implementations {
 
             //if this phase is not callable, fire CRIT.
             if(!method_exists($this, $h_phase['callback']) or !is_callable([$this, $h_phase['callback']])) {
-                return new crit(message: "Failed to run the phase: $current_phase. The callback: {$h_phase['callback']} is not callable.");
+                return errors\crit::create(message: "Failed to run the phase: $current_phase. The callback: {$h_phase['callback']} is not callable.");
             }
 
             summary::write(o_obj: $this, message: "Phase started: '$current_phase'");

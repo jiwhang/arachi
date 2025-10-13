@@ -106,7 +106,7 @@ function autoload(
     //Attempt to include the file, return error if inclusion fails
     if(FALSE === include_once($file)) {
         $sh_autoloads[] = ['result' => FALSE, 'file' => $file];
-        return new crit(message: "Cannot autoload '$file'.");
+        return crit::create(message: "Cannot autoload '$file'.");
     }
     
     //Record successful autoload

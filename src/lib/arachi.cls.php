@@ -9,7 +9,6 @@ use arachi\core\output;
 use arachi\core\properties;
 use arachi\core\reflection;
 use arachi\core\resources;
-use arachi\system\errors\crit;
 
 /**
  * Base abstract class for Arachi framework
@@ -154,7 +153,7 @@ abstract class arachi
             return $this->get_property(property: $name);
         }
 
-        return new crit(message: "Property: $name doesn't exist.");
+        return errors\crit::create(message: "Property: $name doesn't exist.");
     }
 
     /**
@@ -180,7 +179,7 @@ abstract class arachi
             return $this->set_property(property:  $name, value:  $value);
         }
 
-        return new crit(message: "Property: $name doesn't exist.");
+        return errors\crit::create(message: "Property: $name doesn't exist.");
     }
 
     /**

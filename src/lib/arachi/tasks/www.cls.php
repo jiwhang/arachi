@@ -15,7 +15,6 @@ namespace arachi\tasks;
  */
 
 use arachi\system\errors;
-use arachi\system\errors\crit;
 use arachi\system\summaries\summary;
 use arachi\tasks;
 
@@ -48,7 +47,7 @@ abstract class www
         
         //Set HTTP response code.
         if(empty($http_response_code = $this->get_output(output: 'http_response_code'))) {
-            return new crit(message: 'HTTP response code is not set.');
+            return errors\crit::create(message: 'HTTP response code is not set.');
         }
         $this->_http_set_response_code(code: $http_response_code);
 
