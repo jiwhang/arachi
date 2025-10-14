@@ -46,7 +46,7 @@ class info
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): errors\info {
         return parent::_create_error('info', $message, $code);
     }
 

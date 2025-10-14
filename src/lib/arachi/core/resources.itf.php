@@ -75,6 +75,6 @@ interface contracts {
     public function set_resource(
         mixed $value = NULL,
         ?string $resource = NULL,
-        array $h_resources = [],
+        array $resources = [],
     ): bool|errors;
 }

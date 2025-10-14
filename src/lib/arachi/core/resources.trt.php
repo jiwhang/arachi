@@ -266,7 +266,7 @@ trait implementations {
     public function set_resource(
         mixed $value = NULL,
         ?string $resource = NULL,
-        array $h_resources = [],
+        array $resources = [],
     ): bool|errors {
 
         //Determine how to set the resource based on the number of arguments
@@ -281,8 +281,8 @@ trait implementations {
         }
 
         //Handle setting multiple resources from an array
-        if($argc == 3 and $h_resources) {
-            return $this->set_property(property: 'h_arachi_resources', h_values: $h_resources);
+        if($argc == 3 and $resources) {
+            return $this->set_property(property: 'h_arachi_resources', h_values: $resources);
         }
 
         //Handle replacing all resources with a new value

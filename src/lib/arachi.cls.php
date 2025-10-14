@@ -1,14 +1,7 @@
 <?php
 
 use arachi\system\errors;
-use arachi\core\helper;
-use arachi\core\input;
-use arachi\core\meta;
-use arachi\core\output;
-//use arachi\core\params;
-use arachi\core\properties;
-use arachi\core\reflection;
-use arachi\core\resources;
+use arachi\core;
 
 /**
  * Base abstract class for Arachi framework
@@ -47,23 +40,23 @@ use arachi\core\resources;
  */
 abstract class arachi
     implements
-        //params\contracts,
-        reflection\contracts,
-        helper\contracts,
-        properties\contracts,
-        meta\contracts,
-        input\contracts,
-        output\contracts,
-        resources\contracts {
+        //core\params\contracts,
+        core\reflection\contracts,
+        core\helper\contracts,
+        core\properties\contracts,
+        core\meta\contracts,
+        core\input\contracts,
+        core\output\contracts,
+        core\resources\contracts {
 
-    //use params\implementations;
-    use reflection\implementations;
-    use helper\implementations;
-    use properties\implementations;
-    use meta\implementations;
-    use input\implementations;
-    use output\implementations;
-    use resources\implementations;
+    //use core\params\implementations;
+    use core\reflection\implementations;
+    use core\helper\implementations;
+    use core\properties\implementations;
+    use core\meta\implementations;
+    use core\input\implementations;
+    use core\output\implementations;
+    use core\resources\implementations;
 
     /**
      * Initialize the base class

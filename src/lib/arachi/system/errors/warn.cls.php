@@ -16,7 +16,7 @@ namespace arachi\system\errors;
  * @see arachi\system\errors
  */
 
-use arachi\system\errors as arachi_errors;
+use arachi\system\errors;
 
 class warn
     extends errors {
@@ -36,7 +36,6 @@ class warn
         ?string $code = NULL,
     ) {
 
-
         parent::__construct(message: $message, level: 'WARN', code: $code);
         $this->_system_handle_error();
     }
@@ -51,7 +50,8 @@ class warn
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): errors\warn {
+
         return parent::_create_error('warn', $message, $code);
     }
 

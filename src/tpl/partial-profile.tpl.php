@@ -7,34 +7,58 @@ $ah_summaries = $o_system->get_summary();
 $ah_errors = $o_system->get_error();
 $ah_exceptions = $o_system->get_exception();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arachi Debug Profile</title>
+
+<!-- Profile Activator Icon -->
+<div id="arachi-profile-activator" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background-color: #333; color: #fff; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 1px solid #444;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28px" height="28px">
+        <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61-.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+    </svg>
+</div>
+
+<!-- Profile Overlay -->
+<div id="arachi-profile-overlay">
+    <span id="arachi-profile-closer" style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #fff;">&times;</span>
+
     <style>
-        body { 
-            font-size: 16px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+        #arachi-profile-overlay {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: #1e1e1e;
             color: #d4d4d4;
-            background-color: #1e1e1e;
-            margin: 0;
-            padding: 1rem;
+            z-index: 10000;
+            overflow: auto;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 1px solid #3c3c3c;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+            transform: translateY(105%);
+            opacity: 0;
+            visibility: hidden;
         }
-        h1, h3 {
+        #arachi-profile-overlay.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Styles for the overlay content */
+        #arachi-profile-overlay h1, 
+        #arachi-profile-overlay h3 {
             color: #d4d4d4;
             border-bottom: 1px solid #333;
             padding-bottom: 0.5rem;
         }
-        details { 
+        #arachi-profile-overlay details { 
             border: 1px solid #3c3c3c;
             border-radius: 4px;
             margin-bottom: 1rem;
             background-color: #252526;
         }
-        summary { 
+        #arachi-profile-overlay summary { 
             font-weight: bold;
             padding: 1rem;
             cursor: pointer;
@@ -43,24 +67,25 @@ $ah_exceptions = $o_system->get_exception();
             align-items: center;
             gap: 0.75rem;
         }
-        summary svg {
+        #arachi-profile-overlay summary svg {
             width: 20px;
             height: 20px;
             fill: #d4d4d4;
         }
-        details[open] > summary {
+        #arachi-profile-overlay details[open] > summary {
             border-bottom: 1px solid #3c3c3c;
         }
-        .content {
+        #arachi-profile-overlay .content {
             padding: 1rem;
         }
-        ul {
+        #arachi-profile-overlay ul {
             padding-left: 20px;
+            list-style: none;
         }
-        li {
+        #arachi-profile-overlay li {
             margin-bottom: 8px;
         }
-        .stack-trace {
+        #arachi-profile-overlay .stack-trace {
             font-family: monospace;
             background-color: #333;
             padding: 1rem;
@@ -70,23 +95,23 @@ $ah_exceptions = $o_system->get_exception();
             font-size: 0.9em;
             border: 1px solid #444;
         }
-        .level-CRIT { color: #f97583; font-weight: bold; }
-        .level-ERROR { color: #f97583; }
-        .level-WARN { color: #dbab09; }
-        .level-NOTICE, .level-INFO { color: #a6d5ff; }
-        .level-DEBUG { color: #999; }
-        .code-block {
+        #arachi-profile-overlay .level-CRIT { color: #f97583; font-weight: bold; }
+        #arachi-profile-overlay .level-ERROR { color: #f97583; }
+        #arachi-profile-overlay .level-WARN { color: #dbab09; }
+        #arachi-profile-overlay .level-NOTICE, .level-INFO { color: #a6d5ff; }
+        #arachi-profile-overlay .level-DEBUG { color: #999; }
+        #arachi-profile-overlay .code-block {
             display: inline-block;
             background-color: #333;
             padding: 2px 5px;
             border-radius: 3px;
             font-family: monospace;
         }
-        .empty-message {
+        #arachi-profile-overlay .empty-message {
             color: #888;
             font-style: italic;
         }
-        .page-footer {
+        #arachi-profile-overlay .page-footer {
             text-align: center;
             margin-top: 2rem;
             padding-top: 1rem;
@@ -94,40 +119,38 @@ $ah_exceptions = $o_system->get_exception();
             font-size: 0.9em;
             border-top: 1px solid #3c3c3c;
         }
-        .profile-container {
+        #arachi-profile-overlay .profile-container {
             display: grid;
             grid-template-columns: 1fr 2fr;
             gap: 1rem;
             align-items: start;
         }
         @media (max-width: 1024px) {
-            .profile-container {
+            #arachi-profile-overlay .profile-container {
                 grid-template-columns: 1fr;
             }
         }
-        table.grid {
+        #arachi-profile-overlay table.grid {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
         }
-        table.grid th, table.grid td {
+        #arachi-profile-overlay table.grid th, #arachi-profile-overlay table.grid td {
             text-align: left;
             padding: 0.5rem;
             border-bottom: 1px solid #3c3c3c;
         }
-        table.grid th {
+        #arachi-profile-overlay table.grid th {
             background-color: #3a3a3a;
         }
-        table.grid tr:nth-child(even) {
+        #arachi-profile-overlay table.grid tr:nth-child(even) {
             background-color: #2a2a2a;
         }
-        .status-SUCCESS { color: #85d185; }
-        .status-FAILED { color: #f97583; }
-        .status-JUMPING { color: #dbab09; }
+        #arachi-profile-overlay .status-SUCCESS { color: #85d185; }
+        #arachi-profile-overlay .status-FAILED { color: #f97583; }
+        #arachi-profile-overlay .status-JUMPING { color: #dbab09; }
 
     </style>
-</head>
-<body>
 
     <h1>Arachi Debug Profile</h1>
 
@@ -196,7 +219,7 @@ $ah_exceptions = $o_system->get_exception();
             </details>
 
             <details>
-                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg> Environment</summary>
+                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg> Environment</summary>
                 <div class="content">
                     <h3>PHP Information</h3>
                     <ul>
@@ -378,11 +401,11 @@ $ah_exceptions = $o_system->get_exception();
             </details>
 
             <details>
-                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg> Messages (<?= count($GLOBALS['\arachi\a_messages'] ?? []) ?>)</summary>
+                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg> Messages (<?= count($GLOBALS['arachi']['messages'] ?? []) ?>)</summary>
                 <div class="content">
-                    <?php if(!empty($GLOBALS['\arachi\a_messages'])) : ?>
+                    <?php if(!empty($GLOBALS['arachi']['messages'])) : ?>
                         <ul>
-                            <?php foreach($GLOBALS['\arachi\a_messages'] as $message): ?>
+                            <?php foreach($GLOBALS['arachi']['messages'] as $message): ?>
                                 <li><?= htmlspecialchars($message) ?></li>
                             <?php endforeach; ?>
                         </ul>
@@ -419,5 +442,18 @@ $ah_exceptions = $o_system->get_exception();
         <p>Generated by Arachi Framework • <?= date('Y-m-d H:i:s') ?></p>
     </div>
 
-</body>
-</html>
+</div>
+
+<script>
+    const overlay = document.getElementById('arachi-profile-overlay');
+    const activator = document.getElementById('arachi-profile-activator');
+    const closer = document.getElementById('arachi-profile-closer');
+
+    activator.addEventListener('click', function() {
+        overlay.classList.add('active');
+    });
+
+    closer.addEventListener('click', function() {
+        overlay.classList.remove('active');
+    });
+</script>

@@ -16,7 +16,7 @@ namespace arachi\system\errors;
 use arachi\system\errors as arachi_errors;
 
 class error
-    extends errors {
+    extends arachi_errors {
 
     /**
      * Create error instance
@@ -47,7 +47,8 @@ class error
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): arachi_errors\error {
+
         return parent::_create_error('error', $message, $code);
     }
 

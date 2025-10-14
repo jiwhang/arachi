@@ -373,7 +373,6 @@ abstract class apps
      * 2. Base application configuration (the root level of h_app_config)
      *
      * MERGING BEHAVIOR:
-     * = תח=
      * - Array values are merged recursively using array_replace_recursive()
      * - This allows environment configuration to selectively override specific
      *   nested properties while inheriting others from the base configuration

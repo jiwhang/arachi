@@ -49,7 +49,7 @@ class crit
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): errors\crit {
         return parent::_create_error('crit', $message, $code);
     }
 

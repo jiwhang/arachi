@@ -1,0 +1,78 @@
+<?php http_response_code(404); ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212; /* Dark background */
+            color: #e0e0e0; /* Light text */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+        header {
+            width: 100%;
+            background-color: #1e1e1e; /* Darker header */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .container {
+            background-color: #1e1e1e; /* Dark container */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+        }
+        p {
+            font-size: 1.25rem;
+            color: #b0b0b0;
+        }
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Arachi Framework</h1>
+    </header>
+    <main>
+        <div class="container">
+            <h1>404</h1>
+            <p>Page Not Found</p>
+            <p>The page you are looking for could not be found.</p>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; <?php echo date("Y"); ?> Arachi Framework</p>
+    </footer>
+</body>
+</html>

@@ -199,6 +199,11 @@ abstract class errors
         return $this->system_error_message;
     }
 
+    public function get_code(): string {
+
+        return $this->system_error_code;
+    }
+
     /**
       *
       *

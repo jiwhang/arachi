@@ -5,15 +5,16 @@ use arachi\apps;
 use arachi\system;
 use arachi\system\errors;
 use arachi\system\summaries\summary;
+use arachi\capabilities;
 
 abstract class www
     extends apps
     implements
-        \arachi\capabilities\http\contracts,
-        \arachi\capabilities\www\templating\contracts {
+        capabilities\http\contracts,
+        capabilities\www\templating\contracts {
 
-    use \arachi\capabilities\http\implementations;
-    use \arachi\capabilities\www\templating\implementations;
+    use capabilities\http\implementations;
+    use capabilities\www\templating\implementations;
 
     /**
      * Initialize the application

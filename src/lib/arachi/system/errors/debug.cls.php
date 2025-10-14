@@ -47,7 +47,7 @@ class debug
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): errors\debug {
         return parent::_create_error('debug', $message, $code);
     }
 

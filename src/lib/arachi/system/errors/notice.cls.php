@@ -46,7 +46,7 @@ class notice
     public static function create(
         string $message,
         ?string $code = null
-    ): errors {
+    ): errors\notice {
         return parent::_create_error('notice', $message, $code);
     }
 
