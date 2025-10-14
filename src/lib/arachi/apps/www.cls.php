@@ -105,7 +105,7 @@ abstract class www
         //Get task object.
         $o_task = $this->_get_task(h_configs: $h_params['h_configs']);
         if(system::is_error($o_task)) {
-            return errors\crit::create(message: 'Cannot get a task object.');
+            return errors\crit::create(message: 'Failed to retrieve application task during the prepare phase. The _get_task method returned an error.');
         }
         summary::write(o_obj: $this, message: 'Task: ' . get_class($o_task));
 
@@ -135,7 +135,7 @@ abstract class www
 
         //Execute the task.
         if(system::is_error($this->_execute_task(o_task: $o_task))) {
-            return errors\crit::create(message: 'Failed to execute a task.');
+            return errors\crit::create(message: 'The application task ' . get_class($o_task) . ' failed to execute during the \'implement\' phase.');
         }
 
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
@@ -161,7 +161,7 @@ abstract class www
 
         //Set http response code
         if(empty($http_response_code = $o_task->http_get_response_code())) {
-            return errors\crit::create(message: 'http response code is not set by a task.');
+            return errors\crit::create(message: 'The task ' . get_class($o_task) . ' did not set an HTTP response code before the \'complete\' phase.');
         }
         $this->_http_set_response_code(code: $http_response_code);
 
