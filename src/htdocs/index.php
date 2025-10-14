@@ -1,18 +1,17 @@
 <?php
 /**
- * Example of Arachi Framework WWW Entry Point
- * ==========================================
+ * Arachi Framework WWW Entry Point
+ * ================================
  *
- * This file serves as the main entry point for the Arachi framework application.
- * It handles the initial bootstrap process, error handling setup, configuration loading,
- * and request dispatching to the appropriate application handler.
+ * This file serves as the main entry point for all web requests. Its primary
+ * responsibility is to perform the absolute minimal setup required to load the
+ * core initialization library (`inits/www.lib.php`).
  *
- * The execution flow follows this sequence:
- * 1. Setup starting environment and error handlers
- * 2. Load local configuration
- * 3. Register critical error handlers
- * 4. Dispatch the request to the appropriate application
- * 5. Handle any unrecoverable errors
+ * The bootstrap sequence is as follows:
+ * 1. Define critical path constants (`ARACHI_DIR`).
+ * 2. Load the WWW initialization library.
+ * 3. If the library fails to load, trigger a minimal, self-contained 503 error.
+ * 4. Execute the bootstrap functions from the library.
  *
  * @package Arachi
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
@@ -22,44 +21,62 @@ declare(strict_types = 1);
 
 use arachi\inits;
 
-//Setup path
+/**
+ * Define essential directory path constants.
+ * ARACHI_STARTING_DIR is the project root.
+ * ARACHI_DIR points to the core framework source directory, which is critical
+ * for locating all other framework files.
+ */
 if(!defined('ARACHI_STARTING_DIR')) {
     define('ARACHI_STARTING_DIR', dirname(__DIR__, 5));
 }
-
 if(!defined('ARACHI_DIR')) {
     define('ARACHI_DIR', ARACHI_STARTING_DIR . '/vendor/arachi/arachi');
 }
 
-//Load init lib for www.
+/**
+ * Load the WWW initialization library.
+ * This file contains the main bootstrap functions. Its successful inclusion is
+ * so critical that we have a dedicated error handler here just in case it fails,
+ * to prevent a "white screen of death" (WSOD).
+ */
 $www_init_lib =  ARACHI_DIR . '/src/lib/inits/www.lib.php';
 if(FALSE === include_once($www_init_lib)) {
+    // If the init library is missing, we can't use the standard error system.
+    // Define a minimal, inline 503 handler as a last resort.
     $GLOBALS['arachi']['messages'][] = __FILE__ . '(' . __LINE__ . ')' . " The www init lib not found: '$www_init_lib'";
     $GLOBALS['arachi']['handlers']['http']['503'] = function() {
-        // Clear all previously set headers
         header_remove();
-        // Set HTTP 503 status code with the server's protocol
         header("{$_SERVER['SERVER_PROTOCOL']} 503 Service Temporarily Unavailable", TRUE, 503);
-        // Suggest retry after 1 hour (3600 seconds)
         header('Retry-After: 3600');
-        // Display the error page template
         include_once(ARACHI_DIR . '/src/tpl/page-503.tpl.php');
     };
     goto ERROR;
 }
 
-//Setup default HTTP handlers
+/**
+ * Execute the core bootstrap sequence from the library.
+ * These functions handle setting up error handlers, loading configuration,
+ * and dispatching the request to the application.
+ */
+// 1. Ensure fallback error handlers are in place.
 inits\www\setup_handlers();
 
-//Load configs
+// 2. Load the primary application configuration.
 inits\www\load_config();
 
-//Process request
+// 3. Process the incoming request.
 inits\www\process_request();
 
+// Normal execution should be terminated by the dispatcher.
+// Reaching this point is unexpected, but we exit cleanly.
 exit(0);
 
-//Error handling
+/**
+ * Last-Resort Error Handling.
+ * This `goto` label is only used if the critical `www.lib.php` file fails to
+ * load. It triggers the minimal, inline 503 handler defined above.
+ */
 ERROR:
     $GLOBALS['arachi']['handlers']['http']['503']();
     exit(1);

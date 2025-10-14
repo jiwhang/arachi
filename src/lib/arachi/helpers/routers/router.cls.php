@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 namespace arachi\helpers\routers;
 
 /**
@@ -131,6 +132,6 @@ use arachi\tasks;
         }
 
         //No matching route found
-        return errors\error::create(message: "Failed to route, could not map '$path' to a target.", code: '401');
+        return errors\error::create(message: "Failed to route, could not map '$path' to a target.", code: '404');
     }
 }

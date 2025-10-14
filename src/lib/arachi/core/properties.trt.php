@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 namespace arachi\core\properties;
 
 use arachi\system\errors;
