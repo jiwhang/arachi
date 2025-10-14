@@ -2,99 +2,94 @@
 namespace arachi\core\reflection;
 
 /**
- * Reflection interface for Arachi framework
+ * Reflection Interface for Arachi Framework
  *
- * Defines the contract for reflection capabilities in the Arachi framework.
- * Implementing classes must provide methods for introspecting and managing class information.
+ * This file defines the `contracts` interface for reflection capabilities within
+ * the Arachi framework. It specifies the methods that any class implementing
+ * reflection functionality must provide, ensuring a consistent API for introspecting
+ * and managing class and object information at runtime.
  *
  * @package Arachi
  * @subpackage Core.Reflection
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+
+/**
+ * Reflection Contracts Interface
+ *
+ * This interface defines the contract for classes that provide reflection-based
+ * functionalities. Implementations must provide methods for retrieving class names,
+ * filesystem paths, checking capabilities, and dynamically calling methods.
+ */
 interface contracts {
 
     /**
-     * Get the fully qualified class name
-     * 
-     * Returns the fully qualified class name (FQCN) of the current object,
-     * including the namespace, prefixed with a backslash.
+     * Retrieves the fully qualified class name (FQCN) of the current object.
      *
-     * @return string The fully qualified class name with leading backslash
+     * @return string The fully qualified class name with a leading backslash.
      */
     public function get_cls(): string;
 
     /**
-     * Get the short class name
-     * 
-     * Returns the short name of the class (without namespace).
-     * This is the last part of the fully qualified class name.
+     * Retrieves the short class name of the current object.
      *
-     * @return string The short class name
+     * @return string The short class name (without namespace).
      */
     public function get_name(): string;
 
     /**
-     * Get the filesystem path representation of the class
-     * 
-     * Converts the fully qualified class name to a filesystem path
-     * by replacing namespace separators (\) with directory separators (/).
-     * Useful for locating class files in a PSR-4 compliant directory structure.
+     * Converts the fully qualified class name to a filesystem path representation.
      *
-     * @return string The filesystem path representation of the class
+     * @return string The filesystem path representation of the class.
      */
     public function get_path(): string;
 
     /**
-     * Check if the object has a specific capability
-     * 
-     * Determines if this object has a specific capability by checking if it uses
-     * the corresponding capability trait. This method checks both the current class
-     * and all parent classes for the specified capability.
-     * 
-     * Capabilities in the Arachi framework are implemented as traits in the
-     * arachi\capabilities namespace.
+     * Checks if the object has a specific capability.
      *
-     * @param string $capability The name of the capability to check for
-     * @return bool TRUE if the object has the capability, FALSE otherwise
+     * This method determines if the current object (or any of its parent classes)
+     * uses a specified capability trait. Capabilities in the Arachi framework are
+     * typically implemented as traits within the `arachi\capabilities` namespace.
+     *
+     * @param string $capability The name of the capability to check for.
+     * @return bool TRUE if the object has the capability, FALSE otherwise.
      */
     public function capable_of(
         string $capability,
     ): bool;
 
     /**
-      *
-      *
-      *
-      */
+     * This commented-out method (`is_instantiable`) would typically define a contract
+     * for checking if a given class can be instantiated. It would use PHP's Reflection API
+     * to determine if the class is abstract, an interface, or has a private constructor.
+     */
     /*
     public function is_instantiable(
         array $h_params = [],
         array $h_args = [
             'cls' => [
                 'required' => TRUE,
-            ]
+            ],
         ]
-    );
+    )
     */
 
     /**
-     * Call a callback method dynamically
-     * 
-     * Invokes a method on this object or a specified resource object.
-     * Provides flexible handling of return values and error conditions.
-     * 
-     * This method is a core part of the reflection system, enabling dynamic method
-     * invocation with parameter passing and return value formatting.
+     * Dynamically invokes a callback method on this object or a specified resource object.
      *
-     * @param string $callback The name of the method to call
-     * @param string|null $resource The resource type to get the object from, or null to use this object
-     * @param array<string, mixed> $h_params Associative array of parameters to pass to the callback
-     * @param string|null $return_as Format for the return value: null (as is), 'array' (wrapped in array), or custom key name
-     * @param mixed $m_return Default return value if the callback doesn't exist and b_passive is true
-     * @param bool $b_passive If true, return m_return instead of an error when the callback doesn't exist
-     * @param bool $b_summary If true, create a summary object with information about the callback
-     * @return mixed The return value from the callback, formatted according to return_as, or an error
+     * This method provides a flexible way to call methods at runtime, supporting
+     * parameter passing, custom return value formatting, and error handling.
+     * It's a core component for dynamic behavior and extensibility within the framework.
+     *
+     * @param string $callback The name of the method to call.
+     * @param string|null $resource The resource type to get the object from. If NULL, the callback is called on the current object.
+     * @param array<string, mixed> $h_params An associative array of parameters to pass to the callback.
+     * @param string|null $return_as Specifies how the return value should be formatted: NULL (as is), 'array' (wrapped in an array), or a custom key name.
+     * @param mixed $m_return The default return value if the callback doesn't exist and `$b_passive` is TRUE.
+     * @param bool $b_passive If TRUE, the method will return `$m_return` instead of throwing an error if the callback does not exist.
+     * @param bool $b_summary If TRUE, a summary log entry will be created with information about the callback invocation.
+     * @return mixed The return value from the callback, formatted according to `$return_as`, or an error object if the callback fails or is not found (and not in passive mode).
      */
     public function call_callback(
         string $callback,

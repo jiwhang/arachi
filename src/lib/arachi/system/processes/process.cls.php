@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace arachi\system\processes;
 
 /**
- * Process management class for Arachi framework
+ * Process Management Class for Arachi Framework
  *
- * Provides process management functionality for the Arachi framework.
- * Manages process instances and their types.
- * Used for handling different types of processes in the system.
+ * This file defines the `process` class, which is responsible for managing
+ * process instances within the Arachi framework. It provides a mechanism
+ * to register and track different types of processes, allowing for centralized
+ * management and retrieval of active process objects.
  *
  * @package Arachi
  * @subpackage System.Processes
@@ -17,18 +18,26 @@ namespace arachi\system\processes;
 
 use arachi\system\processes;
 
+/**
+ * Process Class
+ *
+ * This class extends the base `processes` class and provides the concrete
+ * implementation for managing individual process instances. It allows for
+ * the registration of a process object under a specific type, making it
+ * accessible throughout the system.
+ */
 class process
     extends processes {
 
     /**
-     * Initialize a new process
+     * Initializes a new process instance and optionally registers it.
      *
-     * Creates a new process instance and optionally registers it in the process registry.
-     * If both a type and process object are provided, the process is stored in the
-     * static process registry under the specified type.
+     * The constructor allows for the immediate registration of a process object
+     * into the static process registry. If both a type and a process object are
+     * provided, the object is stored for later retrieval by its type identifier.
      *
-     * @param string|null $type Process type identifier
-     * @param object|null $o_process Process object to register
+     * @param string|null $type The type identifier for the process (e.g., 'http_request', 'background_job').
+     * @param object|null $o_process The actual process object to register.
      * @return void
      */
     function __construct(
@@ -36,8 +45,9 @@ class process
         ?object $o_process = NULL,
     ) {
 
+        // If both a process object and a type are provided, register the process.
         if($o_process and $type) {
-            self::$ho_processes[$type] = $o_process;
+            self::$ho_processes[$type] = $o_process; // Store the process object in the static registry.
         }
     }
 }

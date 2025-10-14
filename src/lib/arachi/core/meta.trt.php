@@ -7,11 +7,12 @@ use arachi\system\errors;
 use arachi\system\errors\crit;
 
 /**
- * Meta data management trait for Arachi framework
+ * Meta Data Management Trait Implementations
  *
- * Provides meta data management functionality for the Arachi framework.
- * Includes methods for appending, getting, and setting meta data.
- * Supports both single and multiple meta data operations.
+ * This trait provides concrete implementations for managing meta data within
+ * the Arachi framework. It offers methods for appending, retrieving, and setting
+ * meta data, supporting various operations and ensuring flexible handling of
+ * application-specific configurations and contextual information.
  *
  * @package Arachi
  * @subpackage Core.Meta
@@ -21,45 +22,43 @@ use arachi\system\errors\crit;
 trait implementations {
 
     /**
-     * Meta data storage array
-     * 
-     * Stores all meta data organized by meta data key.
-     * Each meta data item can be a scalar value or an array.
-     *
-     * @var array<string, mixed> $h_arachi_meta
+     * @var array<string, mixed> Stores all meta data, organized by meta data key.
+     *                           Each meta data item can be a scalar value or an array, providing flexibility
+     *                           for various data structures in the application's configuration.
      */
     protected array $h_arachi_meta = [];
 
     /**
-     * Append to meta data
-     * 
-     * Appends a value to the meta data array. This method is useful for
+     * Appends a value to the meta data array.
+     *
+     * This method is a wrapper around `append_property` and is useful for
      * adding items to list-type meta data without overwriting existing values.
-     * 
-     * @param string|null $meta The meta data key to append to
-     * @param mixed|null $value The value to append to the meta data
-     * @return bool|errors TRUE on success, error object on failure
+     * It ensures that meta data can be incrementally built or extended.
+     *
+     * @param string|null $meta The meta data key to append to.
+     * @param mixed|null $value The value to append to the meta data.
+     * @return bool|errors TRUE on success, or an error object on failure.
      */
     public function append_meta(
         ?string $meta = NULL,
         mixed $value = NULL,
     ): bool|errors {
 
-        //Use the append_property method to add the value to the meta data array
+        // Delegate the call to the underlying `append_property` method to add the value to the meta data array.
         return $this->append_property(property: 'h_arachi_meta', key: 'meta', value: $value);
     }
 
     /**
-     * Get meta data
-     * 
-     * Retrieves meta data from the meta data storage. If no specific meta data is requested,
-     * returns all meta data. If a specific meta data key is requested, returns only that meta data.
-     * If multiple meta data keys are requested, returns those meta data items.
+     * Retrieves meta data from the internal meta data storage.
      *
-     * @param string|null $meta The specific meta data key to retrieve
-     * @param array<int, string> $a_meta List of meta data keys to retrieve
-     * @param array<string, mixed> $h_meta Associative array of meta data keys and values (not used in this implementation)
-     * @return mixed The requested meta data or an error if the meta data doesn't exist
+     * This versatile method can fetch all meta data, a specific named meta data item,
+     * or a list of named meta data items. It leverages the underlying property management
+     * system to access the stored meta data.
+     *
+     * @param string|null $meta The specific meta data key to retrieve. If NULL, all meta data is returned.
+     * @param array<int, string> $a_meta A list of meta data keys to retrieve. Used when fetching multiple specific items.
+     * @param array<string, mixed> $h_meta An associative array of meta data keys and values (not directly used in this method's logic, but part of the signature).
+     * @return mixed The requested meta data, or an error object if the meta data doesn't exist or parameters are invalid.
      */
     public function get_meta(
         ?string $meta = NULL,
@@ -67,38 +66,39 @@ trait implementations {
         array $h_meta = [],
     ): mixed {
 
-        //Determine action based on the number of arguments
+        // Determine action based on the number of arguments provided to `get_meta`.
         $argc = func_num_args();
 
-        //If no arguments, return all meta data
+        // Case 1: If no arguments are provided, return all meta data.
         if($argc == 0) {
           return $this->get_property(property: 'h_arachi_meta');
         }
 
-        //If one argument, return the specified meta data item
+        // Case 2: If one argument (a meta key) is provided, return the specified meta data item.
         if($argc == 1 and $meta) {
             return $this->get_property(property:  'h_arachi_meta', key: $meta);
         }
 
-        //If two arguments (and a_meta is not empty), return the specified set of meta data
+        // Case 3: If two arguments (a meta key and an array of meta keys) are provided,
+        // return the specified set of meta data. (Note: The `$meta` parameter is effectively ignored here if `$a_meta` is used).
         if($argc == 2 and !empty($a_meta)) {
             return $this->get_property(property: 'h_arachi_meta', a_keys:  $a_meta);
         }
 
-        //Return a critical error if parameters are invalid
+        // If parameters are invalid or do not match expected patterns, return a critical error.
         return new crit(message: 'Failed to parse $h_params.');
     }
 
     /**
-     * Set meta data
-     * 
-     * Sets meta data in the meta data storage. Can set a specific named meta data with a value,
-     * or set multiple meta data items at once using an associative array.
+     * Sets meta data in the internal meta data storage.
      *
-     * @param string|null $meta The name of the meta data to set
-     * @param mixed|null $value The value to set for the meta data
-     * @param array<string, mixed> $h_meta Associative array of meta data names and values to set
-     * @return bool|errors TRUE on success, error object on failure
+     * This method provides flexible ways to store meta data: setting a specific named meta data
+     * with a value, or setting multiple meta data items at once using an associative array.
+     *
+     * @param string|null $meta The name of the meta data to set. If NULL, `h_meta` must be provided.
+     * @param mixed|null $value The value to set for the meta data. Used when setting a single named meta data item.
+     * @param array<string, mixed> $h_meta An associative array of meta data names and values to set. Used when setting multiple meta data items.
+     * @return bool|errors TRUE on success, or an error object on failure due to invalid parameters.
      */
     public function set_meta(
         ?string $meta = NULL,
@@ -106,19 +106,20 @@ trait implementations {
         array $h_meta = [],
     ): bool|errors {
 
-        //Determine action based on the number of arguments
+        // Determine action based on the number of arguments provided to `set_meta`.
         $argc = func_num_args();
-        //If meta name and value are provided, set a single meta data item
+        // Case 1: If a meta name and a value are provided, set that specific meta data item.
         if($argc == 2 and $meta) {
             return $this->set_property(property: 'h_arachi_meta', value: $value, key: $meta);
         }
 
-        //If a hash of meta data is provided, set multiple items
+        // Case 2: If an associative array of meta data is provided (as $h_meta), set multiple items.
+        // Note: The condition `$argc == 3 and $h_meta` implies that $h_meta is the third argument.
         if($argc == 3 and $h_meta) {
             return $this->set_property(property: 'h_arachi_meta', h_values: $h_meta);
         }
 
-        //Return a critical error if parameters are invalid
+        // If parameters are invalid or do not match expected patterns, return a critical error.
         return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

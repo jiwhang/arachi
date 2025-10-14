@@ -14,6 +14,7 @@
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @see arachi\system\errors
  */
+declare(strict_types=1);
 
 namespace arachi\lib;
 
@@ -39,77 +40,76 @@ function autoload(
     ?string $cls = NULL
 ): bool|array|errors {
 
-    //Static array to track autoload attempts for debugging/monitoring
+    // Static array to track autoload attempts for debugging/monitoring.
     static $sh_autoloads = [];
 
-    //Initialize variables for file path construction
+    // Initialize variables for file path construction.
     $file = NULL;
     $extension = NULL;
     $base_path = NULL;
     $path = NULL;
 
-    //If no class name provided, return the autoload history
+    // If no class name provided, return the autoload history for debugging.
     if(empty($cls)) {
         return $sh_autoloads;
     }
     
-    //Split the class name into namespace components
+    // Split the class name into namespace components to determine the file path.
     $a_namespace = explode('\\', $cls);
 
-    //Determine the base directory path based on the root namespace
+    // Determine the base directory path based on the root namespace.
     if($a_namespace[0] == 'arachi') {
-        //Core arachi library files
+        // Core Arachi framework library files are located in DIR_SRC_LIB.
         $base_path = DIR_SRC_LIB;
     }
     /*
-    elseif (defined("\\{$a_namespace[0]}\\config\\path\\DIR_BASE")) {
-    //Other libs based on arachi
-        $base_path = constant("\\{$a_namespace[0]}\\config\\path\\DIR_BASE");
+    // This commented-out block would handle other Arachi-based libraries
+    // that define their own base directories via a constant.
+    elseif (defined("\\{"$a_namespace[0]}"}\\config\\path\\DIR_BASE")) {
+        $base_path = constant("\\{"$a_namespace[0]}"}\\config\\path\\DIR_BASE");
     }
     */
     elseif($a_namespace[0] == 'apps') {
-        //Application-specific files
+        // Application-specific files are located in the main application directory (DIR).
         $base_path = DIR;
     } else {
-        //Not an arachi-based library, skip autoloading
+        // If the class does not belong to 'arachi' or 'apps' namespaces, skip autoloading.
         return FALSE;
     }
 
     /*
-    Determine file extension based on namespace structure:
-    - arachi.trt.php -> arachi/implementations (traits)
-    - arachi/business.trt.php -> arachi/business/implementations (traits)
-    - arachi/core/params.trt.php -> arachi/core/params/implementations (traits)
-    - arachi/core/params.itf.php -> arachi/core/params/contracts (interfaces)
-    - arachi/core/params.cls.php -> arachi/core/params (classes)
+    Determine file extension based on namespace structure and naming conventions:
+    - Classes ending in 'implementations' are traits (.trt.php).
+    - Classes ending in 'contracts' are interfaces (.itf.php).
+    - All other classes are regular classes (.cls.php).
      */
     $namespace_last = end($a_namespace);
     if($namespace_last == 'implementations')  {
-        //Trait files - use .trt.php extension
+        // Trait files use the .trt.php extension.
         $extension = 'trt';
-        array_pop($a_namespace); //Remove 'implementations' from path
+        array_pop($a_namespace); // Remove 'implementations' from the path to get the correct directory.
     } elseif($namespace_last == 'contracts') {
-        //Interface files - use .itf.php extension
+        // Interface files use the .itf.php extension.
         $extension = 'itf';
-        array_pop($a_namespace); //Remove 'contracts' from path
+        array_pop($a_namespace); // Remove 'contracts' from the path to get the correct directory.
     } else {
-        //Regular class files - use .cls.php extension
+        // Regular class files use the .cls.php extension.
         $extension = 'cls';
     }
 
-    //Construct the file path by joining namespace components with directory separators
+    // Construct the file path by joining namespace components with directory separators.
     $path = implode('/', $a_namespace);
 
-    //Build the complete file path
+    // Build the complete absolute file path.
     $file = "$base_path/$path.$extension.php";
     
-    //Attempt to include the file, return error if inclusion fails
+    // Attempt to include the file. If inclusion fails, return an error object.
     if(FALSE === include_once($file)) {
         $sh_autoloads[] = ['result' => FALSE, 'file' => $file];
         return crit::create(message: "Cannot autoload '$file'.");
     }
     
-    //Record successful autoload
+    // Record successful autoload for debugging/monitoring.
     $sh_autoloads[] = ['result' => TRUE, 'file' => $file];
 
     return TRUE;
@@ -124,13 +124,14 @@ function autoload(
  */
 function shutdown(): void {
 
-    //Check for any fatal errors that occurred during script execution
+    // Check for any fatal errors that occurred during script execution.
     if(!empty($h_error = error_get_last())) {
-        new php(message: $h_error['message'], code: $h_error['type']);
+        // If a fatal error is found, create a PHP error object to log and handle it.
+        new php(message: $h_error['message'], code: "{$h_error['type']}");
     }
 
-    //Display profiling information if enabled in configuration
-    if(!empty($GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'])) {
+    // Display profiling information if the 'DISPLAY_PROFILE' flag is enabled in the environment configuration.
+    if(!empty($GLOBALS['arachi']['config']['environment']['DISPLAY_PROFILE'])) {
         include_once(DIR_SRC_TPL . '/partial-profile.tpl.php');
     }
 }
@@ -149,5 +150,6 @@ function shutdown(): void {
  */
 function handle($num, $str, $file, $line): void {
 
-    new php(message: $str, code: $num);
+    // Create a PHP error object to standardize error handling within the framework.
+    new php(message: $str, code: "$num");
 }

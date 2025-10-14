@@ -1,10 +1,29 @@
-<?php http_response_code(503); ?>
+<?php
+/**
+ * Arachi Framework 503 Service Unavailable Template
+ * =================================================
+ *
+ * This file serves as the HTML template for the 503 Service Unavailable error page
+ * within the Arachi framework. It is displayed when the server is temporarily
+ * unable to handle a request, typically due to maintenance or overload.
+ * This template provides a user-friendly message and ensures the correct HTTP
+ * status code is sent to the client.
+ *
+ * @package Arachi
+ * @subpackage TPL
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ */
+
+// Set the HTTP response code to 503 (Service Unavailable) to inform the client and search engines.
+http_response_code(503); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>503 Service Unavailable</title>
+    <!-- Inline CSS for styling the 503 error page. -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -61,9 +80,11 @@
     </style>
 </head>
 <body>
+    <!-- Page Header section. -->
     <header>
         <h1>Arachi Framework</h1>
     </header>
+    <!-- Main content area for the 503 error message. -->
     <main>
         <div class="container">
             <h1>503</h1>
@@ -71,6 +92,7 @@
             <p>The server is currently unable to handle the request. Please try again later.</p>
         </div>
     </main>
+    <!-- Page Footer section. -->
     <footer>
         <p>&copy; <?php echo date("Y"); ?> Arachi Framework</p>
     </footer>

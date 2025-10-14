@@ -2,48 +2,61 @@
 namespace arachi\capabilities\www\templating;
 
 /**
- * www Templating interface for Arachi framework
+ * WWW Templating Interface for Arachi Framework
  *
- * Defines the contract for template management in web applications.
- * Implementing classes must provide methods for template validation, translation, and content retrieval.
+ * This file defines the `contracts` interface for template management within
+ * web applications in the Arachi framework. It specifies the methods that any
+ * class implementing templating capabilities must provide, ensuring a consistent
+ * API for template validation, translation, file location, and content generation.
  *
  * @package Arachi
  * @subpackage capabilities.www.templating
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+
+/**
+ * WWW Templating Contracts Interface
+ *
+ * This interface defines the contract for classes that manage web application
+ * templates. Implementations must provide methods for validating template
+ * configurations, translating template data, locating template files based on
+ * various criteria, and generating final content from these templates.
+ */
 interface contracts {
 
     
     /**
-     * Validate template
+     * Validates the template configuration.
      *
-     * Validates the template structure and content.
+     * This method is responsible for checking if the necessary parameters and
+     * settings for the templating system are correctly defined.
      *
-     * @return mixed Validation result
+     * @return mixed The validation result, typically TRUE on success or an error object on failure.
      */
     public function www_validate_tpl();
 
     /**
-     * Translate template
+     * Translates template configuration or content to a target format.
      *
-     * Translates template content to the target format.
+     * This method is used to convert template-related data from one representation
+     * to another, preparing it for further processing or rendering.
      *
-     * @return mixed Translated template content
+     * @return mixed The translated template content or configuration.
      */
     public function www_translate_tpl();
 
     /**
-     * Get template files
+     * Locates template files based on specified criteria.
      *
-     * Locates template files based on the specified type, name, and operation.
-     * Searches for template files in the template path hierarchy and returns
-     * an array of found template file paths.
+     * This method implements a hierarchical lookup strategy to find template files
+     * based on their type, an optional name, and an optional operation. It returns
+     * an ordered list of file paths that match the criteria.
      *
-     * @param string $type Template type to search for
-     * @param string|null $name Optional template name
-     * @param string|null $op Optional operation name
-     * @return array<int, string> Array of found template file paths
+     * @param string $type The base type of the template (e.g., 'page', 'region').
+     * @param string|null $name An optional name for the template (e.g., 'footer', 'header').
+     * @param string|null $op An optional operation name, used for more specific template variants.
+     * @return array<int, string> An array of found template file paths.
      */
     public function www_get_tpl_files(
         string $type,
@@ -52,28 +65,29 @@ interface contracts {
     );
 
     /**
-     * Get template content
+     * Processes template files and generates the final content.
      *
-     * Processes template files and generates content by including the template files.
-     * Handles prepend, append, and replace operations based on template file naming.
-     * Makes template variables available to the included template files.
+     * This method is responsible for including template files, capturing their output,
+     * and assembling them into a single content string. It handles different inclusion
+     * behaviors (prepend, append, replace) based on template file naming conventions
+     * and makes various application data available to the templates.
      *
-     * @param string $op Current operation name
-     * @param string $activity Current activity name
-     * @param array<int, string> $a_tpl_files Array of template files to process
-     * @param array<string, mixed> $h_tpls Template configuration
-     * @param array<string, mixed> $h_meta Metadata for templates
-     * @param array<string, mixed> $h_data Data to make available to templates
-     * @param array<string, mixed> $h_form Form data to make available to templates
-     * @param array<string, mixed> $h_auth Authentication data to make available to templates
-     * @param array<string, mixed> $h_output Output data to make available to templates
-     * @param array<string, mixed> $h_input Input data to make available to templates
+     * @param string $op The current operation name.
+     * @param string $activity The current activity name.
+     * @param array<int, string> $a_tpl_files An array of template file paths to process.
+     * @param array<string, mixed> $h_tpls Template configuration settings.
+     * @param array<string, mixed> $h_meta Metadata for templates.
+     * @param array<string, mixed> $h_data General data to be passed to the templates.
+     * @param array<string, mixed> $h_form Form data to be passed to the templates.
+     * @param array<string, mixed> $h_auth Authentication data to be passed to the templates.
+     * @param array<string, mixed> $h_output Output data to be passed to the templates.
+     * @param array<string, mixed> $h_input Input data to be passed to the templates.
      * @param array<int, array{
      *     alert: 'danger'|'warning'|'info'|'success',
      *     level: 'error'|'warning'|'info'|'success',
      *     message: string
-     * }> $ah_validations Validation messages to make available to templates
-     * @return string Generated template content
+     * }> $ah_validations Validation messages to be passed to the templates.
+     * @return string The generated HTML content from the processed templates.
      */
     public function www_get_tpl_content(
         string $op,

@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace arachi\helpers\dispatchers;
 
 /**
- * Apps dispatcher base class for Arachi framework
+ * Apps Dispatcher Base Class for Arachi Framework
  *
- * Abstract base class for application-level dispatcher components in the Arachi framework.
- * Extends the dispatchers class to provide application-specific dispatching functionality.
- * Used for managing and dispatching application-level requests.
+ * This file defines the abstract `apps` dispatcher class, which serves as the base
+ * for application-level dispatcher components within the Arachi framework. It extends
+ * the core `dispatchers` class and provides a foundation for managing and routing
+ * requests to specific applications or application tasks.
  *
  * @package Arachi
  * @subpackage Helpers.Dispatchers.Apps
@@ -17,6 +18,14 @@ namespace arachi\helpers\dispatchers;
 
 use arachi\helpers\dispatchers;
 
+/**
+ * Abstract Base Class for Application Dispatchers
+ *
+ * This class serves as the foundational parent for all application-specific
+ * dispatcher classes in the Arachi framework. It extends the `dispatchers` class,
+ * inheriting core dispatcher functionalities, and provides a common structure for
+ * implementing logic to route requests to different applications.
+ */
 abstract class apps
     extends dispatchers {
 }

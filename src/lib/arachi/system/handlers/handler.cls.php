@@ -20,42 +20,47 @@ use arachi\system\handlers;
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @see arachi\system\handlers
  */
+/**
+ * Generic Handler Class
+ *
+ * This class extends the base `handlers` class and provides a concrete
+ * implementation for registering and managing generic error handler functions.
+ * It allows associating a callable function with a specific error level,
+ * enabling custom responses to various error conditions.
+ */
 class handler
     extends handlers {
 
     /**
-     * Static registry of error handlers
-     * 
-     * Maps error levels to their corresponding handler functions.
-     * This array is shared across all handler instances.
-     * 
-     * @var array<string, callable> Map of error levels to their handlers
+     * @var array<string, callable> A static map storing registered error handlers.
+     *                               Handlers are indexed by error level (e.g., 'crit', 'warn').
+     *                               This array is shared across all handler instances.
      */
     protected static array $h_handlers = [];
 
     /**
-     * Constructor for Error Handler
-     * 
+     * Constructor for the Error Handler.
+     *
      * Creates a new handler instance and registers the specified error handler
-     * function for the given error level. Validates that both the handler
-     * function and error level are provided before registration.
-     * 
+     * function for the given error level. It performs validation to ensure
+     * that both the handler function and the error level are provided.
+     *
      * @param array{
      *     f_handler: callable,
      *     level: string
-     * } $h_params Parameters for handler creation containing the handler function and error level
-     * @return void|crit Returns void on success or critical error if required parameters are missing
+     * } $h_params An associative array containing the handler function (`f_handler`) and the error level (`level`).
+     * @return void|errors\crit Returns void on successful registration, or a critical error object if required parameters are missing.
      */
     function __construct(
         array $h_params = [],
     ) {
 
-        //Validate that both handler function and error level are provided
+        // Validate that both the handler function and the error level are provided.
         if(empty($h_params['f_handler']) or empty($h_params['level'])) {
             return errors\crit::create(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
         }
 
-        //Register the handler function for the specified error level
+        // Register the handler function for the specified error level in the static registry.
         self::$h_handlers[$h_params['level']] = $h_params['f_handler'];
     }
 }

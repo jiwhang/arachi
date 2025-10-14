@@ -2,69 +2,65 @@
 namespace arachi\capabilities\http;
 
 /**
- * http interface for Arachi framework
+ * HTTP Interface for Arachi Framework
  *
- * Defines the contract for http capabilities in the Arachi framework.
- * Implementing classes must provide methods for http response handling,
- * header management, and query string operations.
+ * This file defines the `contracts` interface for HTTP capabilities within
+ * the Arachi framework. It specifies the methods that any class implementing
+ * HTTP functionality must provide, ensuring a consistent API for handling
+ * HTTP responses, managing headers, and processing query string operations.
  *
  * @package Arachi
  * @subpackage capabilities.http
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+
 use arachi\system\errors;
 
+/**
+ * HTTP Contracts Interface
+ *
+ * This interface defines the contract for classes that interact with the HTTP
+ * request and response cycle. Implementations must provide methods for getting
+ * and setting HTTP response codes, headers, content, scheme, and managing
+ * query string parameters.
+ */
 interface contracts {
 
     /**
-     * Get http response code
+     * Retrieves the current HTTP response code.
      *
-     * Retrieves the current http response code.
-     *
-     * @return int http response code
+     * @return int The HTTP response code (e.g., 200, 404, 500).
      */
     public function http_get_response_code(): int;
 
     /**
-     * Get http headers
+     * Retrieves all HTTP headers from the current request/response.
      *
-     * Retrieves all http headers from the current request/response.
-     * Returns an array of headers or an error object if retrieval fails.
-     *
-     * @return array<int, string>|errors Array of http headers or error object
+     * @return array<int, string>|errors An array of HTTP header strings, or an error object if retrieval fails.
      */
     public function http_get_header(): errors|array;
 
     /**
-     * Get http content
+     * Retrieves the content of the current HTTP request/response.
      *
-     * Retrieves the content of the current http request/response.
-     * Returns either the content string or an error object if retrieval fails.
-     *
-     * @return string|errors http content or error object
+     * @return string|errors The HTTP content string, or an error object if retrieval fails.
      */
     public function http_get_content(): errors|string;
 
     /**
-     * Get http scheme
+     * Retrieves the scheme of the current HTTP request (http or https).
      *
-     * Retrieves the scheme of the current http request (http or https).
-     * Automatically detects based on server configuration.
-     *
-     * @return string http scheme ('http' or 'https')
+     * @return string The HTTP scheme ('http' or 'https').
      */
     public function http_get_scheme(): string;
 
     /**
-     * Check if query string parameter exists
+     * Checks if a specific query string parameter exists in the current HTTP request.
      *
-     * Checks if a specific query string parameter exists in the current http request.
-     * Returns the value of the query string parameter if it exists, or FALSE if it does not.
-     *
-     * @param string $query_string Query string parameter to check
-     * @param string $method http method to check (optional)
-     * @return bool|string|errors Query string parameter value or FALSE if it does not exist
+     * @param string $query_string The name of the query string parameter to check.
+     * @param string|null $method The HTTP method ('get' or 'post') to check within. If NULL, checks both.
+     * @return bool|string|errors The value of the query string parameter if it exists, FALSE if it does not, or an error object.
      */
     public function http_query_string_exists(
         string $query_string,
@@ -72,38 +68,30 @@ interface contracts {
     ): bool|string|errors;
 
     /**
-     * Get http query string parameters
-     *
-     * Retrieves all query string parameters from the current http request.
+     * Retrieves all query string parameters from the current HTTP request.
      *
      * @return array{
      *     get: array<string, mixed>,
      *     post: array<string, mixed>
-     * } Query string parameters
+     * } An associative array containing GET and POST query string parameters.
      */
     public function http_get_query_string(): array;
 
     /**
-     * Load query string parameters
+     * Loads query string parameters from the current HTTP request.
      *
-     * Loads query string parameters from the current http request.
-     * Returns TRUE on success or an error object if loading fails.
-     *
-     * @return bool|errors TRUE on success or error object on failure
+     * @return bool|errors TRUE on success, or an error object if loading fails.
      */
     public function http_load_query_string(): errors|bool;
 
     /**
-     * Merge query string parameters
-     *
      * Merges additional query string parameters into the current request.
-     * Returns TRUE on success, or an error object if validation fails.
      *
      * @param array{
      *     get?: array<string, mixed>,
      *     post?: array<string, mixed>
-     * } $h_query_strings Query string parameters to merge
-     * @return errors|bool TRUE on success or error object on failure
+     * } $h_query_strings An associative array of query string parameters to merge.
+     * @return errors|bool TRUE on success, or an error object if validation fails.
      */
     public function http_merge_query_string(
         array $h_query_strings,

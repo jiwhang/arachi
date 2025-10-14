@@ -2,34 +2,39 @@
 namespace arachi\capabilities\executable;
 
 /**
- * Executable interface for Arachi framework
+ * Executable Interface for Arachi Framework
  *
- * Defines the contract for executable components in the Arachi framework.
- * Implementing classes must provide methods for executing operations.
+ * This file defines the `contracts` interface for executable components within
+ * the Arachi framework. It specifies the methods that any class implementing
+ * executable capabilities must provide, ensuring a consistent API for managing
+ * and executing structured operations or tasks.
  *
  * @package Arachi
  * @subpackage Capabilities.Executable
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+
 use arachi\system\errors;
 
+/**
+ * Executable Contracts Interface
+ *
+ * This interface defines the contract for classes that are designed to be
+ * executed through a structured lifecycle. Implementations must provide an
+ * `execute` method that orchestrates the various phases of an operation,
+ * handling execution flow, status tracking, and error conditions.
+ */
 interface contracts {
 
     /**
-     * Execute the object's phases
-     * 
-     * Main execution method that runs through all enabled phases in sequence.
-     * Tracks execution time and status, and handles phase results.
-     * 
-     * The execution flow follows these steps:
-     * 1. Start execution time tracking
-     * 2. Run through all phases in sequence
-     * 3. End execution time tracking
-     * 4. Log execution details
-     * 5. Return success or failure
+     * Executes the object's defined phases in a structured sequence.
      *
-     * @return errors|bool TRUE on successful execution, error object on failure
+     * This is the main entry point for running an executable object. It orchestrates
+     * the execution of all enabled phases, tracks performance metrics, and handles
+     * overall success or failure of the execution flow.
+     *
+     * @return errors|bool TRUE on successful execution of all phases, or an error object on failure of any phase.
      */
     public function execute(): errors|bool;
 }

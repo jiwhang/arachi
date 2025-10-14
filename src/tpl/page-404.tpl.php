@@ -1,10 +1,28 @@
-<?php http_response_code(404); ?>
+<?php
+/**
+ * Arachi Framework 404 Not Found Template
+ * =======================================
+ *
+ * This file serves as the HTML template for the 404 Not Found error page
+ * within the Arachi framework. It is displayed when a requested page or
+ * resource cannot be found on the server. This template provides a user-friendly
+ * message and ensures the correct HTTP status code is sent to the client.
+ *
+ * @package Arachi
+ * @subpackage TPL
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ */
+
+// Set the HTTP response code to 404 (Not Found) to inform the client and search engines.
+http_response_code(404); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 Not Found</title>
+    <!-- Inline CSS for styling the 404 error page. -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -61,9 +79,11 @@
     </style>
 </head>
 <body>
+    <!-- Page Header section. -->
     <header>
         <h1>Arachi Framework</h1>
     </header>
+    <!-- Main content area for the 404 error message. -->
     <main>
         <div class="container">
             <h1>404</h1>
@@ -71,6 +91,7 @@
             <p>The page you are looking for could not be found.</p>
         </div>
     </main>
+    <!-- Page Footer section. -->
     <footer>
         <p>&copy; <?php echo date("Y"); ?> Arachi Framework</p>
     </footer>

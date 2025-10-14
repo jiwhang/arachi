@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace arachi\system;
 
 /**
- * Process management class for Arachi framework
+ * Process Management Class for Arachi Framework
  *
- * Provides functionality for managing system processes within the Arachi framework.
- * This abstract class serves as the base for process-related operations, including
- * process creation, monitoring, and termination.
+ * This file defines the abstract `processes` class, which serves as the base
+ * for all process management components within the Arachi framework. It extends
+ * the core `system` class and provides a foundation for creating, monitoring,
+ * and managing various types of processes (e.g., background jobs, request handlers).
  *
  * @package Arachi
  * @subpackage System.Processes
@@ -17,6 +18,14 @@ namespace arachi\system;
 
 use arachi\system;
 
+/**
+ * Abstract Base Class for Process Management
+ *
+ * This class serves as the foundational parent for all process-related classes
+ * in the Arachi framework's system component. It extends the `system` class,
+ * inheriting core framework capabilities, and provides a common structure for
+ * implementing specific process management logic.
+ */
 abstract class processes
     extends system {
 

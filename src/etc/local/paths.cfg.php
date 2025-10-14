@@ -15,6 +15,7 @@
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+declare(strict_types=1);
 namespace local\config\path;
 
 /**
@@ -61,5 +62,6 @@ const DIR_ETC = DIR . '/etc';      // Configuration files directory
 const DIR_TPL = DIR . '/tpl';      // Template files directory
 const DIR_VENDOR = DIR . '/vendor'; // Third-party libraries directory
 
-// Return empty array as path constants are defined directly via define() and const
+// This configuration file primarily defines constants using `define()` and `const`.
+// It does not return any direct settings as an array, hence an empty array is returned.
 return [];

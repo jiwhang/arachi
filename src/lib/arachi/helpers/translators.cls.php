@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace arachi\helpers;
 
 /**
- * Base translator class for Arachi framework
+ * Base Translator Class for Arachi Framework
  *
- * Abstract base class for all translator components in the Arachi framework.
- * Extends the core helpers class to provide translation functionality.
- * Used for converting data between different formats or representations.
+ * This file defines the abstract `translators` class, which serves as the base
+ * for all translator components within the Arachi framework. It extends the core
+ * `helpers` class and provides a foundation for converting data between different
+ * formats or representations, ensuring data consistency and interoperability.
  *
  * @package Arachi
  * @subpackage Helpers.Translators
@@ -17,6 +18,14 @@ namespace arachi\helpers;
 
 use arachi\helpers;
 
+/**
+ * Abstract Base Class for Translator Components
+ *
+ * This class serves as the foundational parent for all translator-related classes
+ * in the Arachi framework. It extends the `helpers` class, inheriting core
+ * helper functionalities, and provides a common structure for implementing
+ * specific data translation or transformation logic.
+ */
 abstract class translators
     extends helpers {
 

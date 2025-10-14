@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace arachi\system\errors;
 
 /**
- * Critical Error class for Arachi framework
+ * Critical Error Class for Arachi Framework
  *
- * Represents a critical error in the Arachi framework.
- * Extends the base errors class with critical error-specific functionality.
- * Critical errors terminate the application execution.
+ * This file defines the `crit` class, which represents a critical error
+ * within the Arachi framework's error handling system. It extends the base `errors`
+ * class and provides specialized functionality for handling errors that are
+ * unrecoverable and necessitate the termination of application execution.
  *
  * @package Arachi
  * @subpackage System.Errors
@@ -17,55 +18,73 @@ namespace arachi\system\errors;
 
 use arachi\system\errors;
 
+/**
+ * Critical Error Class
+ *
+ * Represents a critical-level error. This class extends the base `errors` class
+ * and is used for severe, unrecoverable errors that prevent the application
+ * from continuing its normal operation. Such errors always lead to application termination.
+ */
 class crit
     extends errors {
 
     /**
-     * Create critical error instance
+     * Creates a new critical error instance.
      *
-     * Creates a new critical error instance with the specified message and optional code.
-     * Sets the error level to CRIT and automatically handles the error.
-     * Critical errors terminate the application execution.
+     * This constructor initializes a critical error message with a given message string
+     * and an optional code. It automatically sets the error level to 'CRIT' and
+     * triggers the system's error handling mechanism for critical errors, which
+     * ultimately leads to application termination.
      *
-     * @param string $message Critical error message
-     * @param string|null $code Optional critical error code
+     * @param string $message The critical error message.
+     * @param string|null $code An optional code associated with the critical error.
      */
     public function __construct(
         string $message,
         ?string $code = NULL,
     ) {
 
+        // Call the parent constructor, setting the error level to 'CRIT'.
         parent::__construct(message: $message, level: 'CRIT', code: $code);
 
+        // Trigger the system's error handling mechanism for this critical error.
         $this->_system_handle_error();
     }
 
     /**
-     * Wrapper for the generic error factory.
+     * Factory method for creating new critical error objects.
      *
-     * @param string $message The error message.
+     * This static method provides a convenient way to instantiate a `crit` object,
+     * leveraging the parent `_create_error` factory method to ensure consistency.
+     *
+     * @param string $message The critical error message.
      * @param string|null $code Optional error code.
-     * @return errors|null A new crit object, or null if creation fails.
+     * @return errors\crit A new `crit` object.
      */
     public static function create(
         string $message,
         ?string $code = null
     ): errors\crit {
+        // Delegate to the parent's factory method, specifying 'crit' as the level.
         return parent::_create_error('crit', $message, $code);
     }
 
     /**
-     * Handle critical error
+     * Handles the critical error and terminates application execution.
      *
-     * Handles the critical error using the parent class's error handling mechanism.
-     * Always terminates the application with exit code 1 after handling.
+     * This method first delegates the handling of the critical error to the
+     * parent class's generic error handling mechanism. After the parent handling
+     * is complete, it explicitly terminates the application with an exit code of 1,
+     * signifying an abnormal termination due to a critical error.
      *
-     * @return never Never returns, always exits the application
+     * @return never This method does not return, as it always terminates the application.
      */
     protected function _system_handle_error(): never {
 
+        // Call the parent's error handling method to process the critical error.
         parent::_system_handle_error();
         
+        // Terminate the application with a non-zero exit code to indicate failure.
         exit(1);
     }
 }

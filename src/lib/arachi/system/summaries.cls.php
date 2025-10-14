@@ -3,10 +3,12 @@ declare(strict_types=1);
 namespace arachi\system;
 
 /**
- * Summaries base class for Arachi framework
+ * Summaries Base Class for Arachi Framework
  *
- * Abstract base class for summary components in the Arachi framework.
- * Extends the system class to provide summary-specific functionality.
+ * This file defines the abstract `summaries` class, which serves as the base
+ * for all summary-related components within the Arachi framework. It extends
+ * the core `system` class and provides a foundation for collecting and managing
+ * high-level information about application execution, useful for debugging and monitoring.
  *
  * @package Arachi
  * @subpackage System
@@ -16,6 +18,14 @@ namespace arachi\system;
 
 use arachi\system;
 
+/**
+ * Abstract Base Class for Summary Components
+ *
+ * This class serves as the foundational parent for all summary-related classes
+ * in the Arachi framework. It extends the `system` class and implements the
+ * `system\summaries\contracts` interface, ensuring a consistent approach to
+ * collecting and reporting application summaries.
+ */
 abstract class summaries
     extends system
     implements system\summaries\contracts {

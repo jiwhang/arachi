@@ -5,7 +5,7 @@ use arachi\system\errors;
 use arachi\core;
 
 /**
- * Base abstract class for Arachi framework
+ * Base Abstract Class for Arachi Framework
  *
  * This class serves as the foundation for all Arachi framework components,
  * providing a comprehensive set of core capabilities through a modular trait-based architecture.
@@ -39,8 +39,18 @@ use arachi\core;
  * @see \arachi\capabilities\www\contracts For web application functionality
  * @see \arachi\capabilities\executable\contracts For phased execution model
  */
+/**
+ * Abstract Base Class for Arachi Framework Components
+ *
+ * This class is the root of the Arachi framework's component hierarchy.
+ * It integrates various core capabilities (reflection, helpers, properties, meta,
+ * input, output, resources) through traits, providing a rich set of functionalities
+ * to all classes that extend it. It also defines the basic lifecycle methods
+ * and magic methods for property and method access.
+ */
 abstract class arachi
     implements
+        // The `core\params\contracts` interface (commented out) would define the contract for parameter validation.
         //core\params\contracts,
         core\reflection\contracts,
         core\helper\contracts,
@@ -50,6 +60,7 @@ abstract class arachi
         core\output\contracts,
         core\resources\contracts {
 
+    // The `core\params\implementations` trait (commented out) would provide the implementation for parameter validation.
     //use core\params\implementations;
     use core\reflection\implementations;
     use core\helper\implementations;
@@ -60,64 +71,54 @@ abstract class arachi
     use core\resources\implementations;
 
     /**
-     * Initialize the base class
+     * Initializes the base class with various configurations.
      *
-     * Sets up the base class with properties, inputs, resources, and outputs.
-     * This constructor initializes the core components of the Arachi framework
-     * by setting up the property system, input/output handlers, and resource management.
-     * It also calls the _handlers() method to initialize any custom handlers.
+     * This constructor sets up the core components of an Arachi framework object,
+     * including properties, input data, resources, and output data. It also calls
+     * the `_handlers()` method to allow for custom handler registration during construction.
      *
-     * The initialization process follows this sequence:
-     * 1. Initialize handlers via _handlers()
-     * 2. Set properties if provided
-     * 3. Set input data if provided
-     * 4. Set output data if provided
-     * 5. Set resources if provided
-     *
-     * @param array<string, mixed> $h_properties Associative array of initial properties to set
-     *        Each key is a property name and value is the property value to set
-     * @param array<string, mixed> $h_inputs Associative array of input data to initialize
-     *        Each key is an input name and value is the input data to set
-     * @param array<string, mixed> $h_resources Associative array of resources to register
-     *        Each key is a resource name and value is the resource configuration
-     * @param array<string, mixed> $h_outputs Associative array of output data to initialize
-     *        Each key is an output name and value is the output data to set
-     * @return bool Always returns TRUE on successful initialization
+     * @param array<string, mixed> $h_properties An associative array of initial properties to set on the object.
+     * @param array<string, mixed> $h_inputs An associative array of input data to initialize the object with.
+     * @param array<string, mixed> $h_resources An associative array of resource configurations to register.
+     * @param array<string, mixed> $h_outputs An associative array of output data to initialize the object with.
+     * @return bool Always returns TRUE on successful initialization.
      */
     public function __construct(
         array $h_properties = [],
-        //array $h_fields = [],
+        //array $h_fields = [], // This commented-out parameter suggests a potential future or alternative way to initialize fields.
         array $h_inputs = [],
         array $h_resources = [],
         array $h_outputs =[],
     ) {
 
-        //Set handlers.
+        // Initialize custom handlers for the object.
         $this->_handlers();
 
-        //Inflate properties
+        // Inflate properties if provided in the constructor parameters.
         if(!empty($h_properties)) {
             $this->set_property(h_properties:  $h_properties);
         }
 
         /*
+        // This commented-out block shows a potential way to inflate fields,
+        // possibly for a different data mapping or ORM system.
         //Inflate fields
         if(!empty($h_fields)) {
             $this->arachi_set_field(['h_fields' => $h_fields]);
         }
         */
 
-        //Inflate input
+        // Inflate input data if provided in the constructor parameters.
         if(!empty($h_inputs)) {
             $this->set_input(h_inputs: $h_inputs);
         }
 
-        //Inflate output
+        // Inflate output data if provided in the constructor parameters.
         if(!empty($h_outputs)) {
             $this->set_output(h_output: $h_outputs);
         }
 
-        //Inflate resources
+        // Inflate resources if provided in the constructor parameters.
         if(!empty($h_resources)) {
             $this->set_resource(h_resources: $h_resources);
         }
@@ -126,89 +127,80 @@ abstract class arachi
     }
 
     /**
-     * Magic getter for accessing properties
+     * Magic getter method for accessing object properties.
      *
-     * Provides property access through the magic __get method. This method
-     * checks if the requested property exists using property_exists() and
-     * returns its value if found. If the property doesn't exist, it returns
-     * a critical error object.
+     * This method is automatically called when attempting to read an inaccessible
+     * or non-existent property. It delegates to the `get_property` method to
+     * retrieve the property's value, ensuring consistent property access and validation.
      *
-     * This method is part of the property management system and works with
-     * the properties trait implementation.
-     *
-     * @param string $name The name of the property to retrieve
-     * @return mixed The property value if it exists, or a crit error object if not
+     * @param string $name The name of the property to retrieve.
+     * @return mixed The property value if it exists, or a critical error object if not.
      * @see \arachi\core\properties\implementations::property_exists()
      * @see \arachi\core\properties\implementations::get_property()
      */
     public function __get(string $name): mixed {
 
+        // Check if the property exists using the property management system.
         if($this->property_exists(property: $name)) {
-            return $this->get_property(property: $name);
+            return $this->get_property(property: $name); // Return the property value.
         }
 
+        // If the property does not exist, return a critical error.
         return errors\crit::create(message: "Property: $name doesn't exist.");
     }
 
     /**
-     * Magic setter for modifying properties
+     * Magic setter method for modifying object properties.
      *
-     * Sets the value of a property if it exists in the property system.
-     * This method verifies property existence before attempting to set its value,
-     * providing type safety and validation through the properties trait.
+     * This method is automatically called when attempting to write to an inaccessible
+     * or non-existent property. It delegates to the `set_property` method to
+     * update the property's value, ensuring consistent property modification and validation.
      *
-     * If the property doesn't exist, a critical error is returned instead of
-     * silently failing or creating a new property.
-     *
-     * @param string $name Property name to set
-     * @param mixed $value Value to assign to the property
-     * @return bool|errors TRUE on successful property update, or a crit error object on failure
+     * @param string $name The name of the property to set.
+     * @param mixed $value The value to assign to the property.
+     * @return bool|errors TRUE on successful property update, or a critical error object on failure.
      * @see \arachi\core\properties\implementations::property_exists()
      * @see \arachi\core\properties\implementations::set_property()
-     * @see \arachi\system\errors\crit For error handling
+     * @see \arachi\system\errors\crit For error handling.
      */
     public function __set(string $name, mixed $value) {
 
+        // Check if the property exists before attempting to set its value.
         if($this->property_exists(property: $name)) {
-            return $this->set_property(property:  $name, value:  $value);
+            return $this->set_property(property:  $name, value:  $value); // Set the property value.
         }
 
+        // If the property does not exist, return a critical error.
         return errors\crit::create(message: "Property: $name doesn't exist.");
     }
 
     /**
-     * Magic method handler for undefined method calls
+     * Magic method handler for calls to undefined methods.
      *
-     * Provides error handling for calls to undefined methods. Instead of silently
-     * failing, this method triggers a user error with detailed information about
-     * the attempted method call, including the class name and method name.
+     * This method is automatically called when an inaccessible or non-existent method
+     * is invoked on the object. Instead of silently failing, it triggers a PHP user error
+     * with detailed information, which is crucial for debugging and maintaining code quality.
      *
-     * This is particularly useful for debugging and maintaining code quality by
-     * immediately identifying incorrect method calls rather than allowing them
-     * to fail silently.
-     *
-     * @param string $method Name of the undefined method that was called
-     * @param mixed $m_args Arguments passed to the undefined method
-     * @throws E_USER_ERROR PHP user error exception with detailed message
-     * @see trigger_error() PHP's error triggering function
+     * @param string $method The name of the undefined method that was called.
+     * @param mixed $m_args An array of arguments passed to the undefined method.
+     * @throws E_USER_ERROR A PHP user error exception with a detailed message.
+     * @see trigger_error() PHP's built-in function for triggering user-level errors.
      */
     public function __call(string $method, mixed $m_args) {
 
+        // Trigger a user error with a descriptive message about the undefined method call.
         trigger_error('Call to undefined method ' . get_class($this) . '::' . $method . '()', E_USER_ERROR);
     }
 
     /**
-     * Initialize custom handlers
+     * Initializes custom handlers for the class.
      *
-     * This protected method is called during object construction to set up
-     * any custom handlers needed by the class. It's designed to be overridden
-     * by child classes to register event handlers, signal handlers, or other
-     * callback mechanisms specific to the implementation.
+     * This protected method is called during object construction to set up any
+     * custom handlers (e.g., event listeners, error handlers) specific to this
+     * class or its derived classes. In the base class, this method is empty,
+     * serving as a consistent extension point for subclasses to register their handlers.
      *
-     * In the base class, this method is empty but provides a consistent
-     * initialization point for all derived classes.
-     *
-     * @return void No return value
+     * @return void No return value.
      */
     protected function _handlers(): void {
 

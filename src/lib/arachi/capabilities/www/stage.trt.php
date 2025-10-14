@@ -3,10 +3,12 @@ declare(strict_types=1);
 namespace arachi\capabilities\www\stage;
 
 /**
- * www Stage capabilities trait for Arachi framework
+ * WWW Stage Capabilities Trait Implementations
  *
- * Provides functionality for managing stages in web applications.
- * Includes methods for navigating between different stages and handling stage transitions.
+ * This trait provides concrete implementations for managing different stages
+ * or states within a web application's workflow. It includes logic for
+ * navigating between stages, handling validation messages, and setting
+ * environment-specific HTTP responses during stage transitions.
  *
  * @package Arachi
  * @subpackage capabilities.www.stage
@@ -19,27 +21,22 @@ use arachi\system\errors;
 trait implementations {
 
     /**
-     * Navigate to a different stage
+     * Navigates the application to a different stage based on the provided parameters and result.
      *
-     * Handles stage transitions in the web application. Stages represent different
-     * states or steps in a workflow, and this method manages the transition between them.
+     * This method is central to controlling the flow of a web application, allowing for
+     * transitions between different operational states (stages). It handles validation
+     * messages, determines the next operation and activity, and can set HTTP response
+     * codes and headers as part of the transition.
      * 
-     * This method:
-     * 1. Validates the stage transition parameters
-     * 2. Appends any validation messages to the output
-     * 3. Determines the target operation, activity, and phase
-     * 4. Sets HTTP response codes and headers if specified
-     * 5. Updates the current operation and activity
-     *
-     * @param string|null $op Operation name for the stage
-     * @param string|null $activity Activity name for the stage
+     * @param string|null $op The target operation name for the stage transition. If NULL, default operation is used.
+     * @param string|null $activity The target activity name for the stage transition. If NULL, default activity is used.
      * @param array<int, array{
      *     alert: 'danger'|'warning'|'info'|'success',
      *     level: 'error'|'warning'|'info'|'success',
      *     message: string
-     * }> $ah_messages Array of validation messages to display
-     * @param string $result Result code that determines which stage to navigate to
-     * @return string|crit Phase name to execute or error object
+     * }> $ah_messages An array of validation messages to be displayed or processed during the stage transition.
+     * @param string $result The result code that determines which specific stage to navigate to within the current operation/activity.
+     * @return string|errors The name of the phase to execute next, or an error object if the stage transition fails.
      */
     public function www_goto_stage(
         ?string $op = NULL,
@@ -52,6 +49,7 @@ trait implementations {
         $activity_target = NULL;
         $phase = NULL;
 
+        // Append any provided validation messages to the application's output for display.
         foreach($ah_messages as $h_message) {
             $this->append_output(
                 output: 'h_validations',
@@ -59,10 +57,11 @@ trait implementations {
             );
         }
 
-        //Default op/activity
-        //This happens when unable to get op/activity.
-        //If default op/activity is not properly working, we will get 'maximum function nesting level' error
+        // Handle default operation/activity if not explicitly provided.
+        // This block is executed when the initial operation or activity is missing,
+        // indicating a need to fall back to predefined defaults.
         if(empty($op) or empty($activity)) {
+            // Ensure default operation and activity are properly defined in metadata.
             if(
                 empty($h_meta['default_operation']) or
                 empty($h_meta['default_activity'])
@@ -70,9 +69,11 @@ trait implementations {
                 return errors\crit::create(message: "Default operation/activity not properly defined.'.");
             }
 
+            // Set the target operation and activity to the defined defaults.
             $op_target = $h_meta['default_operation'];
             $activity_target = $h_meta['default_activity'];
 
+            // Validate that the default stage for the given result is fully defined.
             if(
                 //empty($h_meta['h_stages'][$result]) or 
                 //!is_array($h_meta['h_stages'][$result]) or
@@ -82,19 +83,23 @@ trait implementations {
             ) {
                 return errors\crit::create(message: "Default stage not properly defined for '$result'.");
             }
+            // Extract the phase from the default stage definition.
             $phase = $h_meta['h_stages'][$result]['phase'];
         } else {
 
-            //stage defined?
+            // Check if a stage is defined for the given operation, activity, and result.
             if(empty($h_meta['h_operations'][$op]['h_activities'][$activity]['h_stages'])) {
                 return errors\crit::create(message: "A stage not defined for '$op'/'$activity'/'$result'.");
             }
 
             $h_stages = $h_meta['h_operations'][$op]['h_activities'][$activity]['h_stages'];
+            // Ensure the specific result code exists within the defined stages.
             if(!array_key_exists($result, $h_stages)) {
                 return errors\crit::create(message: "A stage not defined for '$op'/'$activity'/'$result'.");
             }
 /*
+            // This commented-out block suggests an alternative way to set messages,
+            // possibly for a different validation flow or message aggregation strategy.
             //Set messeges.
             foreach($h_params['ah_messages'] as $h_message) {
                 $this->append_output(
@@ -106,12 +111,12 @@ trait implementations {
             }
  */
 
-            //No stage to go, just return
+            // If the stage definition is not an array, it means it's a direct phase name to return.
             if(!is_array($h_stages[$result])) {
                 return $h_stages[$result];
             }
 
-            //Stage properly defined?
+            // Validate that the target operation, activity, and phase are properly defined within the stage.
             if(
                 empty($op_target = $h_stages[$result]['op']) or
                 empty($activity_target = $h_stages[$result]['activity']) or
@@ -120,7 +125,7 @@ trait implementations {
                 return errors\crit::create(message: "A stage not properly defined for '$op'/'$activity'/'$result'.");
             }
 
-            //Set http_response_code
+            // Set the HTTP response code if specified in the stage configuration.
             if(!empty($h_stages[$result]['http_code'])) {
                 $this->set_output(
                     output: 'http_response_code',
@@ -128,7 +133,7 @@ trait implementations {
                 );
             }
 
-            //Set http_headers?
+            // Set HTTP headers if specified in the stage configuration.
             if(!empty($h_stages[$result]['a_http_headers'])) {
                 $this->set_output(
                     output: 'a_http_headers',
@@ -137,12 +142,13 @@ trait implementations {
             }
         }
 
-        //Set 'operation'
+        // Update the current operation of the application.
         $this->www_set_operation(op: $op_target);
 
-        //Set 'activity'
+        // Update the current activity of the application.
         $this->www_set_activity(activity: $activity_target);
 
+        // Return the determined phase to be executed next.
         return $phase;
     }
 }

@@ -48,47 +48,61 @@
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+declare(strict_types=1);
 namespace arachi\config;
 
-// Import the source library directory constant from paths configuration
+// Import the source library directory constant from paths configuration.
 use const arachi\config\path\DIR_SRC_LIB;
 
-// Load Arachi paths configuration
-// This defines all directory constants used throughout the framework
+// Load Arachi paths configuration.
+// This file defines all directory constants used throughout the framework, establishing
+// the filesystem structure for locating resources, libraries, and applications.
 if(FALSE === include_once(dirname(__DIR__) . '/etc/paths.cfg.php')) {
+    // Note: The global variable `\arachi\a_messages` is used here. For consistency with other parts
+    // of the framework, it might be preferable to use `arachi`['messages'] if this were a code change.
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . ") Cannot load arachi path cfg '" . dirname(__DIR__) . "/etc/paths.cfg.php'";
     return FALSE;
 }
 
-// Load Arachi core library
-// This contains essential framework functions including error handling and autoloading
+// Load Arachi core library.
+// This file contains essential framework functions, including error handling and the autoloading mechanism.
 if(FALSE === include_once(DIR_SRC_LIB . '/arachi.lib.php')) {
+    // Note: The global variable `\arachi\a_messages` is used here. For consistency with other parts
+    // of the framework, it might be preferable to use `arachi`['messages'] if this were a code change.
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot load arachi lib '" . DIR_SRC_LIB . '/arachi.lib.php';
     return FALSE;
 }
 
-// Register custom error handler
-// This replaces PHP's default error handler with Arachi's implementation
+// Register custom error handler.
+// This replaces PHP's default error handler with Arachi's implementation, allowing
+// for structured error processing and reporting.
 set_error_handler('\arachi\lib\handle');
 
-// Register shutdown handler
-// This ensures proper cleanup and error reporting when the script terminates
+// Register shutdown handler.
+// This ensures that cleanup tasks and final error reporting are performed when the script terminates,
+// even in the event of a fatal error.
 register_shutdown_function('\arachi\lib\shutdown');
 
-// Register Arachi class autoloader
-// This handles automatic loading of Arachi framework classes
-// Parameters: TRUE for throw exceptions, TRUE for prepend (higher priority)
+// Register Arachi class autoloader.
+// This handles the automatic loading of Arachi framework classes based on their namespaces.
+// `TRUE` for `throw exceptions` on failure, `TRUE` for `prepend` (giving it higher priority).
 if(!spl_autoload_register('\arachi\lib\autoload', TRUE, TRUE)) {
+    // Note: The global variable `\arachi\a_messages` is used here. For consistency with other parts
+    // of the framework, it might be preferable to use `arachi`['messages'] if this were a code change.
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot register arachi autoload handler '\arachi\lib\arachi_autoload'";
     return FALSE;
 }
 
-// Register Composer autoloader for third-party dependencies
-// This is a non-critical inclusion, so it only logs an error but doesn't return FALSE
+// Register Composer autoloader for third-party dependencies.
+// This is a non-critical inclusion; if it fails, an error is logged but the script continues.
 $composer_autoloader = dirname(__DIR__, 4) . '/autoload.php';
 if(!include_once($composer_autoloader)) { 
+    // Note: The global variable `\arachi\a_messages` is used here. For consistency with other parts
+    // of the framework, it might be preferable to use `arachi`['messages'] if this were a code change.
     $GLOBALS['\arachi\a_messages'][] = __FILE__ . '(' . __LINE__ . "): Cannot include composer autoloader '$composer_autoloader'";
 }
 
-// Return empty array as this configuration file doesn't provide any direct settings
+// This configuration file primarily handles the inclusion of other configuration files
+// and the setup of core framework components. It does not provide any direct settings
+// as an array, hence an empty array is returned.
 return [];

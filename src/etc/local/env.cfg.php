@@ -12,15 +12,18 @@
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+declare(strict_types=1);
 namespace arachi\config\environment;
 
-// Disable PHP error display in the browser
-// This is a security measure for production environments
+// Disable PHP error display in the browser.
+// This is a security measure for production environments to prevent sensitive information leakage.
 ini_set('display_errors', FALSE);
 
-// Disable framework performance profiling
-// This global variable controls whether performance metrics are collected and displayed
-$GLOBALS['\arachi\config\environment\DISPLAY_PROFILE'] = FALSE;
+// Disable framework performance profiling.
+// This global variable controls whether performance metrics are collected and displayed.
+// Setting it to FALSE reduces overhead in production environments.
+$GLOBALS['arachi']['config']['environment']['DISPLAY_PROFILE'] = FALSE;
 
-// Return empty array as environment settings are applied directly via ini_set and globals
+// Return an empty array as environment settings are applied directly via PHP functions
+// (ini_set) and global variables. This file primarily executes side effects.
 return [];

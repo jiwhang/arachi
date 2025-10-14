@@ -3,10 +3,11 @@ declare(strict_types=1);
 namespace arachi\system\errors;
 
 /**
- * Info class for Arachi framework
+ * Info Error Class for Arachi Framework
  *
- * Represents an informational message in the Arachi framework.
- * Extends the base errors class with info-specific functionality.
+ * This file defines the `info` class, which represents an informational message
+ * within the Arachi framework's error handling system. It extends the base `errors`
+ * class and provides specific functionality for handling messages at the INFO level.
  *
  * @package Arachi
  * @subpackage System.Errors
@@ -16,50 +17,67 @@ namespace arachi\system\errors;
 
 use arachi\system\errors;
 
+/**
+ * Info Class
+ *
+ * Represents an informational message. This class extends the base `errors` class
+ * and is used to log and handle messages that provide general information about
+ * the application's state or execution flow, without indicating a problem.
+ */
 class info
     extends errors {
 
     /**
-     * Create info instance
+     * Creates a new info instance.
      *
-     * Creates a new info instance with the specified message and optional code.
-     * Sets the error level to INFO and automatically handles the info message.
+     * This constructor initializes an informational message with a given message string
+     * and an optional code. It automatically sets the error level to 'INFO' and
+     * triggers the system's error handling mechanism for informational messages.
      *
-     * @param string $message Info message
-     * @param string|null $code Optional info code
+     * @param string $message The informational message.
+     * @param string|null $code An optional code associated with the info message.
      */
     public function __construct(
         string $message,
         ?string $code = NULL,
     ) {
 
+        // Call the parent constructor, setting the error level to 'INFO'.
         parent::__construct(message: $message, level: 'INFO', code: $code);
+        // Trigger the system's error handling mechanism for this info message.
         $this->_system_handle_error();
     }
 
     /**
-     * Wrapper for the generic error factory.
+     * Factory method for creating new info objects.
      *
-     * @param string $message The error message.
-     * @param string|null $code Optional error code.
-     * @return errors A new info object.
+     * This static method provides a convenient way to instantiate an `info` object,
+     * leveraging the parent `_create_error` factory method to ensure consistency.
+     *
+     * @param string $message The informational message.
+     * @param string|null $code An optional code associated with the info message.
+     * @return errors\info A new `info` object.
      */
     public static function create(
         string $message,
         ?string $code = null
     ): errors\info {
+        // Delegate to the parent's factory method, specifying 'info' as the level.
         return parent::_create_error('info', $message, $code);
     }
 
     /**
-     * Handle info message
+     * Handles the informational message.
      *
-     * Handles the info message using the parent class's error handling mechanism.
+     * This method delegates the handling of the informational message to the
+     * parent class's generic error handling mechanism, ensuring consistent
+     * processing across all error levels.
      *
-     * @return mixed Result of info message handling
+     * @return mixed The result of the parent's error handling process.
      */
     protected function _system_handle_error(): mixed {
 
+        // Call the parent's error handling method.
         return parent::_system_handle_error();
     }
 }

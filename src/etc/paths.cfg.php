@@ -16,6 +16,7 @@
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
+declare(strict_types=1);
 namespace arachi\config\path;
 
 /**
@@ -138,5 +139,6 @@ const DIR_SRC_ETC = DIR_SRC . '/etc';
 const DIR_SRC_TPL = DIR_SRC . '/tpl';
 
 
-// Return empty array as path constants are defined directly via define() and const
+// This configuration file primarily defines constants using `define()` and `const`.
+// It does not return any direct settings as an array, hence an empty array is returned.
 return [];
