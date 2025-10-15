@@ -26,7 +26,7 @@ class InfoTest extends TestCase
     public function test_info_can_be_instantiated(): void
     {
         $message = 'Test info message';
-        $info = new info($message);
+        $info = info::create(message: $message);
         
         $this->assertInstanceOf(info::class, $info);
         $this->assertEquals($message, $info->system_error_message);
@@ -45,7 +45,7 @@ class InfoTest extends TestCase
     {
         $message = 'Test info message';
         $code = 'INFO_CODE';
-        $info = new info($message, $code);
+        $info = info::create(message: $message, code: $code);
         
         $this->assertEquals($message, $info->system_error_message);
         $this->assertEquals('INFO', $info->system_error_level);
@@ -61,7 +61,7 @@ class InfoTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'Information message';
-        $info = new info($message);
+        $info = info::create(message: $message);
         $this->assertEquals($message, $info->get_message());
     }
 }

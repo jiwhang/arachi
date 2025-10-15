@@ -283,6 +283,6 @@ trait implementations {
         }
 
         // If not in passive mode and the callback failed (or didn't exist), return a critical error.
-        return new crit(message: "Cannot call callback '$callback'.");
+        return crit::create(message: "Cannot call callback '$callback'.");
     }
 }

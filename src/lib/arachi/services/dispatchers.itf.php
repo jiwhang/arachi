@@ -1,5 +1,5 @@
 <?php
-namespace arachi\helpers\dispatchers;
+namespace arachi\services\dispatchers;
 
 /**
  * Dispatchers Interface for Arachi Framework
@@ -10,7 +10,7 @@ namespace arachi\helpers\dispatchers;
  * managing and routing events or actions to appropriate handlers.
  *
  * @package Arachi
- * @subpackage Helpers.Dispatchers
+ * @subpackage Services.Dispatchers
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */

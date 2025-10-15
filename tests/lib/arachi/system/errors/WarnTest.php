@@ -26,7 +26,7 @@ class WarnTest extends TestCase
     public function test_warn_can_be_instantiated(): void
     {
         $message = 'Test warning message';
-        $warn = new warn($message);
+        $warn = warn::create(message: $message);
         
         $this->assertInstanceOf(warn::class, $warn);
         $this->assertEquals($message, $warn->system_error_message);
@@ -45,7 +45,7 @@ class WarnTest extends TestCase
     {
         $message = 'Test warning message';
         $code = 'WARN_CODE';
-        $warn = new warn($message, $code);
+        $warn = warn::create(message: $message, code: $code);
         
         $this->assertEquals($message, $warn->system_error_message);
         $this->assertEquals('WARN', $warn->system_error_level);
@@ -61,7 +61,7 @@ class WarnTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'Warning message';
-        $warn = new warn($message);
+        $warn = warn::create(message: $message);
         $this->assertEquals($message, $warn->get_message());
     }
 }

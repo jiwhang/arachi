@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\helpers\translators;
+namespace arachi\services\translators;
 
 /**
  * Translator class for Arachi framework
@@ -10,12 +10,12 @@ namespace arachi\helpers\translators;
  * functionality for parsing and translating command-line input.
  *
  * @package Arachi
- * @subpackage Helpers.Translators
+ * @subpackage Services.Translators
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\helpers\translators;
+use arachi\services\translators;
 use arachi\system;
 use arachi\system\errors\crit;
 use arachi\system\errors\error;
@@ -186,7 +186,7 @@ class translator
             !is_array($h_field = json_decode($json, TRUE)) or
             !(json_last_error() == JSON_ERROR_NONE)
         ) {
-            return new crit(message: 'Cannot translate JSON to pretty JSON.');
+            return crit::create(message: 'Cannot translate JSON to pretty JSON.');
         }
 
         return json_encode($h_field, JSON_PRETTY_PRINT);
@@ -261,7 +261,7 @@ class translator
             map_to: 'others',
             want: 'hash'
         ))) {
-            return new crit(message: 'Cannot translate resource to list.');
+            return crit::create(message: 'Cannot translate resource to list.');
         }
 
         //Loop through each objects
@@ -317,7 +317,7 @@ class translator
                     'map_to' => 'others',
                 ]
             ))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot load object field: $ao_resources->system_error_message"]);
+            return crit::create(['message' => "Cannot load object field: $ao_resources->system_error_message"]);
         }
 
         //Check loaded objects.
@@ -329,14 +329,14 @@ class translator
         //Couldn't load all resources.
         if(!empty($a_diff = array_diff($a_lines, $a_resources))) {
             if(!$h_params['b_auto_create']) {
-                return new \arachi\system\errors\crit(['message' => "Cannot load all objects: " . implode(', ', $a_diff)]);
+                return crit::create(['message' => "Cannot load all objects: " . implode(', ', $a_diff)]);
             }
             //Create the objects.
             foreach($a_diff as $diff) {
                 $o_resource= $this->get_resource_object(['type' => $h_params['resource']]);
                 $o_resource->set_field(['h_fields' => [$h_params['resource_key'] => $diff]]);
                 if(\arachi\system::system_is_error($id = $o_resource->create())) {
-                    return new \arachi\system\errors\crit(['message' => "Cannot create object: $id->system_error_message"]);
+                    return crit::create(['message' => "Cannot create object: $id->system_error_message"]);
                 }
                 $ao_resources[] = $o_resource;
             }
@@ -382,7 +382,7 @@ class translator
                     'map_to' => 'others',
                 ]
             ))) {
-            return new \arachi\system\errors\crit(['message' => "Cannot load object field: $ao_resources->system_error_message"]);
+            return crit::create(['message' => "Cannot load object field: $ao_resources->system_error_message"]);
         }
 
         return $ao_resources;
@@ -407,7 +407,7 @@ class translator
         string $local_timezone
     ) {
         if(empty($time = strtotime($date_time))) {
-            return new crit(message: "Cannot parse string '{$date_time}' to time.");
+            return crit::create(message: "Cannot parse string '{$date_time}' to time.");
         }
 
         //Convert local date time to timestamp.
@@ -440,7 +440,7 @@ class translator
         //+4 hours
         date_default_timezone_set($local_timezone);
         if(empty($time = strtotime($local_date_time))) {
-            return new error(message: "Cannot parse string '{$local_date_time}' to time.");
+            return error::create(message: "Cannot parse string '{$local_date_time}' to time.");
         }
         date_default_timezone_set($timezone);
         $date_time = date('Y-m-d H:i:s', $time);

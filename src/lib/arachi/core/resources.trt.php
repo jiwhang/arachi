@@ -93,7 +93,7 @@ trait implementations {
         // Check if the specific resource name exists within the type.
         if(empty($h_resource = $h_resource[$name])) {
             // Return a critical error if the resource is not defined.
-            return new crit(message: "Resource type / name: $type / $name is not defined by the class: " . get_class($this));
+            return crit::create(message: "Resource type / name: $type / $name is not defined by the class: " . get_class($this));
         }
 
         // If a key is provided, return the specific value associated with that key.
@@ -101,7 +101,7 @@ trait implementations {
             // Check if the key exists in the resource's configuration.
             if(!array_key_exists($key, $h_resource)) {
                 // Return a critical error if the key is not defined.
-               return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($this));
+               return  crit::create(message: "Resource key: $key is not defined by the class: " . get_class($this));
             }
             // Return the value for the given key.
             return $h_resource[$key];
@@ -110,7 +110,7 @@ trait implementations {
         // Check if the resource has a class definition (`cls`) for instantiation.
         if(empty($h_resource['cls'])) {
             // Return a critical error if 'cls' is not defined, as it's needed to create an object.
-            return new crit(message: 'Resource cls is not defined by the class: ' . get_class($this));
+            return crit::create(message: 'Resource cls is not defined by the class: ' . get_class($this));
         }
 
         // Instantiate and return the resource object, inheriting specified properties.
@@ -153,7 +153,7 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
             // Otherwise, attempt to get the provider from the process manager.
-            return new crit(message: "Cannot find provider '$provider'.");
+            return crit::create(message: "Cannot find provider '$provider'.");
         }
 
         // Get resources of the specified type from the provider.
@@ -161,7 +161,7 @@ trait implementations {
         // Check if the resource name exists within the type.
         if(empty($h_resource[$name])) {
             // Return a critical error if the resource name is not defined.
-            return new crit(message: "Resource type / name: $type /  $name is not defined by the class: " . get_class($o_provider));
+            return crit::create(message: "Resource type / name: $type /  $name is not defined by the class: " . get_class($o_provider));
         }
         $h_resource = $h_resource[$name];
 
@@ -170,7 +170,7 @@ trait implementations {
             // Check if the key exists within the resource's configuration.
             if(!array_key_exists($key, $h_resource)) {
                 // Return a critical error if the key is not defined.
-               return  new crit(message: "Resource key: $key is not defined by the class: " . get_class($o_provider));
+               return  crit::create(message: "Resource key: $key is not defined by the class: " . get_class($o_provider));
             }
             // Return the value associated with the key.
             return $h_resource[$key];
@@ -179,7 +179,7 @@ trait implementations {
         // Ensure the resource has a class (`cls`) defined for instantiation.
         if(empty($h_resource['cls'])) {
             // Return a critical error if 'cls' is not defined, as it's needed to create an object.
-            return new crit(message: 'Resource cls is not defined by the class: ' . get_class($o_provider));
+            return crit::create(message: 'Resource cls is not defined by the class: ' . get_class($o_provider));
         }
 
         // Instantiate and return the resource object with constructor parameters and inherited properties.
@@ -217,7 +217,7 @@ trait implementations {
             $o_provider = $this;
         } elseif(FALSE === ($o_provider = (new process())->system_get_process(['type' => $h_params['provider']]))) {
         //Can we find the specfied input provider?
-            return new crit(message: "Cannot find provider '{$h_params['provider']}.");
+            return crit::create(message: "Cannot find provider '{$h_params['provider']}.");
         }
 
         $argc = count($h_params) - 1;
@@ -234,7 +234,7 @@ trait implementations {
             return $o_provider->get_property(property: 'h_arachi_resources', a_keys: $h_params['a_resources']);
         }
 
-        return new crit(message: 'Failed to parse $h_params.');
+        return crit::create(message: 'Failed to parse $h_params.');
     }
     */
     /**
@@ -283,6 +283,6 @@ trait implementations {
         }
 
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse \'params\' for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return crit::create(message: 'Failed to parse \'params\' for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

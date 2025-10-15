@@ -1,5 +1,5 @@
 <?php
-namespace arachi\helpers\routers;
+namespace arachi\services\routers;
 
 /**
  * Routers Interface for Arachi Framework
@@ -10,7 +10,7 @@ namespace arachi\helpers\routers;
  * incoming requests to appropriate handlers or tasks.
  *
  * @package Arachi
- * @subpackage Helpers.Routers
+ * @subpackage Services.Routers
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */

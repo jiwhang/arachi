@@ -58,12 +58,12 @@ trait implementations {
             
             // Check if the target object has the required setter method.
             if(!method_exists($o_obj, $set_method) || !is_callable([$o_obj, $set_method])) {
-                return new crit(message: get_class($o_obj) . "->$set_method() is not callable.");
+                return crit::create(message: get_class($o_obj) . "->$set_method() is not callable.");
             }
             
             // Check if the current object has the required getter method.
             if(!method_exists($this, $get_method) || !is_callable([$this, $get_method])) {
-                return new crit(message: get_class($this) . "->$get_method() is not callable.");
+                return crit::create(message: get_class($this) . "->$get_method() is not callable.");
             }
             
             // Call the setter method on the new object with the value retrieved from the getter method of the current object.
@@ -110,7 +110,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        $slug = preg_replace('~[^\\pL\d]+~u', '-', $h_params['name']); // Replace non-alphanumeric characters with hyphens.
+        $slug = preg_replace('~[^\\pL\\d]+~u', '-', $h_params['name']); // Replace non-alphanumeric characters with hyphens.
         $slug = trim($slug, '-'); // Trim hyphens from the beginning and end.
         $slug = iconv('utf-8', 'us-ascii//TRANSLIT', $slug); // Transliterate characters.
         $slug = strtolower($slug); // Convert to lowercase.

@@ -263,7 +263,7 @@ class CritTest extends TestCase
         $this->expectExceptionMessage('must be of type string');
         
         // This should trigger a TypeError because the message must be a string
-        new crit([]);
+        crit::create([]);
         // Test direct property access
         $this->assertEquals($message, $messageProperty->getValue($mock), 'Message was not set correctly');
         $this->assertEquals('CRIT', $levelProperty->getValue($mock), 'Error level was not set to CRIT');

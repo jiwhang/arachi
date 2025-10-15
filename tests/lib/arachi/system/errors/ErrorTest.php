@@ -26,7 +26,7 @@ class ErrorTest extends TestCase
     public function test_error_can_be_instantiated(): void
     {
         $message = 'Test error message';
-        $error = new error($message);
+        $error = error::create(message: $message);
         
         $this->assertInstanceOf(error::class, $error);
         $this->assertEquals($message, $error->system_error_message);
@@ -45,7 +45,7 @@ class ErrorTest extends TestCase
     {
         $message = 'Test error message';
         $code = 'TEST_CODE';
-        $error = new error($message, $code);
+        $error = error::create(message: $message, code: $code);
         
         $this->assertEquals($message, $error->system_error_message);
         $this->assertEquals('ERROR', $error->system_error_level);
@@ -61,7 +61,7 @@ class ErrorTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'Test message';
-        $error = new error($message);
+        $error = error::create(message: $message);
         $this->assertEquals($message, $error->get_message());
     }
 }

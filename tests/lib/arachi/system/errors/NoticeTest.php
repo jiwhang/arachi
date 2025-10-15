@@ -27,7 +27,7 @@ class NoticeTest extends TestCase
     public function test_notice_can_be_instantiated(): void
     {
         $message = 'Test notice message';
-        $notice = new notice($message);
+        $notice = notice::create(message: $message);
         
         $this->assertInstanceOf(notice::class, $notice);
         $this->assertEquals($message, $notice->system_error_message);
@@ -46,7 +46,7 @@ class NoticeTest extends TestCase
     {
         $message = 'Test notice message';
         $code = 'NOTICE_CODE';
-        $notice = new notice($message, $code);
+        $notice = notice::create(message: $message, code: $code);
         
         $this->assertEquals($message, $notice->system_error_message);
         $this->assertEquals('INFO', $notice->system_error_level);
@@ -62,7 +62,7 @@ class NoticeTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'Notice message';
-        $notice = new notice($message);
+        $notice = notice::create(message: $message);
         $this->assertEquals($message, $notice->get_message());
     }
 }

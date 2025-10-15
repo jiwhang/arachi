@@ -26,7 +26,7 @@ class PhpTest extends TestCase
     public function test_php_error_can_be_instantiated(): void
     {
         $message = 'Test PHP error message';
-        $phpError = new PhpError($message);
+        $phpError = PhpError::create(message: $message);
         
         $this->assertInstanceOf(PhpError::class, $phpError);
         // PHP errors include a newline after the colon
@@ -46,7 +46,7 @@ class PhpTest extends TestCase
     {
         $message = 'Test PHP error message';
         $code = 'PHP_ERROR_CODE';
-        $phpError = new PhpError($message, $code);
+        $phpError = PhpError::create(message: $message, code: $code);
         
         // PHP errors include the code and a newline in the message when code is provided
         $this->assertEquals("{$code}:\n{$message}", $phpError->system_error_message);
@@ -63,7 +63,7 @@ class PhpTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'PHP error occurred';
-        $phpError = new PhpError($message);
+        $phpError = PhpError::create(message: $message);
         // PHP errors include a colon and newline in the message
         $this->assertEquals(":\n{$message}", $phpError->get_message());
     }

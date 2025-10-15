@@ -16,7 +16,7 @@ namespace arachi\inits\www;
 use arachi\system;
 use arachi\system\errors;
 use arachi\system\handlers\errors\crit as handler_crit;
-use arachi\helpers\dispatchers\apps\dispatcher;
+use arachi\services\dispatchers\apps\dispatcher;
 
 if(!defined('ARACHI_STARTING_DIR')) {
     define('ARACHI_STARTING_DIR', dirname(__DIR__, 7));

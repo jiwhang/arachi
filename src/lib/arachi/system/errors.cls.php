@@ -17,6 +17,7 @@ namespace arachi\system;
  */
 
 use arachi\system;
+use arachi\system\errors\crit;
 
 /**
  * Abstract error handling class for Arachi framework
@@ -113,7 +114,7 @@ abstract class errors
             return new $class_name($message, $code);
         }
 
-        return new errors\crit("Error level '$level' not found.");
+        return crit::create(message: "Error level '$level' not found.");
     }
 
     /**

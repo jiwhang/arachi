@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\helpers\dispatchers;
+namespace arachi\services\dispatchers;
 
 /**
  * Apps Dispatcher Base Class for Arachi Framework
@@ -11,12 +11,12 @@ namespace arachi\helpers\dispatchers;
  * requests to specific applications or application tasks.
  *
  * @package Arachi
- * @subpackage Helpers.Dispatchers.Apps
+ * @subpackage Services.Dispatchers.Apps
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\helpers\dispatchers;
+use arachi\services\dispatchers;
 
 /**
  * Abstract Base Class for Application Dispatchers

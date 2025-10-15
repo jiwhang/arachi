@@ -1,13 +1,13 @@
 <?php
 /**
  * Arachi Framework Core Library Functions
- * 
+ *
  * This file contains the core library functions for the Arachi PHP framework.
  * It provides essential functionality including custom autoloader implementation,
  * error handling and shutdown functions, and framework initialization utilities.
  * The autoloader supports multiple file types (classes, traits, interfaces) and
  * different namespace hierarchies for the framework architecture.
- * 
+ *
  * @package arachi
  * @subpackage lib
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
@@ -27,11 +27,11 @@ use const local\config\path\DIR;
 
 /**
  * Autoloader function for the Arachi framework
- * 
+ *
  * This function implements a custom autoloader that maps PHP class names to file paths
  * based on namespace conventions. It supports different file types (classes, traits, interfaces)
  * and different namespace hierarchies (core arachi, apps, etc.).
- * 
+ *
  * @param string|null $cls The fully qualified class name to autoload, or null to return autoload history
  * @return bool|array|errors Returns TRUE on successful autoload, FALSE if not arachi-based,
  *                          array of autoload history if $cls is null, or error object on failure
@@ -65,8 +65,8 @@ function autoload(
     /*
     // This commented-out block would handle other Arachi-based libraries
     // that define their own base directories via a constant.
-    elseif (defined("\\{"$a_namespace[0]}"}\\config\\path\\DIR_BASE")) {
-        $base_path = constant("\\{"$a_namespace[0]}"}\\config\\path\\DIR_BASE");
+    elseif (defined("\\{\"$a_namespace[0]}\"}\\config\\path\\DIR_BASE")) {
+        $base_path = constant("\\{\"$a_namespace[0]}\"}\\config\\path\\DIR_BASE");
     }
     */
     elseif($a_namespace[0] == 'apps') {
@@ -117,7 +117,7 @@ function autoload(
 
 /**
  * Shutdown function called when the script terminates
- * 
+ *
  * This function handles cleanup tasks and error reporting when the PHP script ends.
  * It checks for any fatal errors that occurred and displays profiling information
  * if enabled in the configuration.
@@ -127,7 +127,7 @@ function shutdown(): void {
     // Check for any fatal errors that occurred during script execution.
     if(!empty($h_error = error_get_last())) {
         // If a fatal error is found, create a PHP error object to log and handle it.
-        new php(message: $h_error['message'], code: "{$h_error['type']}");
+        php::create(message: $h_error['message'], code: "{$h_error['type']}");
     }
 
     // Display profiling information if the 'DISPLAY_PROFILE' flag is enabled in the environment configuration.
@@ -138,11 +138,11 @@ function shutdown(): void {
 
 /**
  * Error handler function for non-fatal PHP errors
- * 
+ *
  * This function is called by PHP's error handling system for non-fatal errors
  * (warnings, notices, etc.). It creates a php error object to log and handle
  * these errors consistently within the framework.
- * 
+ *
  * @param int $num The error number/type (E_WARNING, E_NOTICE, etc.)
  * @param string $str The error message
  * @param string $file The file where the error occurred
@@ -151,5 +151,5 @@ function shutdown(): void {
 function handle($num, $str, $file, $line): void {
 
     // Create a PHP error object to standardize error handling within the framework.
-    new php(message: $str, code: "$num");
+    php::create(message: $str, code: "$num");
 }

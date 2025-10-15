@@ -12,7 +12,7 @@ The core philosophy of Arachi revolves around a few key concepts. The framework 
 
 *   **Capabilities & Composition over Inheritance**: Functionalities are encapsulated in reusable traits known as "capabilities" (e.g., `HTTP`, `executable`, `persistable`). This is a strong example of favoring composition over deep inheritance. Classes are built by composing the functionalities they need, making the design highly modular and less rigid than a traditional inheritance hierarchy.
 
-*   **Separation of Concerns**: The framework strictly separates high-level application flow (`Apps`), business logic (`Tasks`), and reusable utilities (`Helpers`). This makes the codebase clean, maintainable, and easy to test.
+*   **Separation of Concerns**: The framework strictly separates high-level application flow (`Apps`), business logic (`Tasks`), and reusable utilities (`Services`). This makes the codebase clean, maintainable, and easy to test.
 
 *   **Structured Lifecycle (Chain of Responsibility)**: Core components follow a well-defined, ten-phase `Executable Lifecycle` (e.g., `_initialize`, `_authenticate`, `_implement`, `_complete`). This is a clear implementation of the Chain of Responsibility or Pipeline pattern, ensuring that execution is predictable and consistent.
 
@@ -61,7 +61,7 @@ The `executable` trait is defined in `.../capabilities/executable.trt.php`. Its 
 *   **Core Traits (`arachi\core`)**: These provide fundamental functionalities for handling data and services:
     *   `input`: A unified interface for accessing request data (e.g., `$_GET`, `$_POST`, CLI arguments).
     *   `output`: A structured way to collect data that will be sent in the final response.
-*   **Helpers (`arachi\helpers`)**: Utility classes that perform common framework operations.
+*   **Services (`arachi\services`)**: Utility classes that perform common framework operations.
     *   `routers`: Match incoming URLs to predefined routes.
     *   `dispatchers`: Instantiate and execute the appropriate `App` based on the router's result.
 *   **System (`arachi\system`)**: Contains essential framework services, including the error handling mechanism and process management.
@@ -213,7 +213,7 @@ This convention-based approach allows the framework to maintain a clean and orga
 
 ## Routing System
 
-The Arachi framework uses a flexible, regular-expression-based routing system, implemented in the `arachi\helpers\routers\router` class. The router is responsible for mapping an incoming HTTP request to a specific `App` or `Task`, or for determining the correct environment.
+The Arachi framework uses a flexible, regular-expression-based routing system, implemented in the `arachi\services\routers\router` class. The router is responsible for mapping an incoming HTTP request to a specific `App` or `Task`, or for determining the correct environment.
 
 The `route()` method is the heart of the system. It takes an array of route definitions and iterates through them, trying to find a match against the current request.
 
@@ -267,7 +267,7 @@ In this example:
 
 ## Dispatching System
 
-The Dispatcher is the component that glues the routing system to the execution lifecycle. After the router identifies and instantiates the correct `App` for a request, the dispatcher takes over to manage its execution. The concrete implementation is found in `arachi\helpers\dispatchers\apps\dispatcher`.
+The Dispatcher is the component that glues the routing system to the execution lifecycle. After the router identifies and instantiates the correct `App` for a request, the dispatcher takes over to manage its execution. The concrete implementation is found in `arachi\services\dispatchers\apps\dispatcher`.
 
 The `dispatch()` method orchestrates a four-step process:
 

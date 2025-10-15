@@ -16,7 +16,7 @@ use const local\config\path\DIR;
  * execution lifecycle for web applications.
  *
  * APPLICATION ARCHITECTURE:
- * ======================
+ * =====================
  * The Arachi application architecture follows a hierarchical model:
  * - Applications: Top-level components that handle request routing and environment detection
  * - Tasks: Executable units within applications that implement specific functionality
@@ -237,9 +237,9 @@ abstract class apps
         }
 
         // Instantiate a router component to handle environment-specific routing.
-        $o_router = $this->get_object(cls: '\arachi\helpers\routers\router'); 
+        $o_router = $this->get_object(cls: '\arachi\services\routers\router'); 
         // The commented-out line below shows an alternative way to get the router object from resources.
-        //Legacy approach: $this->get_resource_object(['type' => 'helpers/routers']);
+        //$o_router = $this->get_resource_object(type: 'services/routers');
 
         // Use the router to match the current request against environment routing rules.
         if(errors::is_error(
@@ -330,7 +330,7 @@ abstract class apps
         }
 
         // Obtain a router object from the resource system to perform route matching.
-        $o_router = $this->get_resource_object(type: 'helpers/routers');
+        $o_router = $this->get_resource_object(type: 'services/routers');
 
         // Use the router to match the current request against the defined task routes.
         if(errors::is_error($o_task = $o_router->route(h_routes: $h_configs['h_routes']))) {

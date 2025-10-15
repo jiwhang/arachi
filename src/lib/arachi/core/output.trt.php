@@ -60,13 +60,8 @@ trait implementations {
         }
 
         // Case 3: If two arguments (an output name and an array of output names) are provided,
-        // return the specified set of outputs. (Note: The `$output` parameter is effectively ignored here if `$a_outputs` is used).
-        if($argc == 2 and $a_outputs) {
-            return $this->get_property(property: 'h_arachi_output', a_keys: $a_outputs);
-        }
-
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return crit::create(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -101,7 +96,7 @@ trait implementations {
         }
 
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return crit::create(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -138,7 +133,7 @@ trait implementations {
         */
 
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return crit::create(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 
     /**
@@ -160,7 +155,7 @@ trait implementations {
 
         // Ensure the value to be merged is an array, as recursive merging only applies to arrays.
         if(!is_array($value)) {
-            return new crit(message: 'Only array output values can be merged');
+            return crit::create(message: 'Only array output values can be merged');
         }
 
         // Retrieve the current value of the specified output.
@@ -172,7 +167,7 @@ trait implementations {
         }
         // Ensure the existing output value is an array before attempting a recursive merge.
         if(!is_array($h_output)) {
-            return new crit(message: 'Only array output values can be merged');
+            return crit::create(message: 'Only array output values can be merged');
         }
 
         // Perform a recursive merge of the new value with the existing output and set the updated output value.

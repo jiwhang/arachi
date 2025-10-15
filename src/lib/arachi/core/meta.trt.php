@@ -86,7 +86,7 @@ trait implementations {
         }
 
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse $h_params.');
+        return crit::create(message: 'Failed to parse $h_params.');
     }
 
     /**
@@ -120,6 +120,6 @@ trait implementations {
         }
 
         // If parameters are invalid or do not match expected patterns, return a critical error.
-        return new crit(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
+        return crit::create(message: 'Failed to parse params for ' . get_called_class() . '::' . __METHOD__ . '()');
     }
 }

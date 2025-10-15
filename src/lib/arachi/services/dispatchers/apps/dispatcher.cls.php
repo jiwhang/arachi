@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\helpers\dispatchers\apps;
+namespace arachi\services\dispatchers\apps;
 
 /**
  * Import statements for the dispatcher class
@@ -13,8 +13,8 @@ namespace arachi\helpers\dispatchers\apps;
  * - Process management for application registration
  * - Path constants for configuration loading
  */
-use arachi\helpers\dispatchers\apps;
-use arachi\helpers\routers\router;
+use arachi\services\dispatchers\apps;
+use arachi\services\routers\router;
 use arachi\system;
 use arachi\system\errors;
 use arachi\system\processes\process;
@@ -29,7 +29,7 @@ use const local\config\path\DIR;
  * configurations and routing to executing the appropriate application handler.
  *
  * @package Arachi
- * @subpackage Helpers.Dispatchers.Apps
+ * @subpackage Services.Dispatchers.Apps
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\helpers\routers;
+namespace arachi\services\routers;
 
 /**
  * HTTP Router Implementation
@@ -15,14 +15,14 @@ namespace arachi\helpers\routers;
  * - Routes requests to appropriate handler objects or returns target information
  * - Supports both object instantiation and direct value returns based on configuration
  *
- * @package arachi\helpers
+ * @package arachi\services
  * @subpackage routers
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
  */
 
 use arachi\apps;
-use arachi\helpers\routers;
+use arachi\services\routers;
 use arachi\system\errors;
 use arachi\tasks;
 

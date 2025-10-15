@@ -26,7 +26,7 @@ class DebugTest extends TestCase
     public function test_debug_can_be_instantiated(): void
     {
         $message = 'Test debug message';
-        $debug = new debug($message);
+        $debug = debug::create(message: $message);
         
         $this->assertInstanceOf(debug::class, $debug);
         $this->assertEquals($message, $debug->system_error_message);
@@ -45,7 +45,7 @@ class DebugTest extends TestCase
     {
         $message = 'Test debug message';
         $code = 'DEBUG_CODE';
-        $debug = new debug($message, $code);
+        $debug = debug::create(message: $message, code: $code);
         
         $this->assertEquals($message, $debug->system_error_message);
         $this->assertEquals('DEBUG', $debug->system_error_level);
@@ -61,7 +61,7 @@ class DebugTest extends TestCase
     public function test_get_message_returns_correct_message(): void
     {
         $message = 'Debug message';
-        $debug = new debug($message);
+        $debug = debug::create(message: $message);
         $this->assertEquals($message, $debug->get_message());
     }
 }
