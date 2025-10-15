@@ -102,15 +102,34 @@ class system implements system\contracts {
     /**
      * Registers a system component with the framework.
      *
-     * This method is intended to be overridden by derived classes to implement
-     * specific registration logic for different system components. In the base
-     * class, it serves as a placeholder.
+     * This method provides a generic way to register various components,
+     * such as processes, handlers, or other services, into the system's
+     * static registry for global access.
      *
-     * @return bool|errors TRUE on successful registration, or an error object if registration fails.
+     * @param string $type The type of component to register (e.g., 'process', 'handler').
+     * @param string $name The name or key to identify the component.
+     * @param mixed $value The component itself to register (e.g., an object, a callable).
+     * @return void
      */
-    public static function register() {
-        // This method is a placeholder for component-specific registration logic.
-        // Derived classes should implement their own registration process here.
+    public static function register(
+        string $type,
+        string $name,
+        mixed $value
+    ): void {
+        switch($type) {
+            case 'process':
+                self::$ho_processes[$name] = $value;
+                break;
+            case 'handler':
+                if (is_callable($value) && str_contains($name, '\\')) {
+                    $a_name = explode('\\', $name);
+                    $code = array_pop($a_name);
+                    $level = implode('\\', $a_name);
+                    self::set_handler($level, $value, $code);
+                }
+                break;
+            // Add other component types here in the future.
+        }
     }
 
     /**
@@ -297,7 +316,7 @@ class system implements system\contracts {
 
         // Convert the code to uppercase for consistent indexing.
         $code = strtoupper($code);
-        // Register the new handler for the specified level and code.
+        // Register the new handler for the specified le
         self::$h_handlers[$level][$code] = $handler;
 
         /*

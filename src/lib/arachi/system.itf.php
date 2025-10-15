@@ -32,12 +32,16 @@ interface contracts {
     /**
      * Registers a system component with the framework.
      *
-     * This method is intended to be implemented by concrete system components
-     * to define their registration logic within the framework.
+     * This method provides a generic way to register various components,
+     * such as processes, handlers, or other services, into the system's
+     * static registry for global access.
      *
-     * @return bool|errors TRUE on successful registration, or an error object if registration fails.
+     * @param string $type The type of component to register (e.g., 'process', 'handler').
+     * @param string $name The name or key to identify the component.
+     * @param mixed $value The component itself to register (e.g., an object, a callable).
+     * @return void
      */
-    public static function register();
+    public static function register(string $type, string $name, mixed $value): void;
 
     /**
      * Checks if the given argument is an instance of `arachi\system\errors\error`.

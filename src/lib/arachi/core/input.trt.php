@@ -51,7 +51,7 @@ trait implementations {
         if($provider == 'self') {
             // If 'self' is specified, the current object is the provider.
             $o_provider = $this;
-        } elseif(FALSE === ($o_provider = (new process())->get_process(type: $provider))) {
+        } elseif(FALSE === ($o_provider = process::get_process(type: $provider))) {
             // Otherwise, attempt to get the provider from the process manager.
             return errors\crit::create(message: "Cannot find provider '$provider.");
         }

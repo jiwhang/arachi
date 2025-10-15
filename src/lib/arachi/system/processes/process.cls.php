@@ -37,17 +37,35 @@ class process
      * provided, the object is stored for later retrieval by its type identifier.
      *
      * @param string|null $type The type identifier for the process (e.g., 'http_request', 'background_job').
-     * @param object|null $o_process The actual process object to register.
+     * @param object|null $process The actual process object to register.
      * @return void
      */
     function __construct(
         ?string $type = NULL,
-        ?object $o_process = NULL,
+        ?object $process = NULL,
     ) {
 
         // If both a process object and a type are provided, register the process.
-        if($o_process and $type) {
-            self::$ho_processes[$type] = $o_process; // Store the process object in the static registry.
+        if($process and $type) {
+            self::$ho_processes[$type] = $process; // Store the process object in the static registry.
         }
+    }
+
+    /**
+     * Static factory method to create and register a new process instance.
+     *
+     * This method provides a convenient way to create and register a process
+     * in a single, expressive call. It instantiates a new `process` object,
+     * passing the type and process object to the constructor for registration.
+     *
+     * @param string $type The type identifier for the process.
+     * @param object $process The actual process object to register.
+     * @return process The newly created process instance.
+     */
+    public static function create(
+        string $type,
+        object $process,
+    ): process {
+        return new self(type: $type, process: $process);
     }
 }

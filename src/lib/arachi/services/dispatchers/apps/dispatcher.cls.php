@@ -132,9 +132,9 @@ class dispatcher
         // Register the application object with the system's process manager.
         // This allows other parts of the framework to access the active application
         // as a controller, resource provider, and input provider.
-        new process(type: 'controller', o_process: $o_app);
-        new process(type: 'resource_provider', o_process: $o_app);
-        new process(type: 'input_provider', o_process: $o_app);
+        system::register(type: 'process', name: 'controller', value: $o_app);
+        system::register(type: 'process', name: 'resource_provider', value: $o_app);
+        system::register(type: 'process', name: 'input_provider', value: $o_app);
 
         // Execute the application's main logic.
         $o_app->execute();
