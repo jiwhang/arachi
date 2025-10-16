@@ -1,10 +1,6 @@
 <?php
-use function arachi\lib\autoload;
-
-$o_system = new system;
-$ah_summaries = $o_system->get_summary();
-$ah_errors = $o_system->get_error();
-$ah_exceptions = $o_system->get_exception();
+$ah_summaries = system::get_summary();
+$ah_errors = system::get_error();
 ?>
 
 <!-- Profile Activator Icon -->
@@ -284,49 +280,7 @@ $ah_exceptions = $o_system->get_exception();
                 </div>
             </details>
 
-            <details open>
-                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg> Exceptions</summary>
-                <div class="content">
-                    <?php 
-                    $has_exceptions = false;
-                    foreach(['CRIT', 'ERROR', 'WARN', 'NOTICE', 'INFO', 'DEBUG'] as $level) : 
-                        if(!empty($ah_exceptions[$level])) : 
-                            $has_exceptions = true;
-                    ?>
-                            <h3 class="level-<?= $level ?>"><?= $level ?></h3>
-                            <ul>
-                                <?php foreach($ah_exceptions[$level] as $h_exception): ?>
-                                    <li>
-                                        <div><?= nl2br(htmlspecialchars($h_exception['message'])) ?></div>
-                                        <?php if(!empty($h_exception['code'])): ?>
-                                            <div><span class="code-block">Code: <?= $h_exception['code'] ?></span></div>
-                                        <?php endif; ?>
-                                        <?php if(!empty($h_exception['ah_stack'])) : ?>
-                                            <div class="stack-trace">
-                                                <strong>Stack Trace:</strong>
-                                                <ul>
-                                                    <?php foreach($h_exception['ah_stack'] as $h_trace) : ?>
-                                                        <li>
-                                                            <?= htmlspecialchars($h_trace['file'] ?? '[internal function]') ?>:<?= htmlspecialchars($h_trace['line'] ?? 'N/A') ?>
-                                                            <br>
-                                                            <em><?= htmlspecialchars($h_trace['class'] ?? '' ) ?><?= htmlspecialchars($h_trace['type'] ?? '' ) ?><?= htmlspecialchars($h_trace['function'] ?? '' ) ?>()</em>
-                                                        </li>
-                                                    <?php endforeach; ?>
-                                                </ul>
-                                            </div>
-                                        <?php endif; ?>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                    <?php 
-                        endif; 
-                    endforeach; 
-                    if (!$has_exceptions) : 
-                    ?>
-                        <p class="empty-message">No exceptions to display.</p>
-                    <?php endif; ?>
-                </div>
-            </details>
+
 
             <details>
                 <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg> Summaries (<?= count($ah_summaries ?? []) ?>)</summary>

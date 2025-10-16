@@ -39,6 +39,7 @@ class summary
      * @param string $message The summary message to record.
      * @param object|null $o_obj An optional object to associate with this summary. Its class name will be recorded.
      */
+    /*
     public function __construct(
         string $message,
         ?object $o_obj = NULL,
@@ -47,6 +48,7 @@ class summary
         // Delegate the actual writing of the summary message to the static `write` method.
         self::write(o_obj: $o_obj, message: $message);
     }
+    */
 
     /**
      * Writes a summary message for a given object.

@@ -63,7 +63,7 @@ trait implementations {
      * @param bool $b_keep_errors Whether to enable keeping records of errors. Defaults to TRUE.
      * @param bool $b_keep_summaries Whether to enable keeping records of summaries. Defaults to TRUE.
      */
-    public function __construct(
+    private function __construct(
         $b_keep_errors = TRUE,
         $b_keep_summaries = TRUE,
     ) {
@@ -433,7 +433,7 @@ trait implementations {
      *
      * @return array<string, array{name: string, a_messages: array<string>}> An array of all recorded summaries.
      */
-    public function get_summary() : array {
+    public static function get_summary() : array {
 
         // Return the static array containing all recorded summaries.
         return self::$ah_summaries;
@@ -456,7 +456,7 @@ trait implementations {
      *     }>
      * }>> An associative array of errors, grouped by error level.
      */
-    public function get_error() : array {
+    public static function get_error() : array {
 
         // Return the static array containing all recorded errors.
         return self::$ah_errors;

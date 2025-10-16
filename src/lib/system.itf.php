@@ -136,7 +136,7 @@ interface contracts {
      *
      * @return array<string, array{name: string, a_messages: array<string>}> An array of all recorded summaries.
      */
-    public function get_summary() : array;
+    public static function get_summary() : array;
 
     /**
      * Retrieves all recorded errors, categorized by their level.
@@ -155,7 +155,7 @@ interface contracts {
      *     }> 
      * }>> An associative array of errors, grouped by error level.
      */
-    public function get_error() : array;
+    public static function get_error() : array;
 
     /**
      * Retrieves all recorded exceptions, categorized by their level.
