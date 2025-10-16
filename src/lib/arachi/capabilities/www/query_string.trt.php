@@ -16,7 +16,7 @@ namespace arachi\capabilities\www\query_string;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
+use system\errors;
 
 trait implementations {
 

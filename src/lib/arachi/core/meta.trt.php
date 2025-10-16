@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace arachi\core\meta;
 
-use arachi\system\errors;
-use arachi\system\errors\crit;
+use system\errors;
+use system\errors\crit;
 
 /**
  * Meta Data Management Trait Implementations

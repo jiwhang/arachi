@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system\processes;
+namespace system\processes;
 
 /**
  * Process Management Class for Arachi Framework
@@ -16,7 +16,7 @@ namespace arachi\system\processes;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\processes;
+use system\processes;
 
 /**
  * Process Class

@@ -1,5 +1,5 @@
 <?php
-namespace arachi\system\summaries;
+namespace system\summaries;
 
 /**
  * Interface for summary components in the Arachi framework.

@@ -13,10 +13,10 @@
  */
 namespace arachi\inits\www;
 
-use arachi\system;
-use arachi\system\errors;
-use arachi\system\handlers\errors\crit as handler_crit;
-use arachi\services\dispatchers\apps\dispatcher;
+use system;
+use system\errors;
+use system\handlers\errors\crit as handler_crit;
+use arachi\services\dispatchers\apps\www\dispatcher;
 
 if(!defined('ARACHI_STARTING_DIR')) {
     define('ARACHI_STARTING_DIR', dirname(__DIR__, 7));
@@ -39,7 +39,7 @@ if(!defined('ARACHI_DIR')) {
  */
 function setup_handlers() {
 
-    $http_handler_lib_default = ARACHI_DIR . '/src/lib/handlers/http.lib.php';
+    $http_handler_lib_default = ARACHI_DIR . '/src/lib/arachi/handlers/http.lib.php';
     $b_default_http_handlers_loaded = FALSE;
     foreach(['503', '404'] as $code) {
         if(empty($GLOBALS['arachi']['handlers']['http'][$code])) {

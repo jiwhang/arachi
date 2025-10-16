@@ -1,5 +1,5 @@
 <?php
-namespace arachi\system\errors;
+namespace system\errors;
 
 /**
  * Interface for error handling in the Arachi framework.

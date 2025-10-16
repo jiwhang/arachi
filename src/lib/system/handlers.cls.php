@@ -14,9 +14,8 @@ declare(strict_types=1);
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-namespace arachi\system;
+namespace system;
 
-use arachi\system;
 
 /**
  * Abstract Base Class for System Handlers
@@ -27,6 +26,6 @@ use arachi\system;
  * implementing specific event or error handling logic.
  */
 abstract class handlers
-    extends system {
+    extends \system {
 
 }

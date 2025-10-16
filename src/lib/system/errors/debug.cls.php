@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system\errors;
+namespace system\errors;
 
 /**
  * Debug Error Class for Arachi Framework
@@ -15,7 +15,7 @@ namespace arachi\system\errors;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
+use system\errors;
 
 /**
  * Debug Class

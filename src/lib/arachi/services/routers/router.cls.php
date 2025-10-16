@@ -23,7 +23,7 @@ namespace arachi\services\routers;
 
 use arachi\apps;
 use arachi\services\routers;
-use arachi\system\errors;
+use system\errors;
 use arachi\tasks;
 
 /**
@@ -33,7 +33,7 @@ use arachi\tasks;
  * It uses a set of predefined rules to determine which application or task
  * should handle an incoming web request.
  */
-class router extends routers {
+class router extends \arachi\services\routers {
 
     /**
      * Extracts path information from the HTTP request based on a specified source type.

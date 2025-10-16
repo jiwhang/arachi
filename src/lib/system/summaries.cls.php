@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system;
+namespace system;
 
 /**
  * Summaries Base Class for Arachi Framework
@@ -16,7 +16,6 @@ namespace arachi\system;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system;
 
 /**
  * Abstract Base Class for Summary Components
@@ -27,7 +26,7 @@ use arachi\system;
  * collecting and reporting application summaries.
  */
 abstract class summaries
-    extends system
-    implements system\summaries\contracts {
+    extends \system
+    implements summaries\contracts {
 
 }

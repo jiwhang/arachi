@@ -40,7 +40,7 @@ if(!defined('ARACHI_DIR')) {
  * so critical that we have a dedicated error handler here just in case it fails,
  * to prevent a "white screen of death" (WSOD).
  */
-$www_init_lib =  ARACHI_DIR . '/src/lib/inits/www.lib.php';
+$www_init_lib =  ARACHI_DIR . '/src/lib/arachi/inits/www.lib.php';
 if(FALSE === include_once($www_init_lib)) {
     // If the init library is missing, we can't use the standard error system.
     // Define a minimal, inline 503 handler as a last resort.

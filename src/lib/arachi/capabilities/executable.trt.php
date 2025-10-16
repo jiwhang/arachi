@@ -2,9 +2,9 @@
 declare(strict_types=1);
 namespace arachi\capabilities\executable;
 
-use arachi\system;
-use arachi\system\errors;
-use arachi\system\summaries\summary;
+use system;
+use system\errors;
+use system\summaries\summary;
 
 /**
  * Executable Capabilities Trait Implementations

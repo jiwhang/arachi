@@ -1,13 +1,12 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system\summaries;
+namespace system\summaries;
 
 /**
  * Summary Class for Arachi Framework
  *
  * This file defines the `summary` class, which is responsible for collecting
- * and managing high-level summaries of events or messages within the Arachi framework.
- * It extends the base `system\summaries` class and provides a mechanism to
+ * and managing high-level summaries of events or messages within the Arachi framework. It extends the base `system\summaries` class and provides a mechanism to
  * associate messages with specific objects, useful for debugging and monitoring
  * application execution flow.
  *
@@ -17,7 +16,7 @@ namespace arachi\system\summaries;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system;
+use system\summaries;
 
 /**
  * Summary Class
@@ -28,7 +27,7 @@ use arachi\system;
  * class names and a list of messages for each object.
  */
 class summary
-    extends system\summaries {
+    extends summaries {
 
     /**
      * Creates a new summary instance.

@@ -16,8 +16,9 @@ namespace arachi\core\input;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
-use arachi\system\processes\process;
+use system;
+use system\errors;
+use system\processes\process;
 
 trait implementations {
 
@@ -51,7 +52,7 @@ trait implementations {
         if($provider == 'self') {
             // If 'self' is specified, the current object is the provider.
             $o_provider = $this;
-        } elseif(FALSE === ($o_provider = process::get_process(type: $provider))) {
+        } elseif(FALSE === ($o_provider = system::get_registered(type: 'process', name: $provider))) {
             // Otherwise, attempt to get the provider from the process manager.
             return errors\crit::create(message: "Cannot find provider '$provider.");
         }

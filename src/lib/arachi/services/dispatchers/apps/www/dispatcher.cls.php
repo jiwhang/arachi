@@ -1,35 +1,34 @@
 <?php
 declare(strict_types=1);
-namespace arachi\services\dispatchers\apps;
+namespace arachi\services\dispatchers\apps\www;
 
 /**
  * Import statements for the dispatcher class
  *
  * These imports bring in the necessary components for the dispatcher's functionality:
- * - Base classes (apps) for inheritance
+ * - Base classes (www) for inheritance
  * - Router component for request mapping
  * - System utilities for general functionality
  * - Error classes for structured error handling
  * - Process management for application registration
  * - Path constants for configuration loading
  */
-use arachi\services\dispatchers\apps;
+use arachi\services\dispatchers\apps\www;
 use arachi\services\routers\router;
-use arachi\system;
-use arachi\system\errors;
-use arachi\system\processes\process;
+use system;
+use system\errors;
 use const arachi\config\path\DIR_SRC_ETC;
 use const local\config\path\DIR;
 /**
- * Apps Dispatcher Class for Arachi Framework
+ * WWW Apps Dispatcher Class for Arachi Framework
  *
  * This file defines the `dispatcher` class, which is responsible for handling
- * application-level requests within the Arachi framework. It extends the base
- * `apps` class and orchestrates the entire request lifecycle, from loading
+ * web application-level requests within the Arachi framework. It extends the base
+ * `www` class and orchestrates the entire request lifecycle, from loading
  * configurations and routing to executing the appropriate application handler.
  *
  * @package Arachi
- * @subpackage Services.Dispatchers.Apps
+ * @subpackage Services.Dispatchers.Apps.Www
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
@@ -37,15 +36,15 @@ use const local\config\path\DIR;
 use const local\config\path\DIR_ETC;
 
 /**
- * Application Dispatcher Class
+ * WWW Application Dispatcher Class
  *
- * This class extends the abstract `apps` dispatcher and provides the concrete
+ * This class extends the abstract `www` dispatcher and provides the concrete
  * implementation for dispatching web requests to the correct application handler.
  * It manages the loading of routes and resources, uses a router to map URLs to
  * applications, and registers applications as system processes.
  */
 class dispatcher
-    extends apps {
+    extends www {
 
     /**
      * Dispatches incoming requests to the appropriate application handlers.
@@ -99,7 +98,7 @@ class dispatcher
         }
         */
 
-        // Load local routes configuration. This file maps URLs to application handlers.
+        // Load local routes configuration. This file maps URLs to apps.
         if(!($h_routes = include_once($route_cfg = DIR_ETC . '/routes.cfg.php'))) {
             return errors\crit::create(message: "Cannot load routes: '$route_cfg'.");
         }
@@ -114,10 +113,11 @@ class dispatcher
 
         // Instantiate the router component to handle URL matching.
         $o_router = new router;
+        //system::request_sevice(type: 'routers', name: 'router');
 
         // Map the incoming request to an application based on the loaded routes.
         if(system::is_error($o_app = $o_router->route(h_routes: $h_routes))) {
-            return $o_app; // If routing fails, return the error object.
+            return $o_app; // If routing fails, return the error object. 
         } 
 
         // Handle non-Arachi applications (e.g., legacy scripts or simple PHP files).

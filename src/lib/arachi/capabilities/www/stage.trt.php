@@ -16,7 +16,7 @@ namespace arachi\capabilities\www\stage;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
+use system\errors;
 
 trait implementations {
 

@@ -1,5 +1,4 @@
 <?php
-use arachi\system;
 use function arachi\lib\autoload;
 
 $o_system = new system;

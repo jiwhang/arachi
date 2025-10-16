@@ -16,9 +16,9 @@ namespace arachi\services\translators;
  */
 
 use arachi\services\translators;
-use arachi\system;
-use arachi\system\errors\crit;
-use arachi\system\errors\error;
+use system;
+use system\errors\crit;
+use system\errors\error;
 
 class translator
     extends translators {

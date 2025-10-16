@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system\errors;
+namespace system\errors;
 
-use \arachi\system\errors;
+use \system\errors;
 /**
  * PHP Error Handler Class
  * 

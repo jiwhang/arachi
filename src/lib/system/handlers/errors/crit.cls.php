@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace arachi\system\handlers\errors;
+namespace system\handlers\errors;
 
-use arachi\system\handlers\errors;
+use system\handlers\errors;
 
 /**
  * Critical Error Handler Class

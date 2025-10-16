@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace arachi\capabilities\http;
 
-use arachi\system\errors;
+use system\errors;
 
 /**
  * HTTP Capabilities Trait Implementations

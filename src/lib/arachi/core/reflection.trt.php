@@ -16,8 +16,8 @@ namespace arachi\core\reflection;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
-use arachi\system\summaries\summary;
+use system\errors\crit;
+use system\summaries\summary;
 use ReflectionClass;
 
 trait implementations {

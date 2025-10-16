@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use arachi\system\errors;
+use system\errors;
 use arachi\core;
 
 /**

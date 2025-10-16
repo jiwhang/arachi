@@ -16,7 +16,7 @@ namespace arachi\core\helper;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors\crit;
+use system\errors\crit;
 
 trait implementations {
 
@@ -44,7 +44,7 @@ trait implementations {
         /*
         // This commented-out block shows how to check if a class is instantiable before creating an object.
         if(!$this->is_instantiable(['cls' => $h_params['cls']])) {
-            return new \arachi\system\errors\crit(['message' => "Cannnot instantiate: {$h_params['cls']}"]);
+            return new \system\errors\crit(['message' => "Cannnot instantiate: {$h_params['cls']}"]);
         }
         */
 
@@ -93,7 +93,7 @@ trait implementations {
 
         $this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
 
-        return new \arachi\system\errors\crit(['message' => "Cannot create a wording for: format: {$h_params['format']}:, name{$h_params['name']}"]);
+        return new \system\errors\crit(['message' => "Cannot create a wording for: format: {$h_params['format']}:, name{$h_params['name']}"]);
     }
 
     // The `arachi_create_slug` method (commented out) would typically generate a URL-friendly

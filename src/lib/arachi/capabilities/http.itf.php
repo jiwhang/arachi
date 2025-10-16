@@ -15,7 +15,7 @@ namespace arachi\capabilities\http;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
+use system\errors;
 
 /**
  * HTTP Contracts Interface

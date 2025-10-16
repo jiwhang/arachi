@@ -18,9 +18,9 @@ declare(strict_types=1);
 
 namespace arachi\lib;
 
-use arachi\system\errors;
-use arachi\system\errors\crit;
-use arachi\system\errors\php;
+use system\errors;
+use system\errors\crit;
+use system\errors\php;
 use const arachi\config\path\DIR_SRC_LIB;
 use const arachi\config\path\DIR_SRC_TPL;
 use const local\config\path\DIR;
@@ -58,10 +58,11 @@ function autoload(
     $a_namespace = explode('\\', $cls);
 
     // Determine the base directory path based on the root namespace.
-    if($a_namespace[0] == 'arachi') {
+    if($a_namespace[0] == 'arachi' || $a_namespace[0] == 'system') {
         // Core Arachi framework library files are located in DIR_SRC_LIB.
         $base_path = DIR_SRC_LIB;
     }
+
     /*
     // This commented-out block would handle other Arachi-based libraries
     // that define their own base directories via a constant.

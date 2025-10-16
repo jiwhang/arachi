@@ -2,7 +2,7 @@
 
 namespace arachi\core\meta;
 
-use arachi\system\errors;
+use system\errors;
 
 /**
  * Meta Data Management Interface for Arachi Framework

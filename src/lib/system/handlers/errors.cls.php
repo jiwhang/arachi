@@ -14,10 +14,10 @@ declare(strict_types=1);
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-namespace arachi\system\handlers;
+namespace system\handlers;
 
-use arachi\system\handlers;
-use arachi\system\errors as arachi_errors;
+use system\handlers;
+use system\errors as arachi_errors;
 
 /**
  * Error Handlers Class

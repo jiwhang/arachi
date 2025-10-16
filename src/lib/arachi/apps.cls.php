@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace arachi;
 
 use arachi;
-use arachi\system\errors;
+use system\errors;
 use arachi\tasks\www;
 use const local\config\path\DIR;
 
@@ -124,7 +124,7 @@ abstract class apps
             foreach($a_paths as $path) {
                 $config_file = \local\config\path\DIR_BASE . "/$path.cfg.php";
                 if(FALSE === ($ah_configs[] = include_once($config_file))) {
-                    return new \arachi\system\errors\crit(['message' => "Cannot include domain config file: '$config_file'"]);
+                    return new \system\errors\crit(['message' => "Cannot include domain config file: '$config_file'"]);
                 }
             }
 

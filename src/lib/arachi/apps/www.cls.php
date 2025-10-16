@@ -16,9 +16,9 @@ declare(strict_types=1);
 namespace arachi\apps;
 
 use arachi\apps;
-use arachi\system;
-use arachi\system\errors;
-use arachi\system\summaries\summary;
+use system;
+use system\errors;
+use system\summaries\summary;
 use arachi\capabilities;
 
 /**

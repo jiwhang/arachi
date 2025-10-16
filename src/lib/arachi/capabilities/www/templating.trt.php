@@ -17,8 +17,8 @@ namespace arachi\capabilities\www\templating;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
-use arachi\system\summaries\summary;
+use system\errors;
+use system\summaries\summary;
 
 trait implementations {
 

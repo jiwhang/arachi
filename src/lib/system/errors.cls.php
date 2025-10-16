@@ -1,5 +1,5 @@
 <?php
-namespace arachi\system;
+namespace system;
 
 /**
  * Base error handling class for Arachi framework
@@ -16,8 +16,8 @@ namespace arachi\system;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system;
-use arachi\system\errors\crit;
+//use system;
+use system\errors\crit;
 
 /**
  * Abstract error handling class for Arachi framework
@@ -37,7 +37,7 @@ use arachi\system\errors\crit;
  * @extends \arachi\system
  */
 abstract class errors
-    extends system
+    extends \system
     implements errors\contracts {
 
     /**
@@ -164,18 +164,20 @@ abstract class errors
         $error_level = strtolower($this->system_error_level);
         $method = "arachi_handle_$error_level";
         if(
-            $o_controller = self::get_process(type: 'controller') and
+            $o_controller = self::get_registered(type: 'process', name: 'controller') and
             method_exists($o_controller, $method)
         ) {
             return $o_controller->$method();
         }
 
-        $error_code = NULL;
+        $handler_name = 'error\\' . $error_level;
         if($this->system_error_code) {
-            $error_code = strtoupper($this->system_error_code);
+            $handler_name .= '\\' . strtoupper($this->system_error_code);
+        } else {
+            $handler_name .= '\\DEFAULT';
         }
 
-        if($f_handler = self::get_handler(level: $error_level, code: $error_code)) {
+        if($f_handler = self::get_registered(type: 'handler', name: $handler_name)) {
             return $f_handler();
         }
 

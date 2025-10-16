@@ -16,7 +16,7 @@ namespace arachi\services\routers;
  */
 
 use arachi\apps;
-use arachi\system\errors;
+use system\errors;
 use arachi\tasks;
 
 /**

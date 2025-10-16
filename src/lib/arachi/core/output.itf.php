@@ -15,7 +15,7 @@ namespace arachi\core\output;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use arachi\system\errors;
+use system\errors;
 
 /**
  * Output Management Contracts Interface
