@@ -371,7 +371,7 @@ trait implementations {
         if(empty($h_meta['business_type'])) {
             return FALSE; 
             // The commented-out line below shows how a critical error could be returned instead.
-            //return new \arachi\system\errors\crit(['message' => "Associated business object not defined."]);
+            //return new \system\errors\crit(['message' => "Associated business object not defined."]);
         }
 
         // Retrieve the business object from the resource system based on its type and name.

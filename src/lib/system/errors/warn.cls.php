@@ -15,7 +15,7 @@ use system\errors;
  * @subpackage system\errors
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @see arachi\system\errors
+ * @see system\errors
  */
 /**
  * Warning Class

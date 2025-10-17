@@ -161,7 +161,7 @@ abstract class arachi
      * @return bool|errors TRUE on successful property update, or a critical error object on failure.
      * @see \arachi\core\properties\implementations::property_exists()
      * @see \arachi\core\properties\implementations::set_property()
-     * @see \arachi\system\errors\crit For error handling.
+     * @see \system\errors\crit For error handling.
      */
     public function __set(string $name, mixed $value) {
 

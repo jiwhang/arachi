@@ -63,7 +63,7 @@ interface contracts {
     public static function get_registered(string $type, string $name): mixed;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\error`.
+     * Checks if the given argument is an instance of `system\errors\error`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `error`.
@@ -74,7 +74,7 @@ interface contracts {
     public static function is_error(mixed $m_arg) : bool|errors\error;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\warn`.
+     * Checks if the given argument is an instance of `system\errors\warn`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `warn`.
@@ -85,7 +85,7 @@ interface contracts {
     public static function is_warning(mixed $m_arg) : bool|errors\warn;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\notice`.
+     * Checks if the given argument is an instance of `system\errors\notice`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `notice`.
@@ -96,7 +96,7 @@ interface contracts {
     public static function is_notice(mixed $m_arg) : bool|errors\notice;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\info`.
+     * Checks if the given argument is an instance of `system\errors\info`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `info`.
@@ -107,7 +107,7 @@ interface contracts {
     public static function is_info(mixed $m_arg) : bool|errors\info;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\debug`.
+     * Checks if the given argument is an instance of `system\errors\debug`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `debug`.
@@ -118,7 +118,7 @@ interface contracts {
     public static function is_debug(mixed $m_arg) : bool|errors\debug;
 
     /**
-     * Checks if the given argument is an instance of `arachi\system\errors\crit`.
+     * Checks if the given argument is an instance of `system\errors\crit`.
      *
      * This utility method provides a standardized way to determine if a variable
      * holds a framework-specific error object of type `crit`.

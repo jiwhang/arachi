@@ -4,17 +4,20 @@ $ah_errors = system::get_error();
 ?>
 
 <!-- Profile Activator Icon -->
-<div id="arachi-profile-activator" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background-color: #333; color: #fff; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 1px solid #444;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28px" height="28px">
-        <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61-.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
-    </svg>
+<div id="arachi-profile-activator" style="position: fixed; bottom: 20px; right: 20px; z-index: 10001; background-color: #333; color: #fff; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.3); border: 1px solid #444; transition: background-color 0.3s;">
+    <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 0 24 24" width="28px" fill="#FFFFFF"><path d="M0 0h24v24H0z" fill="none"/><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6.3 6.3 9 1.8 4.5C.7 6.9 1.1 9.9 3.1 11.9c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.4-.4.4-1 0-1.4z"/></svg>
 </div>
 
 <!-- Profile Overlay -->
 <div id="arachi-profile-overlay">
-    <span id="arachi-profile-closer" style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #fff;">&times;</span>
 
     <style>
+        #arachi-profile-activator.active svg {
+            fill: #a6d5ff;
+        }
+        #arachi-profile-activator.active {
+            background-color: #555;
+        }
         #arachi-profile-overlay {
             position: fixed;
             top: 20px;
@@ -29,7 +32,7 @@ $ah_errors = system::get_error();
             border-radius: 5px;
             box-shadow: 0 0 20px rgba(0,0,0,0.5);
             border: 1px solid #3c3c3c;
-            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out, visibility 0s 0.4s;
             transform: translateY(105%);
             opacity: 0;
             visibility: hidden;
@@ -38,6 +41,7 @@ $ah_errors = system::get_error();
             transform: translateY(0);
             opacity: 1;
             visibility: visible;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
         }
 
         /* Styles for the overlay content */
@@ -147,7 +151,7 @@ $ah_errors = system::get_error();
 
     </style>
 
-    <h1>Arachi Debug Profile</h1>
+    <h1>Arachi Profile</h1>
 
     <div class="profile-container">
         <div class="side-pane">
@@ -214,7 +218,7 @@ $ah_errors = system::get_error();
             </details>
 
             <details>
-                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg> Environment</summary>
+                <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61-.25-1.17-.59-1.69-.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69-.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg> Environment</summary>
                 <div class="content">
                     <h3>PHP Information</h3>
                     <ul>
@@ -400,13 +404,9 @@ $ah_errors = system::get_error();
 <script>
     const overlay = document.getElementById('arachi-profile-overlay');
     const activator = document.getElementById('arachi-profile-activator');
-    const closer = document.getElementById('arachi-profile-closer');
 
     activator.addEventListener('click', function() {
-        overlay.classList.add('active');
-    });
-
-    closer.addEventListener('click', function() {
-        overlay.classList.remove('active');
+        overlay.classList.toggle('active');
+        activator.classList.toggle('active');
     });
 </script>

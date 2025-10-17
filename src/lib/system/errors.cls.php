@@ -34,7 +34,7 @@ use system\errors\crit;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  *
- * @extends \arachi\system
+ * @extends \system
  */
 abstract class errors
     extends \system

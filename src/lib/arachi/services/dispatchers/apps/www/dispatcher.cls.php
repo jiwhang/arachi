@@ -13,10 +13,11 @@ namespace arachi\services\dispatchers\apps\www;
  * - Process management for application registration
  * - Path constants for configuration loading
  */
-use arachi\services\dispatchers\apps\www;
-use arachi\services\routers\router;
+
 use system;
 use system\errors;
+use arachi\services\dispatchers\apps\www;
+use arachi\services\routers\router;
 use const arachi\config\path\DIR_SRC_ETC;
 use const local\config\path\DIR;
 /**
@@ -94,7 +95,7 @@ class dispatcher
         // This commented-out block shows a potential check for a defined constant.
         // If the constant `\local\config\path\DIR_ETC` were not defined, a critical error would be returned.
         if(!defined('\\local\\config\\path\\DIR_ETC')) {
-            return new \arachi\system\errors\crit(['message' => "The constant: '\\local\\config\\path\\DIR_ETC' not defined."]);
+            return new \system\errors\crit(['message' => "The constant: '\\local\\config\\path\\DIR_ETC' not defined."]);
         }
         */
 

@@ -1,3 +1,8 @@
+## Overview
+
+The Arachi framework's core logic resides within `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/`. This directory contains the main framework files and subdirectories.
+A key component of the framework is the `system` module, located at `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/system`, which provides essential services like error handling and process management that the rest of the framework runs on.
+
 # Arachi PHP Framework
 
 ## Introduction
@@ -65,6 +70,51 @@ The `executable` trait is defined in `.../capabilities/executable.trt.php`. Its 
     *   `routers`: Match incoming URLs to predefined routes.
     *   `dispatchers`: Instantiate and execute the appropriate `App` based on the router's result.
 *   **System (`arachi\system`)**: Contains essential framework services, including the error handling mechanism and process management.
+
+## The System Component
+
+The `system` component, located at `/srv/www/arachi.truecoder.org/vendor/arachi/arachi/src/lib/arachi/system`, is the foundational layer of the Arachi framework. It provides the essential, low-level services that the rest of the framework relies on to function correctly. It is not part of the application's business logic, but rather the runtime environment that the application executes within.
+
+### System Services
+
+The `/src/lib/arachi/system` directory contains the core services that provide the framework's foundational features, such as error handling, process management, and logging.
+
+#### Error and Exception Handling
+
+Arachi provides two parallel systems for handling issues: `errors` and `exceptions`. This gives developers the flexibility to choose between a return-based error-checking style and a traditional `try/catch` exception style.
+
+*   **`arachi\system\errors`**: This is the non-exception-based system.
+    *   When a method needs to signal a failure, it returns an object that extends `arachi\system\errors` (e.g., `new \arachi\system\errors\error('Something failed')`).
+    *   The calling code can then check for this using `arachi\system::is_error($result)`.
+    *   The system provides multiple error levels, each with its own class: `crit`, `error`, `warn`, `notice`, `info`, and `debug`.
+    *   `crit` (critical) errors are fatal and will terminate the script.
+
+*   **`arachi\system\exceptions`**: This system mirrors the `errors` system but all its classes extend PHP's native `Exception` class, making them throwable and catchable.
+
+#### Handlers
+
+The `arachi\system\handlers` service provides a powerful mechanism for intercepting errors and exceptions, allowing you to implement custom logic for logging, reporting, or displaying user-friendly error pages. It acts as a centralized registry for callback functions that are triggered when a specific type of error or exception occurs.
+
+When an `error` or `exception` object is instantiated, it automatically checks if a handler has been registered that matches its specific `level` (e.g., `crit`, `error`, `warn`) and `code`. If a matching handler is found, the framework executes the registered callback, passing the error/exception object to it.
+
+This is most powerfully used in the framework's entry point (`htdocs/index.php`), where a global handler is registered for critical errors. This registration ensures that even fatal issues, which would normally terminate the script and result in a blank page, are gracefully caught. The handler can then display a user-friendly "503 Service Unavailable" page, providing a much better user experience than a generic server error.
+
+#### Process Manager
+
+The process manager (`arachi\system\processes\process`) is a simple service locator that acts as a global registry for key objects during a request.
+
+When the `Dispatcher` finds and creates the main `App` object for a request, it registers this single object with the process manager under three different roles:
+*   `controller`: The primary object responsible for handling the request's business logic.
+*   `resource_provider`: The designated source for shared resources like database connections.
+*   `input_provider`: The designated source for request data.
+This registration makes the `App` a central, globally accessible component for the duration of the request.
+
+#### Summaries (Logging)
+
+The `arachi\system\summaries` system provides a simple but effective way to log and profile a request.
+*   Any object can create a `new arachi\system\summaries\summary($this, 'My log message')`.
+*   The framework collects all these summary messages throughout the request.
+*   At the very end of the script, the `shutdown()` function in `arachi.lib.php` can be configured to display all collected summaries. This creates a detailed execution profile, showing the messages logged by each object, which is invaluable for debugging.
 
 ## Core Capabilities (Traits)
 
@@ -284,47 +334,6 @@ The `dispatch()` method orchestrates a four-step process:
     This registration makes the `App` a central, globally accessible component for the duration of the request.
 
 4.  **Execution**: Finally, the dispatcher calls the `execute()` method on the `App` object. This single call initiates the `App`'s entire ten-phase **Executable Lifecycle**, which in turn finds and executes the correct `Task`, ultimately handling the request from start to finish.
-
-## System Services
-
-The `/src/lib/arachi/system` directory contains the core services that provide the framework's foundational features, such as error handling, process management, and logging.
-
-### Error and Exception Handling
-
-Arachi provides two parallel systems for handling issues: `errors` and `exceptions`. This gives developers the flexibility to choose between a return-based error-checking style and a traditional `try/catch` exception style.
-
-*   **`arachi\system\errors`**: This is the non-exception-based system.
-    *   When a method needs to signal a failure, it returns an object that extends `arachi\system\errors` (e.g., `new \arachi\system\errors\error('Something failed')`).
-    *   The calling code can then check for this using `arachi\system::is_error($result)`.
-    *   The system provides multiple error levels, each with its own class: `crit`, `error`, `warn`, `notice`, `info`, and `debug`.
-    *   `crit` (critical) errors are fatal and will terminate the script.
-
-*   **`arachi\system\exceptions`**: This system mirrors the `errors` system but all its classes extend PHP's native `Exception` class, making them throwable and catchable.
-
-### Handlers
-
-The `arachi\system\handlers` service provides a powerful mechanism for intercepting errors and exceptions, allowing you to implement custom logic for logging, reporting, or displaying user-friendly error pages. It acts as a centralized registry for callback functions that are triggered when a specific type of error or exception occurs.
-
-When an `error` or `exception` object is instantiated, it automatically checks if a handler has been registered that matches its specific `level` (e.g., `crit`, `error`, `warn`) and `code`. If a matching handler is found, the framework executes the registered callback, passing the error/exception object to it.
-
-This is most powerfully used in the framework's entry point (`htdocs/index.php`), where a global handler is registered for critical errors. This registration ensures that even fatal issues, which would normally terminate the script and result in a blank page, are gracefully caught. The handler can then display a user-friendly "503 Service Unavailable" page, providing a much better user experience than a generic server error.
-
-### Process Manager
-
-The process manager (`arachi\system\processes\process`) is a simple service locator that acts as a global registry for key objects during a request.
-
-When the `Dispatcher` finds and creates the main `App` object for a request, it registers this single object with the process manager under three different roles:
-*   `controller`: The primary object responsible for handling the request's business logic.
-*   `resource_provider`: The designated source for shared resources like database connections.
-*   `input_provider`: The designated source for request data.
-This registration makes the `App` a central, globally accessible component for the duration of the request.
-
-### Summaries (Logging)
-
-The `arachi\system\summaries` system provides a simple but effective way to log and profile a request.
-*   Any object can create a `new arachi\system\summaries\summary($this, 'My log message')`.
-*   The framework collects all these summary messages throughout the request.
-*   At the very end of the script, the `shutdown()` function in `arachi.lib.php` can be configured to display all collected summaries. This creates a detailed execution profile, showing the messages logged by each object, which is invaluable for debugging.
 
 ## Configuration Loading
 

@@ -1,66 +1,72 @@
 <?php
-declare(strict_types=1);
-namespace system\handlers;
+namespace arachi\system\handlers;
 
-use system\errors;
-use system\handlers;
+use arachi\system\errors\crit;
+use arachi\system\handlers;
 
 /**
- * Error Handler Class
- * 
- * Manages error handlers in the Arachi framework. This class extends the base
- * handlers class to provide functionality for registering and managing error
- * handler functions for different error levels. It maintains a static registry
- * of handler functions mapped to specific error levels for centralized error
- * handling throughout the application.
- * 
- * @package arachi
- * @subpackage system\handlers
- * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @see arachi\system\handlers
- */
-/**
- * Generic Handler Class
+ * Abstract handler class for Arachi framework
  *
- * This class extends the base `handlers` class and provides a concrete
- * implementation for registering and managing generic error handler functions.
- * It allows associating a callable function with a specific error level,
- * enabling custom responses to various error conditions.
+ * Provides a structured and consistent way to handle various types of events
+ * and processes within the Arachi framework. This class is designed to be
+ * extended by concrete handler implementations that define specific behaviors
+ * for handling different scenarios, such as error handling, event processing,
+ * or other system-level tasks.
+ *
+ * @package Arachi
+ * @subpackage System
+ * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
+ * @copyright Copyright (c) 2025, truecoder.org
+ *
+ * @see system\handlers
  */
-class handler
-    extends handlers {
+abstract class handler {
 
     /**
-     * @var array<string, callable> A static map storing registered error handlers.
-     *                               Handlers are indexed by error level (e.g., 'crit', 'warn').
-     *                               This array is shared across all handler instances.
+     * @var string|null The name of the handler, used for registration and retrieval.
      */
-    protected static array $h_handlers = [];
+    protected ?string $s_name = null;
 
     /**
-     * Constructor for the Error Handler.
-     *
-     * Creates a new handler instance and registers the specified error handler
-     * function for the given error level. It performs validation to ensure
-     * that both the handler function and the error level are provided.
-     *
-     * @param array{
-     *     f_handler: callable,
-     *     level: string
-     * } $h_params An associative array containing the handler function (`f_handler`) and the error level (`level`).
-     * @return void|errors\crit Returns void on successful registration, or a critical error object if required parameters are missing.
+     * @var callable|null The callback function to be executed by the handler.
      */
-    function __construct(
-        array $h_params = [],
+    protected $f_callback = null;
+
+    /**
+     * Constructor for the handler class.
+     *
+     * @param string $s_name The name of the handler.
+     * @param callable $f_callback The callback function to be executed.
+     */
+    public function __construct(
+        string $s_name,
+        callable $f_callback
     ) {
+        $this->s_name = $s_name;
+        $this->f_callback = $f_callback;
+    }
 
-        // Validate that both the handler function and the error level are provided.
-        if(empty($h_params['f_handler']) or empty($h_params['level'])) {
-            return errors\crit::create(message: 'Cannot set error handlers: Param \'level\' or \'f_handler\' is missing ');
-        }
+    /**
+     * Abstract method to be implemented by concrete handler classes.
+     *
+     * This method should contain the logic for handling the specific event or process
+     * that the handler is responsible for. It can return a value or an error object.
+     *
+     * @return mixed The result of the handler's execution, or an error object on failure.
+     */
+    abstract public function handle();
 
-        // Register the handler function for the specified error level in the static registry.
-        self::$h_handlers[$h_params['level']] = $h_params['f_handler'];
+    /**
+     * Creates a new handler instance.
+     *
+     * @param string $s_name The name of the handler.
+     * @param callable $f_callback The callback function.
+     * @return handler A new handler instance.
+     */
+    public static function create(
+        string $s_name,
+        callable $f_callback
+    ): handler {
+        return new static($s_name, $f_callback);
     }
 }

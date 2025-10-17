@@ -10,7 +10,7 @@ use system\errors\debug;
  * System Trait Implementations
  *
  * This trait provides the concrete implementations for the methods defined in
- * the `arachi\system\contracts` interface. It encapsulates the logic for
+ * the `system\contracts` interface. It encapsulates the logic for
  * managing handlers, processes, errors, and other core system functionalities.
  *
  * @package Arachi

@@ -17,7 +17,7 @@ use system\handlers\errors;
  * @subpackage system\handlers\errors
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @see arachi\system\handlers\errors
+ * @see system\handlers\errors
  */
 /**
  * Critical Error Handler Class

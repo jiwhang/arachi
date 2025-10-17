@@ -18,7 +18,7 @@ use ReflectionClass;
  * @subpackage core\properties
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @see arachi\system\errors
+ * @see system\errors
  */
 /**
  * Implementations Trait for Property Management
@@ -371,7 +371,7 @@ trait implementations {
          * Example: `$this->set_property(false, null, 'my_prop', 'new_value');`
          * Result:  `$this->my_prop` becomes `'new_value'`.
          */
-        if($argc == 4 and !empty($property)/* and array_key_exists('value', $h_params)*/) {
+        if($argc == 4 and !empty($property)/* and array_key_exists('value', $h_params)*/ ) {
             return $this->_set_property(
                 h_properties: [$property => $value],
                 operation: $operation,
@@ -384,7 +384,7 @@ trait implementations {
          * Example: `$this->set_property(false, null, 'my_array', 'new_val', 'key1');`
          * Result:  `$this->my_array['key1']` becomes `'new_val'`.
          */
-        if($argc == 5 and !empty($property) and !empty($key)/* and array_key_exists('value', $h_params)*/) {
+        if($argc == 5 and !empty($property) and !empty($key)/* and array_key_exists('value', $h_params)*/ ) {
             return $this->_set_property(
                 h_properties: [$property => [$key => $value]],
                 operation: $operation,
@@ -711,7 +711,7 @@ trait implementations {
      * This protected method is the core logic for `property_exists` and `static_property_exists`.
      * It uses reflection to determine the existence of properties, supporting both
      * instance and static properties.
-     *
+     * 
      * @param array<int, string> $a_properties A list of property names to check.
      * @param bool $b_static Whether to check static properties instead of instance properties. Defaults to FALSE.
      * @return bool|array TRUE if all specified properties exist, or an array of non-existent properties.
@@ -864,7 +864,7 @@ trait implementations {
     ) {
 
         if($this->arachi_is_error($m_return = $this->_validate_param(array('h_params' => &$h_params, 'h_args' => $h_args)))) {
-            new \arachi\system\errors\crit(array('message' => 'Failed to validate \'$h_params\' for ' . get_called_class() . '::' .  __METHOD__ . '()'));
+            new \system\errors\crit(array('message' => 'Failed to validate \'$h_params\' for ' . get_called_class() . '::' .  __METHOD__ . '()'));
         }
         $argc = count($h_params);
         if($argc == 1 and !empty($h_params['h_properties'])) {

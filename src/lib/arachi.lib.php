@@ -12,7 +12,7 @@
  * @subpackage lib
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Jiwhang Kim <jiwhang.kim@truecoder.org>
- * @see arachi\system\errors
+ * @see system\errors
  */
 declare(strict_types=1);
 

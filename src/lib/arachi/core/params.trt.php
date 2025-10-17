@@ -209,7 +209,7 @@ trait implementations {
             if(!empty($h_arg['required']) and !array_key_exists($arg, $h_params)) {
                 return crit::create(message: "Required param: '$arg' is missing.");
                 // The commented-out line below shows an alternative way to return a critical error.
-                //return return new \arachi\system\errors\crit(array('message' => "Required param: '$arg' is missing."));
+                //return return new \system\errors\crit(array('message' => "Required param: '$arg' is missing."));
             }
 
             // If the argument is optional and not passed in, skip further validation for this argument.
