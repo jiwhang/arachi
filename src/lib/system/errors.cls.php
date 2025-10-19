@@ -65,6 +65,8 @@ abstract class errors
      */
     protected array $ah_system_error_trace = [];
 
+    protected static array $a_system_error_levels = ['PHP', 'CRIT', 'ERROR', 'WARN', 'NOTICE', 'INFO', 'DEBUG'];
+
     /**
      * Initialize a new error object
      *
@@ -202,9 +204,22 @@ abstract class errors
         return $this->system_error_message;
     }
 
-    public function get_code(): string {
+    public function get_code(): ?string {
 
         return $this->system_error_code;
+    }
+
+    /**
+     * Get the highest severity error level that has occurred.
+     *
+     * Returns the highest severity error level that has been recorded.
+     * The order of severity is CRIT, ERROR, WARN, NOTICE, INFO, DEBUG.
+     *
+     * @return string|null The highest severity error level, or null if no errors.
+     */
+    protected static function _get_error_level(): array {
+
+        return self::$a_system_error_levels;
     }
 
     /**

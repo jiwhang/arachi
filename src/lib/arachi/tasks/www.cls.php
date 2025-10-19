@@ -15,8 +15,8 @@ namespace arachi\tasks;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
+use system;
 use system\errors;
-use system\summaries\summary;
 use arachi\tasks;
 use arachi\capabilities;
 
@@ -63,8 +63,8 @@ abstract class www
         $this->_http_set_content(content: $http_content);
 
         //Write summary
-        summary::write(o_obj: $this, message: "HTTP code: $http_response_code");
-        summary::write(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_http_headers));
+        system::write_summary(o_obj: $this, message: "HTTP code: $http_response_code");
+        system::write_summary(o_obj: $this, message: 'HTTP headers: ' . implode(', ', $a_http_headers));
     
         return TRUE;
     }

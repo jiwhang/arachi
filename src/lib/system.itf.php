@@ -36,7 +36,7 @@ interface contracts {
      * @param mixed $value The component itself to register (e.g., an object, a callable).
      * @return void
      */
-    public static function register(string $type, string $name, mixed $value): void;
+    //public static function register(string $type, string $name, mixed $value): void;
 
     /**
      * Unregisters a system component from the framework.
@@ -48,7 +48,7 @@ interface contracts {
      * @param string $name The name or key that identifies the component.
      * @return void
      */
-    public static function unregister(string $type, string $name): void;
+    //public static function unregister(string $type, string $name): void;
 
     /**
      * Retrieves a component from the system registry.
@@ -60,7 +60,7 @@ interface contracts {
      * @param string $name The name or key that identifies the component.
      * @return mixed The component if found, or FALSE otherwise.
      */
-    public static function get_registered(string $type, string $name): mixed;
+    //public static function get_registered(string $type, string $name): mixed;
 
     /**
      * Checks if the given argument is an instance of `system\errors\error`.

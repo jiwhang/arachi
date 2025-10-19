@@ -4,7 +4,6 @@ namespace arachi\capabilities\executable;
 
 use system;
 use system\errors;
-use system\summaries\summary;
 
 /**
  * Executable Capabilities Trait Implementations
@@ -137,14 +136,14 @@ trait implementations {
 
         // Retrieve execution metadata for logging and summary.
         $h_meta = $this->get_meta(a_meta: ['execution_started_at', 'execution_ended_at', 'execution_time']);
-        summary::write(o_obj: $this, message: "Execution Started at: {$h_meta['execution_started_at']}");
-        summary::write(o_obj: $this, message: "Execution Ended at: {$h_meta['execution_ended_at']}");
-        summary::write(o_obj: $this, message: "Execution Duration: {$h_meta['execution_time']}");
+        system::write_summary(o_obj: $this, message: "Execution Started at: {$h_meta['execution_started_at']}");
+        system::write_summary(o_obj: $this, message: "Execution Ended at: {$h_meta['execution_ended_at']}");
+        system::write_summary(o_obj: $this, message: "Execution Duration: {$h_meta['execution_time']}");
 
         // If any phase returned a non-TRUE result (indicating failure), mark overall execution as FAILED.
         if($b_result !== TRUE) {
             $this->set_meta(meta: 'execution_status', value: 'FAILED');
-            summary::write(o_obj: $this, message: 'Execution Status: FAILED');
+            system::write_summary(o_obj: $this, message: 'Execution Status: FAILED');
 
             // Return a critical error indicating overall execution failure.
             return errors\crit::create(message: 'Failed to execute: ' . get_class($this));
@@ -152,7 +151,7 @@ trait implementations {
 
         // If all phases completed successfully, mark overall execution as SUCCESS.
         $this->set_meta(meta: 'execution_status', value: 'SUCCESS');
-        summary::write(o_obj: $this, message: 'Execution Status: SUCCESS');
+        system::write_summary(o_obj: $this, message: 'Execution Status: SUCCESS');
 
         return TRUE;
     }
@@ -428,17 +427,17 @@ trait implementations {
             }
 
             // Log the start of the current phase for debugging and profiling.
-            summary::write(o_obj: $this, message: "Phase started: '$current_phase'");
+            system::write_summary(o_obj: $this, message: "Phase started: '$current_phase'");
 
             // Call the callback method associated with the current phase.
             $m_return = $this->call_callback(callback: $h_phase['callback'], h_params: $h_params);
 
             // Log the end of the current phase.
-            summary::write(o_obj: $this, message: "Phase ended: '$current_phase'");
+            system::write_summary(o_obj: $this, message: "Phase ended: '$current_phase'");
 
             // If the phase callback returned an error or FALSE, the phase failed.
             if(system::is_error($m_return) or $m_return === FALSE) {
-                summary::write(o_obj: $this, message: "Phase status: 'FAILED'");
+                system::write_summary(o_obj: $this, message: "Phase status: 'FAILED'");
                 return $m_return; // Propagate the error.
             }
 
@@ -453,7 +452,7 @@ trait implementations {
 
             // If the callback returned a string that matches an existing phase name, jump to that phase.
             if(is_string($m_return) and !empty($hh_phases[$m_return])) {
-                summary::write(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
+                system::write_summary(o_obj: $this, message: "Phase status: JUMPING to '$m_return'");
                 return $this->_run(phase: $m_return); // Recursive call to jump to the new phase.
             }
 
@@ -465,7 +464,7 @@ trait implementations {
             ) {
                 // Extract parameters for the new phase, if provided.
                 $h_params = $m_return['h_params'] ?? [];
-                summary::write(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
+                system::write_summary(o_obj: $this, message: "Phase status: JUMPING to '{$m_return['phase']}'");
                 return $this->_run(phase: $m_return['phase'], h_params: $h_params); // Recursive call with new parameters.
             }
 
@@ -478,7 +477,7 @@ trait implementations {
 
             // If the phase callback returned TRUE, it indicates successful completion, continue to the next phase.
             if($m_return === TRUE) {
-                summary::write(o_obj: $this, message: "Phase status: 'SUCCESS'");                continue;
+                system::write_summary(o_obj: $this, message: "Phase status: 'SUCCESS'");                continue;
             }
 
             // If the phase callback returned an array with 'return' => TRUE, it indicates successful completion with parameters.
@@ -491,7 +490,7 @@ trait implementations {
                 if(isset($m_return['h_params'])) {
                     $h_params = $m_return['h_params'];
                 }
-                summary::write(o_obj: $this, message: "Phase status: 'SUCCESS'");
+                system::write_summary(o_obj: $this, message: "Phase status: 'SUCCESS'");
                 continue;
             }
 

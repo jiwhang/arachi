@@ -65,7 +65,7 @@ abstract class www
 
         // Example of setting output for debugging: $this->set_output(['output' => 'environment', 'value' => $environment]);
         // Record the determined environment in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: "Environment: $environment");
+        system::write_summary(o_obj: $this, message: "Environment: $environment");
 
         // Merge environment-specific configurations with the base application configuration.
         $h_config = $this->_merge_config(
@@ -141,7 +141,7 @@ abstract class www
             return errors\crit::create(message: 'Failed to retrieve application task during the prepare phase. The _get_task method returned an error.');
         }
         // Record the loaded task in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: 'Task: ' . get_class($o_task));
+        system::write_summary(o_obj: $this, message: 'Task: ' . get_class($o_task));
 
         return ['return' => TRUE, 'h_params' => ['o_task' => $o_task]];
     }
@@ -218,8 +218,8 @@ abstract class www
         $this->_http_dispatch_content();
 
         // Record the final HTTP status code and headers in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: 'http code: ' . http_response_code());
-        summary::write(o_obj: $this, message: 'http headers: ' . implode(', ', headers_list()));
+        system::write_summary(o_obj: $this, message: 'http code: ' . http_response_code());
+        system::write_summary(o_obj: $this, message: 'http headers: ' . implode(', ', headers_list()));
 
         return TRUE;
     }

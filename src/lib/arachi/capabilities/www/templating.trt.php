@@ -17,8 +17,8 @@ namespace arachi\capabilities\www\templating;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
+use system;
 use system\errors;
-use system\summaries\summary;
 
 trait implementations {
 
@@ -233,7 +233,7 @@ trait implementations {
 
         // Log all included template files to the summary for debugging/profiling.
         foreach($a_included_tpl_files as $tpl_file) {
-            summary::write(o_obj: $this, message: "Included TPL file: $tpl_file");
+            system::write_summary(o_obj: $this, message: "Included TPL file: $tpl_file");
         }
 
         return $content; // Return the final assembled content.

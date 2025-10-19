@@ -15,8 +15,8 @@ namespace arachi\capabilities\www;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
+use system;
 use system\errors;
-use system\summaries\summary;
 
 trait implementations {
 
@@ -260,7 +260,7 @@ trait implementations {
         }
 
         // Record the retrieved operation in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: "Getting 'op' <=  '$op'");
+        system::write_summary(o_obj: $this, message: "Getting 'op' <=  '$op'");
         return $op;
     }
 
@@ -277,7 +277,7 @@ trait implementations {
         string $op
     ) {
         // Record the operation being set in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: "Setting 'op' =>  '$op'");
+        system::write_summary(o_obj: $this, message: "Setting 'op' =>  '$op'");
         // Merge the new operation into the GET query string parameters.
         $this->http_merge_query_string(h_query_strings: ['get' => ['op' => $op]]);
 
@@ -330,7 +330,7 @@ trait implementations {
         }
 
         // Record the retrieved activity in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: "Getting 'activity' <=  '$activity'");
+        system::write_summary(o_obj: $this, message: "Getting 'activity' <=  '$activity'");
 
         return $activity;
     }
@@ -348,7 +348,7 @@ trait implementations {
         string $activity
     ) {
         // Record the activity being set in the summary for profiling/logging.
-        summary::write(o_obj: $this, message: "Setting 'activity' => '$activity'");
+        system::write_summary(o_obj: $this, message: "Setting 'activity' => '$activity'");
         // Merge the new activity into the GET query string parameters.
         $this->http_merge_query_string(h_query_strings: ['get' => ['activity' => $activity]]);
 

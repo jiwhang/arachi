@@ -23,6 +23,14 @@ declare(strict_types=1);
  * such as error records, summaries, and registered handlers. It also offers
  * utility functions for type checking error objects and retrieving process information.
  */
-class system implements \system\contracts {
+class system
+    implements
+        \system\contracts,
+        \system\core\registry\contracts,
+        \system\core\summary\contracts {
+
     use \system\implementations;
+    use \system\core\registry\implementations;
+    use \system\core\summary\implementations;
+
 }
