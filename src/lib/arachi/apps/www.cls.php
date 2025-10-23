@@ -18,7 +18,6 @@ namespace arachi\apps;
 use arachi\apps;
 use system;
 use system\errors;
-use system\summaries\summary;
 use arachi\capabilities;
 
 /**
@@ -136,7 +135,7 @@ abstract class www
 
         // Retrieve the task object responsible for handling the current request.
         $o_task = $this->_get_task(h_configs: $h_params['h_configs']);
-        if(system::is_error($o_task)) {
+        if(system\errors::is_error($o_task)) {
             // If task retrieval fails, return a critical error.
             return errors\crit::create(message: 'Failed to retrieve application task during the prepare phase. The _get_task method returned an error.');
         }
@@ -169,7 +168,7 @@ abstract class www
         $o_task = $h_params['o_task'];
 
         // Execute the task's main logic.
-        if(system::is_error($this->_execute_task(o_task: $o_task))) {
+        if(system\errors::is_error($this->_execute_task(o_task: $o_task))) {
             // If task execution fails, return a critical error.
             return errors\crit::create(message: 'The application task ' . get_class($o_task) . ' failed to execute during the \'implement\' phase.');
         }

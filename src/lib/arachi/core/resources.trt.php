@@ -20,7 +20,6 @@ namespace arachi\core\resources;
 use system;
 use system\errors;
 use system\errors\crit;
-use system\processes\process;
 
 trait implementations {
 

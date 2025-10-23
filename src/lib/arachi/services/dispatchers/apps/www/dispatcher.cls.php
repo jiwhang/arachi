@@ -117,7 +117,7 @@ class dispatcher
         //system::request_sevice(type: 'routers', name: 'router');
 
         // Map the incoming request to an application based on the loaded routes.
-        if(system::is_error($o_app = $o_router->route(h_routes: $h_routes))) {
+        if(system\errors::is_error($o_app = $o_router->route(h_routes: $h_routes))) {
             return $o_app; // If routing fails, return the error object. 
         } 
 

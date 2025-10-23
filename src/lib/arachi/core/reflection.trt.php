@@ -16,7 +16,8 @@ namespace arachi\core\reflection;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-use system\errors\crit;
+use system;
+use system\errors;
 use system\summaries\summary;
 use ReflectionClass;
 
@@ -262,7 +263,7 @@ trait implementations {
         if(method_exists($o_resource, $callback) and is_callable([$o_resource, $callback])) {
             // If summary mode is enabled, create a summary log entry for the callback invocation.
             if($b_summary) {
-                new summary(o_obj: $this, message: "Calling callback: $callback");
+                system::write_summary(o_obj: $this, message: "Calling callback: $callback");
             }
             // Dynamically call the callback method with the provided parameters.
             $return = $o_resource->{$callback}($h_params);
@@ -283,6 +284,6 @@ trait implementations {
         }
 
         // If not in passive mode and the callback failed (or didn't exist), return a critical error.
-        return crit::create(message: "Cannot call callback '$callback'.");
+        return errors\crit::create(message: "Cannot call callback '$callback'.");
     }
 }

@@ -436,7 +436,7 @@ trait implementations {
             system::write_summary(o_obj: $this, message: "Phase ended: '$current_phase'");
 
             // If the phase callback returned an error or FALSE, the phase failed.
-            if(system::is_error($m_return) or $m_return === FALSE) {
+            if(system\errors::is_error($m_return) or $m_return === FALSE) {
                 system::write_summary(o_obj: $this, message: "Phase status: 'FAILED'");
                 return $m_return; // Propagate the error.
             }

@@ -18,6 +18,7 @@ namespace system;
 
 //use system;
 use system\errors\crit;
+use system\errors\implementations;
 
 /**
  * Abstract error handling class for Arachi framework
@@ -39,6 +40,8 @@ use system\errors\crit;
 abstract class errors
     extends \system
     implements errors\contracts {
+
+    use implementations;
 
     /**
      * @var string|null Error message describing the error

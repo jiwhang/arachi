@@ -94,7 +94,7 @@ function process_request() {
 
     $o_dispatcher = new dispatcher;
 
-    if(system::is_error($m_return = $o_dispatcher->dispatch())) {
+    if(system\errors::is_error($m_return = $o_dispatcher->dispatch())) {
         process_error(code: $m_return->get_code());
     }
 }
