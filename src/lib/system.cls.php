@@ -25,12 +25,12 @@ declare(strict_types=1);
  */
 class system
     implements
-        \system\contracts,
-        \system\core\registry\contracts,
-        \system\core\summary\contracts {
+        \system\contract,
+        \system\core\registry\contract,
+        \system\core\summary\contract {
 
-    use \system\implementations;
-    use \system\core\registry\implementations;
-    use \system\core\summary\implementations;
+    use \system\implementation;
+    use \system\core\registry\implementation;
+    use \system\core\summary\implementation;
 
 }

@@ -4,7 +4,7 @@ namespace arachi\core\input;
 /**
  * Input Management Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for input handling functionality
+ * This file defines the `contract` interface for input handling functionality
  * within the Arachi framework. It specifies the methods that any class implementing
  * input management capabilities must provide, ensuring a consistent API for
  * getting, setting, and merging input data from various providers.
@@ -18,14 +18,14 @@ namespace arachi\core\input;
 use system\errors;
 
 /**
- * Input Management Contracts Interface
+ * Input Management contract Interface
  *
  * This interface defines the contract for classes that manage application input.
- * Implementations must provide methods for retrieving input data from specified
+ * implementation must provide methods for retrieving input data from specified
  * providers, setting input values, and merging input arrays, ensuring a standardized
  * approach to handling incoming data.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves input data from a specified provider.

@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\capabilities\www\stage;
 
 /**
- * WWW Stage Capabilities Trait Implementations
+ * WWW Stage Capabilities Trait implementation
  *
- * This trait provides concrete implementations for managing different stages
+ * This trait provides concrete implementation for managing different stages
  * or states within a web application's workflow. It includes logic for
  * navigating between stages, handling validation messages, and setting
  * environment-specific HTTP responses during stage transitions.
@@ -18,7 +18,7 @@ namespace arachi\capabilities\www\stage;
 
 use system\errors;
 
-trait implementations {
+trait implementation {
 
     /**
      * Navigates the application to a different stage based on the provided parameters and result.

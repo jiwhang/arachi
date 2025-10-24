@@ -10,7 +10,7 @@ use arachi\core;
  * This class serves as the foundation for all Arachi framework components,
  * providing a comprehensive set of core capabilities through a modular trait-based architecture.
  * It implements a contract-based design pattern where interfaces define capabilities and
- * traits provide implementations.
+ * traits provide implementation.
  *
  * Core capabilities include:
  *
@@ -23,7 +23,7 @@ use arachi\core;
  * - Helper Functionality: Utility methods for object creation and string processing
  *
  * The framework uses a capability-based architecture where components can be composed
- * by implementing specific interfaces and using their corresponding trait implementations.
+ * by implementing specific interfaces and using their corresponding trait implementation.
  * This design enables high modularity and extensibility while maintaining type safety.
  *
  * Common capabilities that extend this base class include:
@@ -35,9 +35,9 @@ use arachi\core;
  * @subpackage Core
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
- * @see \arachi\capabilities\http\contracts For http request/response handling
- * @see \arachi\capabilities\www\contracts For web application functionality
- * @see \arachi\capabilities\executable\contracts For phased execution model
+ * @see \arachi\capabilities\http\contract For http request/response handling
+ * @see \arachi\capabilities\www\contract For web application functionality
+ * @see \arachi\capabilities\executable\contract For phased execution model
  */
 /**
  * Abstract Base Class for Arachi Framework Components
@@ -50,25 +50,25 @@ use arachi\core;
  */
 abstract class arachi
     implements
-        // The `core\params\contracts` interface (commented out) would define the contract for parameter validation.
-        //core\params\contracts,
-        core\reflection\contracts,
-        core\helper\contracts,
-        core\properties\contracts,
-        core\meta\contracts,
-        core\input\contracts,
-        core\output\contracts,
-        core\resources\contracts {
+        // The `core\params\contract` interface (commented out) would define the contract for parameter validation.
+        //core\params\contract,
+        core\reflection\contract,
+        core\helper\contract,
+        core\properties\contract,
+        core\meta\contract,
+        core\input\contract,
+        core\output\contract,
+        core\resources\contract {
 
-    // The `core\params\implementations` trait (commented out) would provide the implementation for parameter validation.
-    //use core\params\implementations;
-    use core\reflection\implementations;
-    use core\helper\implementations;
-    use core\properties\implementations;
-    use core\meta\implementations;
-    use core\input\implementations;
-    use core\output\implementations;
-    use core\resources\implementations;
+    // The `core\params\implementation` trait (commented out) would provide the implementation for parameter validation.
+    //use core\params\implementation;
+    use core\reflection\implementation;
+    use core\helper\implementation;
+    use core\properties\implementation;
+    use core\meta\implementation;
+    use core\input\implementation;
+    use core\output\implementation;
+    use core\resources\implementation;
 
     /**
      * Initializes the base class with various configurations.
@@ -135,8 +135,8 @@ abstract class arachi
      *
      * @param string $name The name of the property to retrieve.
      * @return mixed The property value if it exists, or a critical error object if not.
-     * @see \arachi\core\properties\implementations::property_exists()
-     * @see \arachi\core\properties\implementations::get_property()
+     * @see \arachi\core\properties\implementation::property_exists()
+     * @see \arachi\core\properties\implementation::get_property()
      */
     public function __get(string $name): mixed {
 
@@ -159,8 +159,8 @@ abstract class arachi
      * @param string $name The name of the property to set.
      * @param mixed $value The value to assign to the property.
      * @return bool|errors TRUE on successful property update, or a critical error object on failure.
-     * @see \arachi\core\properties\implementations::property_exists()
-     * @see \arachi\core\properties\implementations::set_property()
+     * @see \arachi\core\properties\implementation::property_exists()
+     * @see \arachi\core\properties\implementation::set_property()
      * @see \system\errors\crit For error handling.
      */
     public function __set(string $name, mixed $value) {

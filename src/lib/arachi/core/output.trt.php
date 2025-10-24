@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\core\output;
 
 /**
- * Output Management Trait Implementations
+ * Output Management Trait implementation
  *
- * This trait provides concrete implementations for managing output data within
+ * This trait provides concrete implementation for managing output data within
  * the Arachi framework. It offers methods for retrieving, setting, appending,
  * and merging output values, supporting various output operations and ensuring
  * flexible handling of application responses.
@@ -19,9 +19,9 @@ namespace arachi\core\output;
 use system\errors;
 use system\errors\crit;
 
-trait implementations {
+trait implementation {
 
-    use \arachi\core\properties\implementations;
+    use \arachi\core\properties\implementation;
 
     /**
      * @var array<string, mixed> Stores all output data, organized by output name.

@@ -4,7 +4,7 @@ namespace arachi\capabilities\www\form;
 /**
  * WWW Form Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for web form capabilities within
+ * This file defines the `contract` interface for web form capabilities within
  * the Arachi framework. It specifies the methods that any class implementing
  * web form functionality must provide, ensuring a consistent API for handling
  * form construction, element management, and data processing.
@@ -16,13 +16,13 @@ namespace arachi\capabilities\www\form;
  */
 
 /**
- * WWW Form Contracts Interface
+ * WWW Form contract Interface
  *
  * This interface defines the contract for classes that manage web forms.
- * Implementations must provide methods for constructing form structures,
+ * implementation must provide methods for constructing form structures,
  * handling form elements, and processing form data, ensuring a standardized
  * approach to form management within web applications.
  */
-interface contracts {
+interface contract {
 
 }

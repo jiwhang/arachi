@@ -16,7 +16,7 @@ use system\errors\debug;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
     public static function is_error_object(mixed $m_arg) : bool|errors {
 
         // Check if the argument is an instance of the specific error class.

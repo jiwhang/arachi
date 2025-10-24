@@ -7,10 +7,10 @@ use system\errors\crit;
 use system\errors\debug;
 
 /**
- * System Trait Implementations
+ * System Trait implementation
  *
- * This trait provides the concrete implementations for the methods defined in
- * the `system\contracts` interface. It encapsulates the logic for
+ * This trait provides the concrete implementation for the methods defined in
+ * the `system\contract` interface. It encapsulates the logic for
  * managing handlers, processes, errors, and other core system functionalities.
  *
  * @package Arachi
@@ -18,7 +18,7 @@ use system\errors\debug;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
     /**
      * @var bool Flag indicating whether to keep records of all errors that occur.
      *           If TRUE, errors are stored in `$ah_errors`.

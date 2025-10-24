@@ -6,7 +6,7 @@ use system;
 use system\errors;
 
 /**
- * Executable Capabilities Trait Implementations
+ * Executable Capabilities Trait implementation
  *
  * This trait provides a robust and structured execution lifecycle for objects
  * within the Arachi framework. It defines a series of phases (e.g., initiation,
@@ -21,7 +21,7 @@ use system\errors;
  * @copyright Copyright (c) 2025, truecoder.org
  */
 
-trait implementations {
+trait implementation {
 
     /**
      * Defines the execution phases and their configurations.

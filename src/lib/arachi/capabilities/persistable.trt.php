@@ -28,9 +28,9 @@ $o_capsule->setAsGlobal(); // Make the Capsule instance globally accessible.
 $o_capsule->bootEloquent(); // Boot Eloquent to enable its features.
 
 /**
- * Persistable Capabilities Trait Implementations
+ * Persistable Capabilities Trait implementation
  *
- * This trait provides concrete implementations for database persistence functionality
+ * This trait provides concrete implementation for database persistence functionality
  * using the Eloquent ORM. It enables classes to dynamically create and interact
  * with Eloquent models, facilitating CRUD operations without requiring explicit
  * model definitions for every entity. It includes mechanisms for model initialization,
@@ -41,7 +41,7 @@ $o_capsule->bootEloquent(); // Boot Eloquent to enable its features.
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
 
     /**
      * @var object|null An instance of the dynamically created Eloquent model.

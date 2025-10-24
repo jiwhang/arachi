@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\core\helper;
 
 /**
- * Helper Capabilities Trait Implementations
+ * Helper Capabilities Trait implementation
  *
- * This trait provides concrete implementations for various helper functionalities
+ * This trait provides concrete implementation for various helper functionalities
  * within the Arachi framework. It includes methods for dynamic object creation
  * and initialization, with support for property inheritance, making it a core
  * utility for managing framework components and resources.
@@ -18,7 +18,7 @@ namespace arachi\core\helper;
 
 use system\errors\crit;
 
-trait implementations {
+trait implementation {
 
     /**
      * Creates and initializes a new object of the specified class.

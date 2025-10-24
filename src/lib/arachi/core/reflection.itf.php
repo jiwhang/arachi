@@ -4,7 +4,7 @@ namespace arachi\core\reflection;
 /**
  * Reflection Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for reflection capabilities within
+ * This file defines the `contract` interface for reflection capabilities within
  * the Arachi framework. It specifies the methods that any class implementing
  * reflection functionality must provide, ensuring a consistent API for introspecting
  * and managing class and object information at runtime.
@@ -16,13 +16,13 @@ namespace arachi\core\reflection;
  */
 
 /**
- * Reflection Contracts Interface
+ * Reflection contract Interface
  *
  * This interface defines the contract for classes that provide reflection-based
- * functionalities. Implementations must provide methods for retrieving class names,
+ * functionalities. implementation must provide methods for retrieving class names,
  * filesystem paths, checking capabilities, and dynamically calling methods.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves the fully qualified class name (FQCN) of the current object.

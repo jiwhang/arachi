@@ -23,11 +23,11 @@ use arachi\capabilities;
 abstract class www
     extends tasks
     implements
-        capabilities\http\contracts,
-        capabilities\www\templating\contracts {
+        capabilities\http\contract,
+        capabilities\www\templating\contract {
 
-    use capabilities\http\implementations;
-    use capabilities\www\templating\implementations;
+    use capabilities\http\implementation;
+    use capabilities\www\templating\implementation;
 
     
     /**

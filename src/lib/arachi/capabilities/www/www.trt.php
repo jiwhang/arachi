@@ -2,9 +2,9 @@
 namespace arachi\capabilities\www;
 
 /**
- * WWW Capabilities Trait Implementations
+ * WWW Capabilities Trait implementation
  *
- * This trait provides concrete implementations for various web application (WWW) functionalities.
+ * This trait provides concrete implementation for various web application (WWW) functionalities.
  * It includes methods for managing the processing of individual items, handling callbacks,
  * and managing the application's current operation and activity states. This trait is designed
  * to be used by classes that need to implement core web application behaviors.
@@ -18,7 +18,7 @@ namespace arachi\capabilities\www;
 use system;
 use system\errors;
 
-trait implementations {
+trait implementation {
 
     /**
      * Determines if the processing of a given item should be stopped.

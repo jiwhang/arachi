@@ -93,22 +93,22 @@ use const local\config\path\DIR;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  * @see \arachi\tasks\www Tasks that applications can execute
- * @see \arachi\capabilities\executable\contracts For the execution lifecycle interface
+ * @see \arachi\capabilities\executable\contract For the execution lifecycle interface
  */
 /**
  * Abstract Base Class for Application Components
  *
  * This class serves as the foundational parent for all application-related classes
  * in the Arachi framework. It extends the core `arachi` class and implements
- * `capabilities\executable\contracts`, providing a structured lifecycle for
+ * `capabilities\executable\contract`, providing a structured lifecycle for
  * web applications, including configuration management, environment detection,
  * and task execution.
  */
 abstract class apps
     extends arachi
-    implements capabilities\executable\contracts {
+    implements capabilities\executable\contract {
 
-    use capabilities\executable\implementations;
+    use capabilities\executable\implementation;
 
     /*
     // The `_get_domain_config` method (commented out) would typically be used to load

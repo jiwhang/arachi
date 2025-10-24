@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\capabilities\www\query_string;
 
 /**
- * WWW Query String Capabilities Trait Implementations
+ * WWW Query String Capabilities Trait implementation
  *
- * This trait provides concrete implementations for managing URL query parameters
+ * This trait provides concrete implementation for managing URL query parameters
  * within web applications. It offers functionalities for getting, setting, merging,
  * validating, and translating query string parameters, ensuring robust handling
  * of incoming request data.
@@ -18,7 +18,7 @@ namespace arachi\capabilities\www\query_string;
 
 use system\errors;
 
-trait implementations {
+trait implementation {
 
     /**
      * Retrieves the query string parameters specific to the WWW capability.

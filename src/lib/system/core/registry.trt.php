@@ -12,7 +12,7 @@ namespace system\core\registry;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
 
     /**
      * @var array<string, callable> Stores registered handlers, indexed by name.

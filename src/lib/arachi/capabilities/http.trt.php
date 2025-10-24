@@ -5,9 +5,9 @@ namespace arachi\capabilities\http;
 use system\errors;
 
 /**
- * HTTP Capabilities Trait Implementations
+ * HTTP Capabilities Trait implementation
  *
- * This trait provides concrete implementations for various HTTP-related functionalities.
+ * This trait provides concrete implementation for various HTTP-related functionalities.
  * It includes methods for handling HTTP content, managing headers, processing query strings,
  * and validating request parameters. This trait is designed to be used by classes that
  * need to interact with the HTTP request/response cycle.
@@ -17,7 +17,7 @@ use system\errors;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
 
     /**
      * Retrieves the content of the current HTTP request/response.

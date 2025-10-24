@@ -4,7 +4,7 @@ namespace arachi\services\dispatchers;
 /**
  * Dispatchers Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for event dispatching within
+ * This file defines the `contract` interface for event dispatching within
  * the Arachi framework. It specifies the methods that any class implementing
  * dispatcher capabilities must provide, ensuring a consistent API for
  * managing and routing events or actions to appropriate handlers.
@@ -16,13 +16,13 @@ namespace arachi\services\dispatchers;
  */
 
 /**
- * Dispatchers Contracts Interface
+ * Dispatchers contract Interface
  *
  * This interface defines the contract for classes that dispatch events or actions.
- * Implementations must provide a `dispatch` method that orchestrates the routing
+ * implementation must provide a `dispatch` method that orchestrates the routing
  * of events to registered handlers, ensuring a standardized approach to event management.
  */
-interface contracts {
+interface contract {
 
     /**
      * Dispatches an event or action to registered handlers.

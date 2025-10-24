@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\capabilities\www\templating;
 
 /**
- * WWW Templating Capabilities Trait Implementations
+ * WWW Templating Capabilities Trait implementation
  *
- * This trait provides concrete implementations for managing templates within
+ * This trait provides concrete implementation for managing templates within
  * web applications. It includes functionalities for validating template configurations,
  * translating them into usable paths, locating template files based on various criteria,
  * and processing these files to generate the final HTML content. It supports a flexible
@@ -20,7 +20,7 @@ namespace arachi\capabilities\www\templating;
 use system;
 use system\errors;
 
-trait implementations {
+trait implementation {
 
     /**
      * Validates the essential template configuration parameters.

@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\core\resources;
 
 /**
- * Resource Management Trait Implementations
+ * Resource Management Trait implementation
  *
- * This trait provides concrete implementations for managing various resources
+ * This trait provides concrete implementation for managing various resources
  * within the Arachi framework. It offers methods for checking resource existence,
  * retrieving resource values or objects, and setting resource configurations.
  * Resources are organized hierarchically by type, name, and optional keys,
@@ -21,7 +21,7 @@ use system;
 use system\errors;
 use system\errors\crit;
 
-trait implementations {
+trait implementation {
 
     /**
      * @var array<string, array<string, array{

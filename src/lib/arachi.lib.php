@@ -80,19 +80,19 @@ function autoload(
 
     /*
     Determine file extension based on namespace structure and naming conventions:
-    - Classes ending in 'implementations' are traits (.trt.php).
-    - Classes ending in 'contracts' are interfaces (.itf.php).
+    - Classes ending in 'implementation' are traits (.trt.php).
+    - Classes ending in 'contract' are interfaces (.itf.php).
     - All other classes are regular classes (.cls.php).
      */
     $namespace_last = end($a_namespace);
-    if($namespace_last == 'implementations')  {
+    if($namespace_last == 'implementation')  {
         // Trait files use the .trt.php extension.
         $extension = 'trt';
-        array_pop($a_namespace); // Remove 'implementations' from the path to get the correct directory.
-    } elseif($namespace_last == 'contracts') {
+        array_pop($a_namespace); // Remove 'implementation' from the path to get the correct directory.
+    } elseif($namespace_last == 'contract') {
         // Interface files use the .itf.php extension.
         $extension = 'itf';
-        array_pop($a_namespace); // Remove 'contracts' from the path to get the correct directory.
+        array_pop($a_namespace); // Remove 'contract' from the path to get the correct directory.
     } else {
         // Regular class files use the .cls.php extension.
         $extension = 'cls';

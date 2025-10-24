@@ -21,14 +21,14 @@ use ReflectionClass;
  * @see system\errors
  */
 /**
- * Implementations Trait for Property Management
+ * implementation Trait for Property Management
  *
  * This trait provides a comprehensive set of methods for managing both instance
  * and static properties of an object. It supports various operations like
  * appending, replacing, and updating property values, with built-in checks
  * for existence and type, and integrates with the framework's error handling system.
  */
-trait implementations {
+trait implementation {
 
     /**
      * Appends a value to a property.

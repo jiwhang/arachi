@@ -7,9 +7,9 @@ use system\errors;
 use system\errors\crit;
 
 /**
- * Meta Data Management Trait Implementations
+ * Meta Data Management Trait implementation
  *
- * This trait provides concrete implementations for managing meta data within
+ * This trait provides concrete implementation for managing meta data within
  * the Arachi framework. It offers methods for appending, retrieving, and setting
  * meta data, supporting various operations and ensuring flexible handling of
  * application-specific configurations and contextual information.
@@ -19,7 +19,7 @@ use system\errors\crit;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
 
     /**
      * @var array<string, mixed> Stores all meta data, organized by meta data key.

@@ -4,7 +4,7 @@ namespace arachi\core\output;
 /**
  * Output Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for output handling functionality
+ * This file defines the `contract` interface for output handling functionality
  * within the Arachi framework. It specifies the methods that any class implementing
  * output management capabilities must provide, ensuring a consistent API for
  * getting, setting, appending, and merging output data.
@@ -18,14 +18,14 @@ namespace arachi\core\output;
 use system\errors;
 
 /**
- * Output Management Contracts Interface
+ * Output Management contract Interface
  *
  * This interface defines the contract for classes that manage application output.
- * Implementations must provide methods for retrieving output data, setting output
+ * implementation must provide methods for retrieving output data, setting output
  * values, appending to existing output, and merging output arrays, ensuring a
  * standardized approach to handling outgoing data.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves output data from the output storage.

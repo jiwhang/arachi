@@ -4,7 +4,7 @@ namespace arachi\capabilities\www;
 /**
  * WWW Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for web application (WWW) capabilities
+ * This file defines the `contract` interface for web application (WWW) capabilities
  * within the Arachi framework. It specifies the methods that any class implementing
  * WWW functionality must provide, ensuring a consistent API for handling web operations,
  * activities, and related request parameters.
@@ -16,13 +16,13 @@ namespace arachi\capabilities\www;
  */
 
 /**
- * WWW Contracts Interface
+ * WWW contract Interface
  *
  * This interface defines the contract for classes that implement web application
- * functionalities. Implementations must provide methods for managing operations
+ * functionalities. implementation must provide methods for managing operations
  * and activities, which represent high-level and specific actions within the web application.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves the current operation of the web application.

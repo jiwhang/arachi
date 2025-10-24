@@ -4,7 +4,7 @@ namespace arachi\core\helper;
 /**
  * Helper Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for helper functionality within
+ * This file defines the `contract` interface for helper functionality within
  * the Arachi framework. It specifies the methods that any class implementing
  * helper capabilities must provide, ensuring a consistent API for common
  * utility operations and object management.
@@ -16,13 +16,13 @@ namespace arachi\core\helper;
  */
 
 /**
- * Helper Contracts Interface
+ * Helper contract Interface
  *
  * This interface defines the contract for classes that provide helper utilities.
- * Implementations must provide methods for common operations such as object
+ * implementation must provide methods for common operations such as object
  * creation and potentially string manipulation (e.g., slug generation).
  */
-interface contracts {
+interface contract {
 
     /**
      * This commented-out method (`arachi_create_slug`) would typically define a contract

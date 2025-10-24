@@ -14,13 +14,13 @@ namespace system\errors;
  */
 
 /**
- * Error Contracts Interface
+ * Error contract Interface
  *
  * This interface defines the contract for error objects within the Arachi framework.
- * Implementations must provide a method to retrieve the error message, ensuring
+ * implementation must provide a method to retrieve the error message, ensuring
  * a standardized way to access error descriptions.
  */
-interface contracts {
+interface contract {
     /**
      * Retrieves the error message associated with this error object.
      *

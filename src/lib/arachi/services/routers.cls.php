@@ -7,7 +7,7 @@ namespace arachi\services;
  *
  * This file defines the abstract `routers` class, which serves as the base
  * for all router components within the Arachi framework. It extends the core
- * `services` class and implements router contracts, providing a structured
+ * `services` class and implements router contract, providing a structured
  * foundation for managing and routing requests to appropriate handlers or tasks.
  *
  * @package Arachi
@@ -23,11 +23,11 @@ use arachi\services;
  *
  * This class serves as the foundational parent for all router-related classes
  * in the Arachi framework. It extends the `services` class, inheriting core
- * service functionalities, and implements the `routers\contracts` interface,
+ * service functionalities, and implements the `routers\contract` interface,
  * ensuring a consistent approach to request routing.
  */
 abstract class routers
     extends services
-    implements routers\contracts {
+    implements routers\contract {
 
 }

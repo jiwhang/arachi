@@ -4,7 +4,7 @@ namespace arachi\capabilities\www\stage;
 /**
  * WWW Stage Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for managing stages in web applications
+ * This file defines the `contract` interface for managing stages in web applications
  * within the Arachi framework. It specifies the methods that any class implementing
  * stage management capabilities must provide, ensuring a consistent API for
  * navigating between different application states or steps in a workflow.
@@ -16,13 +16,13 @@ namespace arachi\capabilities\www\stage;
  */
 
 /**
- * WWW Stage Contracts Interface
+ * WWW Stage contract Interface
  *
  * This interface defines the contract for classes that manage application stages.
- * Implementations must provide a method for transitioning between stages,
+ * implementation must provide a method for transitioning between stages,
  * handling associated parameters, messages, and results.
  */
-interface contracts {
+interface contract {
 
     /**
      * Navigates to a specific stage in the web application.

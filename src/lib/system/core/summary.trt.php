@@ -12,7 +12,7 @@ namespace system\core\summary;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-trait implementations {
+trait implementation {
 
     /**
      * @var bool Flag indicating whether to keep records of all summaries generated.

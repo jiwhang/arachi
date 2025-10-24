@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\core\params;
 
 /**
- * Parameter Validation Trait Implementations
+ * Parameter Validation Trait implementation
  *
- * This trait provides concrete implementations for robust parameter validation
+ * This trait provides concrete implementation for robust parameter validation
  * within the Arachi framework. It includes methods for validating parameters
  * against predefined rules, ensuring type safety, checking for required values,
  * and applying complex validation logic based on various criteria. This is crucial
@@ -19,7 +19,7 @@ namespace arachi\core\params;
 
 use system\errors\crit;
 
-trait implementations {
+trait implementation {
 
     /**
      * Validates parameters against a set of defined rules.

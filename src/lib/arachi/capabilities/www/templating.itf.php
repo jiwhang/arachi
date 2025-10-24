@@ -4,7 +4,7 @@ namespace arachi\capabilities\www\templating;
 /**
  * WWW Templating Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for template management within
+ * This file defines the `contract` interface for template management within
  * web applications in the Arachi framework. It specifies the methods that any
  * class implementing templating capabilities must provide, ensuring a consistent
  * API for template validation, translation, file location, and content generation.
@@ -16,14 +16,14 @@ namespace arachi\capabilities\www\templating;
  */
 
 /**
- * WWW Templating Contracts Interface
+ * WWW Templating contract Interface
  *
  * This interface defines the contract for classes that manage web application
- * templates. Implementations must provide methods for validating template
+ * templates. implementation must provide methods for validating template
  * configurations, translating template data, locating template files based on
  * various criteria, and generating final content from these templates.
  */
-interface contracts {
+interface contract {
 
     
     /**

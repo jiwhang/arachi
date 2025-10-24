@@ -7,7 +7,7 @@ namespace arachi\services;
  *
  * This file defines the abstract `dispatchers` class, which serves as the base
  * for all dispatcher components within the Arachi framework. It extends the core
- * `services` class and implements dispatcher contracts, providing a structured
+ * `services` class and implements dispatcher contract, providing a structured
  * foundation for managing and routing requests to appropriate handlers or tasks.
  *
  * @package Arachi
@@ -23,10 +23,10 @@ use arachi\services;
  *
  * This class serves as the foundational parent for all dispatcher-related classes
  * in the Arachi framework. It extends the `services` class, inheriting core
- * service functionalities, and implements the `dispatchers\contracts` interface,
+ * service functionalities, and implements the `dispatchers\contract` interface,
  * ensuring a consistent approach to request dispatching.
  */
 abstract class dispatchers
     extends services
-    implements dispatchers\contracts {
+    implements dispatchers\contract {
 }

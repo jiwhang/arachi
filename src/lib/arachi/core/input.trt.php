@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\core\input;
 
 /**
- * Input Management Trait Implementations
+ * Input Management Trait implementation
  *
- * This trait provides concrete implementations for managing input data within
+ * This trait provides concrete implementation for managing input data within
  * the Arachi framework. It offers methods for retrieving, setting, and merging
  * input values, supporting various input providers and ensuring flexible
  * handling of application input.
@@ -20,7 +20,7 @@ use system;
 use system\errors;
 use system\processes\process;
 
-trait implementations {
+trait implementation {
 
     /**
      * @var array<string, mixed> Stores all input data, organized by input name.

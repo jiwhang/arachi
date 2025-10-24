@@ -4,7 +4,7 @@ namespace arachi\core\properties;
 /**
  * Property Management Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for property handling functionality
+ * This file defines the `contract` interface for property handling functionality
  * within the Arachi framework. It specifies the methods that any class implementing
  * property management capabilities must provide, ensuring a consistent API for
  * checking, getting, setting, creating, and replacing properties with type safety
@@ -23,14 +23,14 @@ namespace arachi\core\properties;
 use system\errors;
 
 /**
- * Property Management Contracts Interface
+ * Property Management contract Interface
  *
  * This interface defines the contract for classes that manage object properties.
- * Implementations must provide methods for checking property existence, retrieving
+ * implementation must provide methods for checking property existence, retrieving
  * property values, and setting property values with various operations (create, replace, append).
  * It supports both instance and static properties.
  */
-interface contracts {
+interface contract {
 
     /**
      * Checks if one or more static properties exist in the class.

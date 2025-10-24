@@ -4,7 +4,7 @@ namespace arachi\core\resources;
 /**
  * Resources Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for resource management within
+ * This file defines the `contract` interface for resource management within
  * the Arachi framework. It specifies the methods that any class implementing
  * resource management capabilities must provide, ensuring a consistent API
  * for interacting with application resources.
@@ -18,13 +18,13 @@ namespace arachi\core\resources;
 use system\errors;
 
 /**
- * Resource Management Contracts Interface
+ * Resource Management contract Interface
  *
  * This interface defines the contract for classes that manage application resources.
- * Implementations must provide methods for retrieving and setting resource objects
+ * implementation must provide methods for retrieving and setting resource objects
  * or their configurations, ensuring a standardized approach to resource access.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves a resource object from the specified provider.
@@ -70,7 +70,7 @@ interface contracts {
      * Sets resource data in the resource storage.
      *
      * This method defines the contract for storing resource configurations.
-     * Implementations must provide ways to set a complete resource value,
+     * implementation must provide ways to set a complete resource value,
      * a specific named resource, or multiple resources at once using an associative array.
      *
      * @param mixed $value The value to set for the resource. This can be a full resource definition or a specific value.

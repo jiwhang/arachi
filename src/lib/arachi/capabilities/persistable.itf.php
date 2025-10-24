@@ -4,7 +4,7 @@ namespace arachi\capabilities\persistable;
 /**
  * Persistable Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for persistent storage capabilities
+ * This file defines the `contract` interface for persistent storage capabilities
  * within the Arachi framework. It specifies the methods that any class implementing
  * persistable functionality must provide, ensuring a consistent API for saving,
  * retrieving, and managing data in a persistent store.
@@ -16,12 +16,12 @@ namespace arachi\capabilities\persistable;
  */
 
 /**
- * Persistable Contracts Interface
+ * Persistable contract Interface
  *
  * This interface defines the contract for classes that can be persisted to
- * and retrieved from a data store. Implementations must provide methods
+ * and retrieved from a data store. implementation must provide methods
  * for interacting with the persistence layer, typically an ORM or database abstraction.
  */
-interface contracts {
+interface contract {
 
 }

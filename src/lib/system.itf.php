@@ -16,14 +16,14 @@ use system\errors;
  */
 
 /**
- * System Contracts Interface
+ * System contract Interface
  *
  * This interface defines the contract for the core system component of the Arachi framework.
- * Implementations must provide methods for registering system components, checking error types,
+ * implementation must provide methods for registering system components, checking error types,
  * managing processes, and handling global error/event handlers. It ensures a standardized
  * way to interact with the framework's foundational services.
  */
-interface contracts {
+interface contract {
 
 
 

@@ -4,7 +4,7 @@ namespace arachi\capabilities\executable;
 /**
  * Executable Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for executable components within
+ * This file defines the `contract` interface for executable components within
  * the Arachi framework. It specifies the methods that any class implementing
  * executable capabilities must provide, ensuring a consistent API for managing
  * and executing structured operations or tasks.
@@ -18,14 +18,14 @@ namespace arachi\capabilities\executable;
 use system\errors;
 
 /**
- * Executable Contracts Interface
+ * Executable contract Interface
  *
  * This interface defines the contract for classes that are designed to be
- * executed through a structured lifecycle. Implementations must provide an
+ * executed through a structured lifecycle. implementation must provide an
  * `execute` method that orchestrates the various phases of an operation,
  * handling execution flow, status tracking, and error conditions.
  */
-interface contracts {
+interface contract {
 
     /**
      * Executes the object's defined phases in a structured sequence.

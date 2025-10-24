@@ -4,7 +4,7 @@ namespace arachi\capabilities\www\query_string;
 /**
  * WWW Query String Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for handling query strings
+ * This file defines the `contract` interface for handling query strings
  * in web applications within the Arachi framework. It specifies the methods
  * that any class implementing query string capabilities must provide, ensuring
  * a consistent API for managing URL query parameters.
@@ -16,14 +16,14 @@ namespace arachi\capabilities\www\query_string;
  */
 
 /**
- * WWW Query String Contracts Interface
+ * WWW Query String contract Interface
  *
  * This interface defines the contract for classes that manage web application
- * query string parameters. Implementations must provide methods for getting,
+ * query string parameters. implementation must provide methods for getting,
  * setting, merging, validating, and loading query string data, ensuring a
  * standardized approach to handling URL parameters.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves the current query string parameters.

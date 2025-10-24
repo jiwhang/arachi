@@ -31,11 +31,11 @@ use arachi\capabilities;
 abstract class www
     extends apps
     implements
-        capabilities\http\contracts,
-        capabilities\www\templating\contracts {
+        capabilities\http\contract,
+        capabilities\www\templating\contract {
 
-    use capabilities\http\implementations;
-    use capabilities\www\templating\implementations;
+    use capabilities\http\implementation;
+    use capabilities\www\templating\implementation;
 
     /**
      * Initializes the application environment and configuration.

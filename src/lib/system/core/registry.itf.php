@@ -12,7 +12,7 @@ namespace system\core\registry;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-interface contracts {
+interface contract {
     /**
      * Registers a system component with the framework.
      *

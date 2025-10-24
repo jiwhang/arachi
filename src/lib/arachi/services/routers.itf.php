@@ -4,7 +4,7 @@ namespace arachi\services\routers;
 /**
  * Routers Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for routing functionality within
+ * This file defines the `contract` interface for routing functionality within
  * the Arachi framework. It specifies the methods that any class implementing
  * routing capabilities must provide, ensuring a consistent API for mapping
  * incoming requests to appropriate handlers or tasks.
@@ -20,14 +20,14 @@ use system\errors;
 use arachi\tasks;
 
 /**
- * Routers Contracts Interface
+ * Routers contract Interface
  *
  * This interface defines the contract for classes that handle request routing.
- * Implementations must provide a `route` method that maps incoming requests
+ * implementation must provide a `route` method that maps incoming requests
  * (based on URL patterns, HTTP methods, and other conditions) to specific
  * application components (tasks or applications).
  */
-interface contracts {
+interface contract {
 
     /**
      * Routes the incoming request to the appropriate handler based on provided route definitions.

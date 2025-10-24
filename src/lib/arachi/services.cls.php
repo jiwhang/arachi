@@ -23,7 +23,7 @@ use arachi;
  *
  * This class serves as the foundational parent for all service-related classes
  * in the Arachi framework. It provides a common structure and inherits core
- * framework capabilities, allowing specialized service implementations to build
+ * framework capabilities, allowing specialized service implementation to build
  * upon a consistent base.
  */
 abstract class services

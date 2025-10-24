@@ -3,9 +3,9 @@ declare(strict_types=1);
 namespace arachi\capabilities\www\form;
 
 /**
- * WWW Form Capabilities Trait Implementations
+ * WWW Form Capabilities Trait implementation
  *
- * This trait provides concrete implementations for handling web forms within
+ * This trait provides concrete implementation for handling web forms within
  * the Arachi framework. It includes functionality for constructing form structures,
  * mapping form elements to data fields and query string parameters, and applying
  * callbacks for dynamic processing or validation of form elements.
@@ -18,7 +18,7 @@ namespace arachi\capabilities\www\form;
 
 use system\errors;
 
-trait implementations {
+trait implementation {
 
     /**
      * Constructs a web form by processing its elements and mapping them to data sources.

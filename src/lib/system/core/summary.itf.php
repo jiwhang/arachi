@@ -12,7 +12,7 @@ namespace system\core\summary;
  * @author Jiwhang Kim <jiwhang.kim@truecoder.org>
  * @copyright Copyright (c) 2025, truecoder.org
  */
-interface contracts {
+interface contract {
     /**
      * Writes a summary message for a given object.
      *

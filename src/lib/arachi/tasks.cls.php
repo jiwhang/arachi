@@ -23,14 +23,14 @@ use arachi;
  *
  * This class serves as the foundational parent for all task-related classes
  * in the Arachi framework. By extending the `arachi` class and implementing
- * `capabilities\executable\contracts`, it inherits core framework capabilities
+ * `capabilities\executable\contract`, it inherits core framework capabilities
  * and provides a dedicated structure for defining executable units of work.
  */
 abstract class tasks
     extends arachi
-    implements capabilities\executable\contracts {
+    implements capabilities\executable\contract {
 
-    use capabilities\executable\implementations;
+    use capabilities\executable\implementation;
 
 /*
     // The constructor for tasks. It is currently commented out but could be used

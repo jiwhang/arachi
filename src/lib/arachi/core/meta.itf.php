@@ -7,7 +7,7 @@ use system\errors;
 /**
  * Meta Data Management Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for meta data handling functionality
+ * This file defines the `contract` interface for meta data handling functionality
  * within the Arachi framework. It specifies the methods that any class implementing
  * meta data management capabilities must provide, ensuring a consistent API for
  * getting, setting, and appending meta data with proper error handling.
@@ -19,14 +19,14 @@ use system\errors;
  */
 
 /**
- * Meta Data Management Contracts Interface
+ * Meta Data Management contract Interface
  *
  * This interface defines the contract for classes that manage application meta data.
- * Implementations must provide methods for retrieving meta data, setting meta data
+ * implementation must provide methods for retrieving meta data, setting meta data
  * values, and appending to existing meta data, ensuring a standardized approach
  * to handling contextual information.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves meta data from the meta data storage.

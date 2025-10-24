@@ -4,7 +4,7 @@ namespace arachi\capabilities\http;
 /**
  * HTTP Interface for Arachi Framework
  *
- * This file defines the `contracts` interface for HTTP capabilities within
+ * This file defines the `contract` interface for HTTP capabilities within
  * the Arachi framework. It specifies the methods that any class implementing
  * HTTP functionality must provide, ensuring a consistent API for handling
  * HTTP responses, managing headers, and processing query string operations.
@@ -18,14 +18,14 @@ namespace arachi\capabilities\http;
 use system\errors;
 
 /**
- * HTTP Contracts Interface
+ * HTTP contract Interface
  *
  * This interface defines the contract for classes that interact with the HTTP
- * request and response cycle. Implementations must provide methods for getting
+ * request and response cycle. implementation must provide methods for getting
  * and setting HTTP response codes, headers, content, scheme, and managing
  * query string parameters.
  */
-interface contracts {
+interface contract {
 
     /**
      * Retrieves the current HTTP response code.
