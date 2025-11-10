@@ -47,7 +47,7 @@ use const local\config\path\DIR;
  *     task: string,          //Task class to instantiate
  *     method?: string,       //HTTP method requirement
  *     content_type?: string, //Required Content-Type header
- *     conditions?: array     //Additional matching conditions
+ *     conditions?: array //Additional matching conditions
  *   }>,
  *   
  *   //Environment-specific configuration
@@ -366,7 +366,7 @@ abstract class apps
      */
     protected function _merge_config(
         string $environment,
-        array  $h_app_config = [],
+        array $h_app_config = [],
     ): array {
 
         /*

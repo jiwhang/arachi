@@ -44,7 +44,7 @@ interface contract {
      */
     public function static_property_exists(
         ?string $property = NULL,
-        array   $a_properties = [],
+        array $a_properties = [],
     ): array|bool;
 
     /**
@@ -59,7 +59,7 @@ interface contract {
      */
     public function property_exists(
         ?string $property = NULL,
-        array  $a_properties = [],
+        array $a_properties = [],
     ): bool|array;
 
     /**
@@ -76,8 +76,8 @@ interface contract {
      */
     public function create_property(
         ?string $property = NULL,
-        mixed   $value = NULL,
-        array   $properties = [],
+        mixed $value = NULL,
+        array $properties = [],
     ): bool|errors;
 
     /**
@@ -93,8 +93,8 @@ interface contract {
      */
     public function replace_property(
         ?string $property = NULL,
-        mixed   $value = NULL,
-        array   $properties = [],
+        mixed $value = NULL,
+        array $properties = [],
     ): bool|errors;
 
     /**
@@ -115,9 +115,9 @@ interface contract {
     public function get_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        array   $a_keys = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        array $a_keys = [],
+        array $properties = [],
+        bool $b_static = TRUE,
         ?string $on_fail = NULL,
     ): mixed;
 
@@ -140,9 +140,9 @@ interface contract {
     public function get_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        array   $a_keys = [],
-        array   $properties = [],
-        bool    $b_static = FALSE,
+        array $a_keys = [],
+        array $properties = [],
+        bool $b_static = FALSE,
         ?string $on_fail = NULL,
     ): mixed;
 
@@ -165,11 +165,11 @@ interface contract {
     public function set_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = TRUE,
     ): bool|errors;
 
     /**
@@ -193,11 +193,11 @@ interface contract {
     public function append_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = TRUE,
         ?string $operation = 'append',
     ): bool|errors;
 
@@ -222,11 +222,11 @@ interface contract {
     public function append_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = FALSE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = FALSE,
         ?string $operation = 'append',
     ): bool|errors;
 
@@ -249,13 +249,13 @@ interface contract {
      * @return bool|errors TRUE on success, error object on failure.
      */
     public function set_property(
-        bool    $b_static = TRUE,
+        bool $b_static = TRUE,
         ?string $operation = NULL,
         ?string $property = NULL,
-        mixed   $value = NULL,
+        mixed $value = NULL,
         ?string $key = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
     ): bool|errors;
 }

@@ -50,11 +50,11 @@ trait implementation {
     public function append_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = FALSE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = FALSE,
         ?string $operation = 'append',
     ): bool|errors {
 
@@ -91,11 +91,11 @@ trait implementation {
     public function append_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = TRUE,
         ?string $operation = 'append',
     ): bool|errors {
 
@@ -126,8 +126,8 @@ trait implementation {
      */
     public function create_property(
         ?string $property = NULL,
-        mixed   $value = NULL,
-        array   $properties = [],
+        mixed $value = NULL,
+        array $properties = [],
     ): bool|errors {
 
         // If a single property name is provided, wrap it in an associative array for `_create_property`.
@@ -162,9 +162,9 @@ trait implementation {
     public function get_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        array   $a_keys = [],
-        array   $properties = [],
-        bool    $b_static = FALSE,
+        array $a_keys = [],
+        array $properties = [],
+        bool $b_static = FALSE,
         ?string $on_fail = NULL,
     ): mixed {
 
@@ -261,9 +261,9 @@ trait implementation {
     public function get_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        array   $a_keys = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        array $a_keys = [],
+        array $properties = [],
+        bool $b_static = TRUE,
         ?string $on_fail = NULL,
     ): mixed {
 
@@ -291,7 +291,7 @@ trait implementation {
      */
     public function property_exists(
         ?string $property = NULL,
-        array  $a_properties = [],
+        array $a_properties = [],
     ): bool|array {
 
         // If a single property name is provided, wrap it in an array for `_property_exists`.
@@ -319,8 +319,8 @@ trait implementation {
      */
     public function replace_property(
         ?string $property = NULL,
-        mixed   $value = NULL,
-        array   $properties = [],
+        mixed $value = NULL,
+        array $properties = [],
     ): bool|errors {
 
         // If a single property name is provided, wrap it in an associative array for `_replace_property`.
@@ -354,14 +354,14 @@ trait implementation {
      * @return bool|errors TRUE on success, or an error object on failure.
      */
     public function set_property(
-        bool    $b_static = FALSE,
+        bool $b_static = FALSE,
         ?string $operation = NULL,
         ?string $property = NULL,
-        mixed   $value = NULL,
+        mixed $value = NULL,
         ?string $key = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
     ): bool|errors {
 
         $argc = count(func_get_args()); // Get the number of arguments to determine the specific use case.
@@ -474,11 +474,11 @@ trait implementation {
     public function set_static_property(
         ?string $property = NULL,
         ?string $key = NULL,
-        mixed   $value = NULL,
-        array   $h_values = [],
-        array   $a_properties = [],
-        array   $properties = [],
-        bool    $b_static = TRUE,
+        mixed $value = NULL,
+        array $h_values = [],
+        array $a_properties = [],
+        array $properties = [],
+        bool $b_static = TRUE,
     ): bool|errors {
 
         // Example of parameter validation: //$this->_validate_param(['h_params' => &$h_params, 'h_args' => $h_args]);
@@ -507,7 +507,7 @@ trait implementation {
      */
     public function static_property_exists(
         ?string $property = NULL,
-        array   $a_properties = [],
+        array $a_properties = [],
     ): array|bool {
 
         // If a single property name is provided, wrap it in an array for `_property_exists`.
@@ -592,8 +592,8 @@ trait implementation {
      * @return errors|string|array The requested property values, the `$on_fail` value, or an error object on failure.
      */
     protected function _get_property(
-        array   $properties = [],
-        bool    $b_static = FALSE,
+        array $properties = [],
+        bool $b_static = FALSE,
         ?string $on_fail = NULL,
     ): errors|string|array {
 
@@ -718,7 +718,7 @@ trait implementation {
      */
     protected function _property_exists(
         array $a_properties = [],
-        bool  $b_static = FALSE,
+        bool $b_static = FALSE,
     ): bool|array {
 
         // Determine whether to check static or instance properties.
@@ -773,10 +773,10 @@ trait implementation {
      * @return bool|errors TRUE on success, or an error object on failure.
      */
     protected function _set_property(
-        array   $properties = [],
+        array $properties = [],
         ?string $operation = NULL,
-        bool    $b_static = FALSE,
-        bool    $b_update = FALSE,
+        bool $b_static = FALSE,
+        bool $b_update = FALSE,
     ): bool|errors {
 
         // Validate that all properties to be set actually exist before proceeding.
