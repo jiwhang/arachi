@@ -77,14 +77,14 @@ abstract class arachi
      * including properties, input data, resources, and output data. It also calls
      * the `_handlers()` method to allow for custom handler registration during construction.
      *
-     * @param array<string, mixed> $h_properties An associative array of initial properties to set on the object.
+     * @param array<string, mixed> $properties An associative array of initial properties to set on the object.
      * @param array<string, mixed> $h_inputs An associative array of input data to initialize the object with.
      * @param array<string, mixed> $h_resources An associative array of resource configurations to register.
      * @param array<string, mixed> $h_outputs An associative array of output data to initialize the object with.
      * @return bool Always returns TRUE on successful initialization.
      */
     public function __construct(
-        array $h_properties = [],
+        array $properties = [],
         //array $h_fields = [], // This commented-out parameter suggests a potential future or alternative way to initialize fields.
         array $h_inputs = [],
         array $h_resources = [],
@@ -95,8 +95,8 @@ abstract class arachi
         $this->_handlers();
 
         // Inflate properties if provided in the constructor parameters.
-        if(!empty($h_properties)) {
-            $this->set_property(h_properties:  $h_properties);
+        if(!empty($properties)) {
+            $this->set_property(properties:  $properties);
         }
 
         /*
@@ -120,7 +120,7 @@ abstract class arachi
 
         // Inflate resources if provided in the constructor parameters.
         if(!empty($h_resources)) {
-            $this->set_resource(h_resources: $h_resources);
+            $this->set_resource(resources: $h_resources);
         }
 
         return TRUE;

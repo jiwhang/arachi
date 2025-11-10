@@ -2,10 +2,6 @@
 declare(strict_types=1);
 namespace system;
 
-use system\errors;
-use system\errors\crit;
-use system\errors\debug;
-
 /**
  * System Trait implementation
  *

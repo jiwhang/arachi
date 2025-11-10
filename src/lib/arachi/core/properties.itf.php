@@ -71,13 +71,13 @@ interface contract {
      *
      * @param string|null $property The name of the property to create.
      * @param mixed|null $value The value to set for the new property.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to create.
+     * @param array<string, mixed> $properties An associative array of property names and values to create.
      * @return bool|errors TRUE on success, or an error object if any property already exists or parameters are invalid.
      */
     public function create_property(
         ?string $property = NULL,
         mixed   $value = NULL,
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors;
 
     /**
@@ -88,13 +88,13 @@ interface contract {
      *
      * @param string|null $property The name of the property to replace.
      * @param mixed|null $value The new value for the property.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to replace.
+     * @param array<string, mixed> $properties An associative array of property names and values to replace.
      * @return bool|errors TRUE on success, or an error object on failure if parameters are invalid.
      */
     public function replace_property(
         ?string $property = NULL,
         mixed   $value = NULL,
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors;
 
     /**
@@ -107,7 +107,7 @@ interface contract {
      * @param string|null $property The name of the static property to retrieve.
      * @param string|null $key A specific key to retrieve from the property (for array properties).
      * @param array<int, string> $a_keys A list of keys to retrieve from the property.
-     * @param array<string, mixed> $h_properties An associative array mapping property names to keys or TRUE.
+     * @param array<string, mixed> $properties An associative array mapping property names to keys or TRUE.
      * @param bool $b_static Should always be TRUE for static properties.
      * @param string|null $on_fail A value to return if the property doesn't exist.
      * @return mixed The requested static property value(s), the `$on_fail` value, or an error object on failure.
@@ -116,7 +116,7 @@ interface contract {
         ?string $property = NULL,
         ?string $key = NULL,
         array   $a_keys = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
         ?string $on_fail = NULL,
     ): mixed;
@@ -132,7 +132,7 @@ interface contract {
      * @param string|null $property The name of the property to retrieve.
      * @param string|null $key A specific key to retrieve from the property (for array properties).
      * @param array<int, string> $a_keys A list of keys to retrieve from the property.
-     * @param array<string, mixed> $h_properties An associative array mapping property names to keys or TRUE.
+     * @param array<string, mixed> $properties An associative array mapping property names to keys or TRUE.
      * @param bool $b_static Whether to retrieve static properties instead of instance properties.
      * @param string|null $on_fail A value to return if the property doesn't exist.
      * @return mixed The requested property value(s), the `$on_fail` value, or an error object on failure.
@@ -141,7 +141,7 @@ interface contract {
         ?string $property = NULL,
         ?string $key = NULL,
         array   $a_keys = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = FALSE,
         ?string $on_fail = NULL,
     ): mixed;
@@ -158,7 +158,7 @@ interface contract {
      * @param mixed|null $value The value to set for the property.
      * @param array<string|int, mixed> $h_values An associative array of values to set for a property.
      * @param array<int, string> $a_properties A list of property names to set with the same value.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to set.
+     * @param array<string, mixed> $properties An associative array of property names and values to set.
      * @param bool $b_static Should always be TRUE for static properties.
      * @return bool|errors TRUE on success, or an error object on failure.
      */
@@ -168,7 +168,7 @@ interface contract {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
     ): bool|errors;
 
@@ -185,7 +185,7 @@ interface contract {
      * @param mixed|null $value The value to append to the property.
      * @param array<string|int, mixed> $h_values An associative array of values to append to a property.
      * @param array<int, string> $a_properties A list of property names to append the same value to.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to append.
+     * @param array<string, mixed> $properties An associative array of property names and values to append.
      * @param bool $b_static Should always be TRUE for static properties.
      * @param string|null $operation Should always be 'append' for this method.
      * @return bool|errors TRUE on success, error object on failure.
@@ -196,7 +196,7 @@ interface contract {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
         ?string $operation = 'append',
     ): bool|errors;
@@ -214,7 +214,7 @@ interface contract {
      * @param mixed|null $value The value to append to the property.
      * @param array<string|int, mixed> $h_values An associative array of values to append to a property.
      * @param array<int, string> $a_properties A list of property names to append the same value to.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to append.
+     * @param array<string, mixed> $properties An associative array of property names and values to append.
      * @param bool $b_static Whether to append to static properties instead of instance properties.
      * @param string|null $operation Should always be 'append' for this method.
      * @return bool|errors TRUE on success, error object on failure.
@@ -225,7 +225,7 @@ interface contract {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = FALSE,
         ?string $operation = 'append',
     ): bool|errors;
@@ -245,7 +245,7 @@ interface contract {
      * @param string|null $key The key within the property to set (for array properties).
      * @param array<string|int, mixed> $h_values An associative array of values to set for a property.
      * @param array<int, string> $a_properties A list of property names to set with the same value.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to set.
+     * @param array<string, mixed> $properties An associative array of property names and values to set.
      * @return bool|errors TRUE on success, error object on failure.
      */
     public function set_property(
@@ -256,6 +256,6 @@ interface contract {
         ?string $key = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors;
 }

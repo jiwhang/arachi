@@ -42,7 +42,7 @@ trait implementation {
      * @param mixed|null $value The value to append.
      * @param array<string, mixed> $h_values An associative array of property names and values to append.
      * @param array<int, string> $a_properties A list of property names to append to.
-     * @param array<string, mixed> $h_properties An associative array mapping property names to values for appending.
+     * @param array<string, mixed> $properties An associative array mapping property names to values for appending.
      * @param bool $b_static Whether to append to static properties. Defaults to FALSE.
      * @param string|null $operation The operation to perform, explicitly set to 'append'.
      * @return bool|errors TRUE on success, or an error object on failure.
@@ -53,7 +53,7 @@ trait implementation {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = FALSE,
         ?string $operation = 'append',
     ): bool|errors {
@@ -67,7 +67,7 @@ trait implementation {
             key: $key,
             h_values: $h_values,
             a_properties: $a_properties,
-            h_properties: $h_properties
+            properties: $properties
         );
     }
 
@@ -83,7 +83,7 @@ trait implementation {
      * @param mixed|null $value The value to append.
      * @param array<string, mixed> $h_values An associative array of static property names and values to append.
      * @param array<int, string> $a_properties A list of static property names to append to.
-     * @param array<string, mixed> $h_properties An associative array mapping static property names to values for appending.
+     * @param array<string, mixed> $properties An associative array mapping static property names to values for appending.
      * @param bool $b_static Whether to append to static properties. Defaults to TRUE.
      * @param string|null $operation The operation to perform, explicitly set to 'append'.
      * @return bool|errors TRUE on success, or an error object on failure.
@@ -94,7 +94,7 @@ trait implementation {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
         ?string $operation = 'append',
     ): bool|errors {
@@ -108,7 +108,7 @@ trait implementation {
             key: $key,
             h_values: $h_values,
             a_properties: $a_properties,
-            h_properties: $h_properties
+            properties: $properties
         );
     }
 
@@ -121,22 +121,22 @@ trait implementation {
      *
      * @param string|null $property The name of a single property to create.
      * @param mixed|null $value The value to set for the new property.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to create.
+     * @param array<string, mixed> $properties An associative array of property names and values to create.
      * @return bool|errors TRUE on success, or an error object if any property already exists or parameters are invalid.
      */
     public function create_property(
         ?string $property = NULL,
         mixed   $value = NULL,
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors {
 
         // If a single property name is provided, wrap it in an associative array for `_create_property`.
         if(!empty($property)) {
-            return $this->_create_property(h_properties: [$property => $value]);
+            return $this->_create_property(properties: [$property => $value]);
         }
         // If an associative array of properties is provided, pass it directly.
-        if(!empty($h_properties)) {
-            return $this->_create_property(h_properties: $h_properties);
+        if(!empty($properties)) {
+            return $this->_create_property(properties: $properties);
         }
 
         // If no valid properties are provided, return a critical error.
@@ -154,7 +154,7 @@ trait implementation {
      * @param string|null $property The name of the property to retrieve. If NULL, attempts to return all properties.
      * @param string|null $key A specific key to retrieve from an array property.
      * @param array<int, string> $a_keys A list of keys to retrieve from an array property.
-     * @param array<string, mixed> $h_properties An associative array mapping property names to keys or TRUE (to get the whole property).
+     * @param array<string, mixed> $properties An associative array mapping property names to keys or TRUE (to get the whole property).
      * @param bool $b_static Whether to retrieve static properties instead of instance properties. Defaults to FALSE.
      * @param string|null $on_fail A value to return if the requested property or key doesn't exist. If NULL, an error is thrown.
      * @return mixed The requested property value(s), the `$on_fail` value, or an error object on failure.
@@ -163,7 +163,7 @@ trait implementation {
         ?string $property = NULL,
         ?string $key = NULL,
         array   $a_keys = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = FALSE,
         ?string $on_fail = NULL,
     ): mixed {
@@ -178,18 +178,18 @@ trait implementation {
         // Case 2: Retrieve a single property with a specific key.
         if(!empty($property) and !empty($key)) {
             // Delegate to `_get_property` to fetch the specific key from the property.
-            $h_properties = $this->_get_property(
-                h_properties: [$property => [$key]],
+            $properties = $this->_get_property(
+                properties: [$property => [$key]],
                 b_static: empty($b_static) ? FALSE : $b_static,
                 on_fail: $on_fail ?? NULL,
             );
             // Check if the property and the key were successfully retrieved.
             if(
-                !empty($h_properties[$property]) and
-                is_array($h_properties[$property]) and
-                array_key_exists($key, $h_properties[$property])
+                !empty($properties[$property]) and
+                is_array($properties[$property]) and
+                array_key_exists($key, $properties[$property])
             ) {
-                return $h_properties[$property][$key];
+                return $properties[$property][$key];
             }
 
             // If the requested key has not been set, return NULL.
@@ -199,30 +199,30 @@ trait implementation {
         // Case 3: Retrieve a single property with multiple specified keys.
         if(!empty($property) and !empty($a_keys)) {
             // Delegate to `_get_property` to fetch multiple keys from the property.
-            $h_properties = $this->_get_property(
-                h_properties: [$property => [array_fill_keys($a_keys, TRUE)]],
+            $properties = $this->_get_property(
+                properties: [$property => [array_fill_keys($a_keys, TRUE)]],
                 b_static: empty($b_static) ? FALSE : $b_static,
                 on_fail: $on_fail ?? NULL,
             );
 
-            return $h_properties[$property];
+            return $properties[$property];
         }
 
         // Case 4: Retrieve multiple properties specified by an array of property names.
         if(!empty($a_properties)) {
             // Delegate to `_get_property` to fetch multiple properties.
             return $this->_get_property(
-                h_properties: array_fill_keys($a_properties, TRUE),
+                properties: array_fill_keys($a_properties, TRUE),
                 b_static: empty($b_static) ? FALSE : $b_static,
                 on_fail: $on_fail ?? NULL,
             );
         }
 
         // Case 5: Retrieve multiple properties with potentially multiple keys using an associative array.
-        if(!empty($h_properties)) {
+        if(!empty($properties)) {
             // Delegate to `_get_property` with the full associative array of properties.
             return $this->_get_property(
-                h_properties: $h_properties,
+                properties: $properties,
                 b_static: !empty($b_static),
                 on_fail: $on_fail ?? NULL,
             );
@@ -231,13 +231,13 @@ trait implementation {
         // Case 6: Retrieve a single property without specifying any keys.
         if(!empty($property)) {
             // Delegate to `_get_property` to fetch the entire property.
-            $h_properties = $this->_get_property(
-                h_properties: [$property => TRUE],
+            $properties = $this->_get_property(
+                properties: [$property => TRUE],
                 b_static: empty($b_static) ? FALSE : $b_static,
                 on_fail: $on_fail ?? NULL,
             );
 
-            return $h_properties[$property];
+            return $properties[$property];
         }
 
         // If none of the valid parameter combinations are met, return a critical error.
@@ -253,7 +253,7 @@ trait implementation {
      * @param string|null $property The name of the static property to retrieve.
      * @param string|null $key A specific key to retrieve from the static property (for array properties).
      * @param array<int, string> $a_keys A list of keys to retrieve from the static property.
-     * @param array<string, mixed> $h_properties An associative array mapping static property names to keys or TRUE.
+     * @param array<string, mixed> $properties An associative array mapping static property names to keys or TRUE.
      * @param bool $b_static Whether to get static properties. Defaults to TRUE.
      * @param string|null $on_fail A value to return if the static property doesn't exist.
      * @return mixed The requested static property value(s), the `$on_fail` value, or an error object on failure.
@@ -262,7 +262,7 @@ trait implementation {
         ?string $property = NULL,
         ?string $key = NULL,
         array   $a_keys = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
         ?string $on_fail = NULL,
     ): mixed {
@@ -272,7 +272,7 @@ trait implementation {
             property: $property,
             key: $key,
             a_keys: $a_keys,
-            h_properties: $h_properties,
+            properties: $properties,
             b_static: $b_static,
             on_fail: $on_fail
         );
@@ -314,22 +314,22 @@ trait implementation {
      *
      * @param string|null $property The name of a single property to replace.
      * @param mixed|null $value The new value for the property.
-     * @param array<string, mixed> $h_properties An associative array of property names and values to replace.
+     * @param array<string, mixed> $properties An associative array of property names and values to replace.
      * @return bool|errors TRUE on success, or an error object on failure if parameters are invalid.
      */
     public function replace_property(
         ?string $property = NULL,
         mixed   $value = NULL,
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors {
 
         // If a single property name is provided, wrap it in an associative array for `_replace_property`.
         if(!empty($property)) {
-            return $this->_replace_property(h_properties: [$property => $value]);
+            return $this->_replace_property(properties: [$property => $value]);
         }
         // If an associative array of properties is provided, pass it directly.
-        if(!empty($h_properties)) {
-            return $this->_replace_property(h_properties: $h_properties);
+        if(!empty($properties)) {
+            return $this->_replace_property(properties: $properties);
         }
 
         // If no valid properties are provided, return a critical error.
@@ -350,7 +350,7 @@ trait implementation {
      * @param string|null $key The key to use when setting a value within an array property.
      * @param array<string, mixed> $h_values An associative array of values to set for multiple properties.
      * @param array<int, string> $a_properties A list of property names to set.
-     * @param array<string, mixed> $h_properties An associative array mapping property names to values.
+     * @param array<string, mixed> $properties An associative array mapping property names to values.
      * @return bool|errors TRUE on success, or an error object on failure.
      */
     public function set_property(
@@ -361,7 +361,7 @@ trait implementation {
         ?string $key = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
     ): bool|errors {
 
         $argc = count(func_get_args()); // Get the number of arguments to determine the specific use case.
@@ -373,7 +373,7 @@ trait implementation {
          */
         if($argc == 4 and !empty($property)/* and array_key_exists('value', $h_params)*/ ) {
             return $this->_set_property(
-                h_properties: [$property => $value],
+                properties: [$property => $value],
                 operation: $operation,
                 b_static: $b_static,
             );
@@ -386,7 +386,7 @@ trait implementation {
          */
         if($argc == 5 and !empty($property) and !empty($key)/* and array_key_exists('value', $h_params)*/ ) {
             return $this->_set_property(
-                h_properties: [$property => [$key => $value]],
+                properties: [$property => [$key => $value]],
                 operation: $operation,
                 b_static: $b_static,
                 b_update: TRUE,
@@ -400,7 +400,7 @@ trait implementation {
          */
         if($argc == 6 and !empty($property) and !empty($key) /* and !empty($h_values)*/) {
             return $this->_set_property(
-                h_properties: [$property => [$key => $h_values]],
+                properties: [$property => [$key => $h_values]],
                 operation: $operation,
                 b_static: $b_static,
                 b_update: TRUE,
@@ -414,7 +414,7 @@ trait implementation {
          */
         if($argc == 6 and !empty($property) and empty($key) /*and array_key_exists('h_values', $h_params)*/) {
             return $this->_set_property(
-                h_properties: [$property => $h_values],
+                properties: [$property => $h_values],
                 operation: $operation,
                 b_static: $b_static,
                 b_update: TRUE,
@@ -427,13 +427,13 @@ trait implementation {
          * Result:  `$this->prop1` and `$this->prop2` both become `'common_value'`.
          */
         if($argc == 7 and !empty($a_properties)/* and array_key_exists('value', $h_params)*/) {
-            $h_properties = [];
+            $properties = [];
             foreach($a_properties as $property) {
-                $h_properties[$property] = $value;
+                $properties[$property] = $value;
             }
 
             return $this->_set_property(
-                h_properties: $h_properties,
+                properties: $properties,
                 operation: $operation,
                 b_static: $b_static,
             );
@@ -444,9 +444,9 @@ trait implementation {
          * Example: `$this->set_property(false, null, null, null, null, [], [], ['prop1' => 'val1', 'prop2' => 'val2']);`
          * Result:  `$this->prop1` becomes `'val1'` and `$this->prop2` becomes `'val2'`.
          */
-        if($argc == 8 and !empty($h_properties)) {
+        if($argc == 8 and !empty($properties)) {
             return $this->_set_property(
-                h_properties: $h_properties,
+                properties: $properties,
                 operation: $operation,
                 b_static: $b_static,
             );
@@ -467,7 +467,7 @@ trait implementation {
      * @param mixed|null $value The value to set.
      * @param array<string, mixed> $h_values An associative array of values to set for multiple static properties.
      * @param array<int, string> $a_properties A list of static property names to set.
-     * @param array<string, mixed> $h_properties An associative array mapping static property names to values.
+     * @param array<string, mixed> $properties An associative array mapping static property names to values.
      * @param bool $b_static Whether to set static properties. Defaults to TRUE.
      * @return bool|errors TRUE on success, or an error object on failure.
      */
@@ -477,7 +477,7 @@ trait implementation {
         mixed   $value = NULL,
         array   $h_values = [],
         array   $a_properties = [],
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = TRUE,
     ): bool|errors {
 
@@ -491,7 +491,7 @@ trait implementation {
             key: $key,
             h_values: $h_values,
             a_properties: $a_properties,
-            h_properties: $h_properties
+            properties: $properties
         );
     }
 
@@ -529,22 +529,22 @@ trait implementation {
      * creation of new instance properties. It ensures that properties are only created
      * if they do not already exist.
      *
-     * @param array<string, mixed> $h_properties An associative array of property names and values to create.
+     * @param array<string, mixed> $properties An associative array of property names and values to create.
      * @return bool|errors TRUE on success, or an error object if any property already exists.
      */
     protected function _create_property(
-        array $h_properties = [],
+        array $properties = [],
     ): bool|errors {
 
         // Check if properties already exist before attempting to create them.
         // `property_exists` returns TRUE if all exist, or an array of non-existent ones.
-        if($this->property_exists(a_properties: array_keys($h_properties))) {
+        if($this->property_exists(a_properties: array_keys($properties))) {
             // If all properties exist, it means we cannot create them, so return an error.
             return errors\crit::create(message: 'Failed to create properties, properties already exists.');
         }
 
         // Create each property with its specified value.
-        foreach($h_properties as $property => $value) {
+        foreach($properties  as $property => $value) {
             $this->$property = $value;
         }
 
@@ -586,13 +586,13 @@ trait implementation {
      * and allowing for fetching all properties, specific properties, or specific keys
      * within array properties.
      *
-     * @param array<string, mixed> $h_properties An associative array mapping property names to keys (for array properties) or TRUE (for entire properties).
+     * @param array<string, mixed> $properties An associative array mapping property names to keys (for array properties) or TRUE (for entire properties).
      * @param bool $b_static Whether to retrieve static properties instead of instance properties. Defaults to FALSE.
      * @param string|null $on_fail A value to return if a requested property doesn't exist. If NULL, a critical error is thrown.
      * @return errors|string|array The requested property values, the `$on_fail` value, or an error object on failure.
      */
     protected function _get_property(
-        array   $h_properties = [],
+        array   $properties = [],
         bool    $b_static = FALSE,
         ?string $on_fail = NULL,
     ): errors|string|array {
@@ -608,12 +608,12 @@ trait implementation {
         }
 
         // If no specific properties are requested, return all properties found.
-        if(empty($h_properties)) {
+        if(empty($properties)) {
             return $h_all_properties;
         }
 
         // Check if all requested properties actually exist.
-        if(!empty($a_properties_not_found = array_keys(array_diff_key($h_properties, $h_all_properties)))) {
+        if(!empty($a_properties_not_found = array_keys(array_diff_key($properties, $h_all_properties)))) {
             // If some requested properties are not found and no `$on_fail` value is provided, return a critical error.
             if($on_fail === NULL) {
                 return errors\crit::create(message: "Failed to get property. '" . get_called_class() . "' Property not found: " . implode(', ', $a_properties_not_found));
@@ -624,7 +624,7 @@ trait implementation {
 
         // Retrieve the requested properties.
         $h_return_properties = [];
-        foreach($h_properties as $property => $m_value) {
+        foreach($properties  as $property => $m_value) {
             // If the value is an array, it means specific keys within the property are requested.
             if(is_array($m_value)) {
                 // Iterate through the requested keys.
@@ -670,16 +670,16 @@ trait implementation {
         $h_parent_properties = $this->_get_parent_property(a_properties: $a_properties);
 
         // Retrieve properties from the current object.
-        $h_properties = $this->_get_property(h_properties: array_fill_keys($a_properties, TRUE));
+        $properties = $this->_get_property(properties: array_fill_keys($a_properties, TRUE));
 
         $h_merged_properties = [];
         // Merge parent properties and current object properties recursively.
         foreach($a_properties as $property) {
-            $h_merged_properties[$property] = array_replace_recursive($h_parent_properties[$property], $h_properties[$property]);
+            $h_merged_properties[$property] = array_replace_recursive($h_parent_properties[$property], $properties[$property]);
         }
 
         // Set the merged properties back to the object.
-        $this->_set_property(h_properties: $h_merged_properties);
+        $this->_set_property(properties: $h_merged_properties);
 
         return TRUE;
     }
@@ -744,15 +744,15 @@ trait implementation {
      * This protected method is the core logic for `replace_property`. It directly
      * assigns new values to properties without any additional validation or operations.
      *
-     * @param array<string, mixed> $h_properties An associative array of property names and values to replace.
+     * @param array<string, mixed> $properties An associative array of property names and values to replace.
      * @return bool TRUE on success.
      */
     protected function _replace_property(
-        array $h_properties = [],
+        array $properties = [],
     ): bool {
 
         // Iterate through each provided property and assign its new value.
-        foreach($h_properties as $property => $value) {
+        foreach($properties  as $property => $value) {
             $this->$property = $value;
         }
 
@@ -766,14 +766,14 @@ trait implementation {
      * modification of properties, supporting operations like appending, replacing, and
      * updating, for both instance and static properties, and managing array keys.
      *
-     * @param array<string, mixed> $h_properties An associative array mapping property names to values.
+     * @param array<string, mixed> $properties An associative array mapping property names to values.
      * @param string|null $operation The operation to perform ('append', 'replace', 'update').
      * @param bool $b_static Whether to set static properties. Defaults to FALSE.
      * @param bool $b_update Whether to update existing properties (used for array merging). Defaults to FALSE.
      * @return bool|errors TRUE on success, or an error object on failure.
      */
     protected function _set_property(
-        array   $h_properties = [],
+        array   $properties = [],
         ?string $operation = NULL,
         bool    $b_static = FALSE,
         bool    $b_update = FALSE,
@@ -782,7 +782,7 @@ trait implementation {
         // Validate that all properties to be set actually exist before proceeding.
         if(
             is_array($m_return = $this->_property_exists(
-                a_properties: array_keys($h_properties),
+                a_properties: array_keys($properties),
                 b_static: !empty($b_static)
             ))
             and
@@ -792,7 +792,7 @@ trait implementation {
         }
 
         // Process each property to be set.
-        foreach($h_properties as $property => $m_value) {
+        foreach($properties as $property => $m_value) {
             // Get a reference to the property (either instance or static).
             if(!empty($b_static)) {
                 // Reference a static property.
