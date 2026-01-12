@@ -1,7 +1,7 @@
 <?php
 $ah_summaries = system::get_summary();
 $ah_errors = system::get_error();
-$a_error_levls = system::get_error_level();
+$a_error_levels = system::get_error_level();
 ?>
 
 <!-- Profile Activator Icon -->
@@ -274,11 +274,41 @@ $a_error_levls = system::get_error_level();
                                                 <ul>
                                                     <?php foreach($h_error['ah_stack'] as $h_trace) : ?>
                                                         <li>
+                                                            <?php 
+                                                            // --- START VS CODE LINK LOGIC ---
+                                                            // TODO: Change 'myserver' to your SSH config HostName (e.g., 'dev', 'prod', 'root@1.2.3.4')
+                                                            $vscode_remote_host = 'maroochi'; 
+                                                            
+                                                            $t_file = $h_trace['file'] ?? '[internal function]';
+                                                            $t_line = $h_trace['line'] ?? 'N/A';
+
+                                                            if ($t_file !== '[internal function]') {
+                                                                // Construct the vscode:// URI
+                                                                $vs_url = "vscode://vscode-remote/ssh-remote+{$vscode_remote_host}{$t_file}:{$t_line}";
+                                                                // Output clickable link with custom styling for dark mode
+                                                                echo "<a href=\"{$vs_url}\" style=\"color: #4ec9b0; text-decoration: none; border-bottom: 1px dotted #555;\" title=\"Open in VS Code\">";
+                                                                echo htmlspecialchars($t_file) . ':' . htmlspecialchars($t_line);
+                                                                echo "</a>";
+                                                            } else {
+                                                                // Output standard text for internal functions
+                                                                echo htmlspecialchars($t_file) . ':' . htmlspecialchars($t_line);
+                                                            }
+                                                            // --- END VS CODE LINK LOGIC ---
+                                                            ?>
+                                                            <br>
+                                                            <em><?= htmlspecialchars($h_trace['class'] ?? '' ) ?><?= htmlspecialchars($h_trace['type'] ?? '' ) ?><?= htmlspecialchars($h_trace['function'] ?? '' ) ?>()</em>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                    <?php /*
+                                                    <?php foreach($h_error['ah_stack'] as $h_trace) : ?>
+                                                        <li>
                                                             <?= htmlspecialchars($h_trace['file'] ?? '[internal function]') ?>:<?= htmlspecialchars($h_trace['line'] ?? 'N/A') ?>
                                                             <br>
                                                             <em><?= htmlspecialchars($h_trace['class'] ?? '' ) ?><?= htmlspecialchars($h_trace['type'] ?? '' ) ?><?= htmlspecialchars($h_trace['function'] ?? '' ) ?>()</em>
                                                         </li>
                                                     <?php endforeach; ?>
+                                                    */
+                                                    ?>
                                                 </ul>
                                             </div>
                                         <?php endif; ?>
@@ -294,9 +324,6 @@ $a_error_levls = system::get_error_level();
                     <?php endif; ?>
                 </div>
             </details>
-
-
-
             <details>
                 <summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg> Summaries (<?= count($ah_summaries ?? []) ?>)</summary>
                 <div class="content">
