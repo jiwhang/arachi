@@ -11,11 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # This pulls the entire history, not just the last commit
+          fetch-depth: 0 
 
       - name: Mirror to Bitbucket
         uses: pixta-dev/repository-mirroring-action@v1
         with:
+          # This URL uses the secrets you saved in GitHub settings
           target_repo_url: https://${{ secrets.BITBUCKET_USERNAME }}:${{ secrets.BITBUCKET_PASSWORD }}@bitbucket.org/arachi-framework/arachi.git
