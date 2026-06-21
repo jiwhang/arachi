@@ -1,0 +1,15 @@
+# Directory Structure Refactoring Suggestions
+
+Based on an exploration of the codebase, here are the suggested refactoring steps for the directory structure and namespace declarations to improve consistency:
+
+## 1. Align Test Directory for the `system` Namespace
+*   **Observation:** The `system` component is a root-level namespace (running alongside `arachi`, as seen in the autoloader logic in `src/lib/arachi.lib.php`). The source code correctly lives in `src/lib/system`. However, its tests are currently nested incorrectly under `tests/lib/arachi/system`.
+*   **Suggestion:** Move the `tests/lib/arachi/system` directory to `tests/lib/system` to accurately mirror the `src/lib/system` structure. Correspondingly, update the namespace declarations within those test files from `namespace tests\lib\arachi\system\...` to `namespace tests\lib\system\...`.
+
+## 2. Standardize `helpers/routers` vs `services/routers`
+*   **Observation:** There is a mismatch regarding the router component. The source file is located at `src/lib/arachi/services/routers/router.cls.php` with the namespace `arachi\services\routers`. However, the test file is located at `tests/lib/arachi/helpers/routers/RouterTest.php` with the namespace `tests\lib\arachi\helpers\routers`. Furthermore, `src/etc/local/resources.cfg.php` maps `helpers/routers` to the non-existent class `\arachi\helpers\routers\router`.
+*   **Suggestion:** Standardize on the `services/routers` path and namespace. Move the test file to `tests/lib/arachi/services/routers/RouterTest.php`, update its namespace to `tests\lib\arachi\services\routers`, and fix the reference in `src/etc/local/resources.cfg.php` to point to `services/routers` and the correct class `\arachi\services\routers\router`.
+
+## 3. Fix Incorrect Namespace References in Tests
+*   **Observation:** Many test files incorrectly import or reference classes using the prefix `arachi\system\...` (e.g., `use arachi\system\errors\crit;`). Since `system` is a root namespace, the correct Fully Qualified Class Name (FQCN) is simply `\system\...`. This inconsistency currently causes PHPUnit reflection errors.
+*   **Suggestion:** Perform a codebase-wide search and replace in the `tests/` directory to update all incorrect `arachi\system\...` references to `system\...`.
